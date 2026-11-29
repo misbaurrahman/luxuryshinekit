@@ -1,5 +1,5 @@
 /* Luxury Shine Kit: service worker (offline shell + fast repeat visits) */
-const V = 'lsk-v1';
+const V = 'lsk-v2';
 const SHELL = ['./', 'index.html', 'logo.png', 'icon-192.png', 'icon-512.png',
   'banners/b1-800.jpg', 'banners/b2-800.jpg', 'banners/b3-800.jpg', 'banners/b4-800.jpg'];
 

@@ -116,7 +116,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bn=n=>Number(n).toLocaleString('bn-BD'),tk=n=>'৳'+bn(n);
 let URL_=localStorage.getItem('lsk_admin_url')||SCRIPT_URL,KEY=sessionStorage.getItem('lsk_admin_key')||localStorage.getItem('lsk_admin_key')||'';
-let orders=[],prods=[],tab='dash',of='all',oq='',pc='all',pq='',lastNew=-1,busy=false;
+let orders=[],prods=[],tab='dash',of='all',oq='',od='',pc='all',pq='',lastNew=-1,busy=false;
 
 async function api(action,data){
  const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,key:KEY},data||{}))});
@@ -186,11 +186,13 @@ function dash(){
 }
 function ordersView(){
  const q=oq.toLowerCase();
- const L=orders.filter(o=>(of==='all'||o.status===of)&&(!q||(o.id+' '+o.name+' '+o.phone).toLowerCase().includes(q)));
+ const L=orders.filter(o=>(of==='all'||o.status===of)&&(!od||o.district===od)&&(!q||[o.id,o.name,o.phone,o.division,o.district,o.upazila,o.area,o.full].join(' ').toLowerCase().includes(q)));
+ const dists=[...new Set(orders.map(o=>o.district).filter(Boolean))].sort();
  const chips=['all',...Object.keys(ST)].map(s=>`<button class="chip${of===s?' on':''}" data-f="${s}">${s==='all'?'সব':ST[s]} ${bn(s==='all'?orders.length:orders.filter(o=>o.status===s).length)}</button>`).join('');
- return `<div class="tb"><input type="text" id="oqi" placeholder="নাম, মোবাইল বা অর্ডার নম্বর…" value="${esc(oq)}"></div><div class="chips">${chips}</div>`+
- (L.length?L.map(o=>`<details class="od"><summary><span class="t">${esc(o.name)} <span class="m">· ${esc(o.id)}</span></span><span class="a">${tk(o.total)}</span><span class="m">${esc(o.time.slice(5,16))} · ${esc(o.area)}</span><span style="text-align:right"><span class="bd ${esc(o.status)}">${ST[o.status]||esc(o.status)}</span></span></summary>
- <div class="ob"><p>📞 <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a><br>${esc(o.address)}</p>
+ return `<div class="tb"><input type="text" id="oqi" placeholder="নাম, মোবাইল, জেলা বা অর্ডার নম্বর…" value="${esc(oq)}"><select id="odi"><option value="">সব জেলা</option>${dists.map(d=>`<option value="${esc(d)}"${od===d?' selected':''}>${esc(d)}</option>`).join('')}</select></div><div class="chips">${chips}</div>`+
+ (L.length?L.map(o=>`<details class="od"><summary><span class="t">${esc(o.name)} <span class="m">· ${esc(o.id)}</span></span><span class="a">${tk(o.total)}</span><span class="m"><b>${esc(o.phone)}</b> · ${esc(o.district)}, ${esc(o.upazila)} · ${esc(o.time.slice(5,16))}</span><span style="text-align:right"><span class="bd ${esc(o.status)}">${ST[o.status]||esc(o.status)}</span></span></summary>
+ <div class="ob"><p>📞 <a href="tel:${esc(o.phone)}"><b>${esc(o.phone)}</b></a><br>${esc(o.full||'')}</p>
+ <p class="m">বিভাগ: ${esc(o.division)} · জেলা: ${esc(o.district)} · উপজেলা/থানা: ${esc(o.upazila)} · এলাকা: ${esc(o.area)} · ${esc(o.zone)}</p>
  <ul>${o.items.split(' | ').map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
  <p class="m">সাবটোটাল ${tk(o.subtotal)} · ডেলিভারি ${o.delivery?tk(o.delivery):'ফ্রি'} · <b>COD ${tk(o.total)}</b></p>
  ${o.note?`<p class="m">নোট: ${esc(o.note)}</p>`:''}
@@ -221,7 +223,7 @@ function printSlip(id){
  const w=open('','_blank','width=420,height=680');if(!w){toast('পপ-আপ অনুমতি দিন');return}
  w.document.write(`<!DOCTYPE html><meta charset="utf-8"><title>${esc(o.id)}</title><style>body{font:14px/1.5 sans-serif;margin:12px;width:76mm}h2{margin:0 0 4px}hr{border:0;border-top:1px dashed #000}.t{font-size:18px;font-weight:700}li{margin:2px 0}</style>
  <h2>Luxury Shine Kit</h2><div>Hotline: 01806-743758</div><hr><div><b>${esc(o.id)}</b> · ${esc(o.time)}</div><hr>
- <div><b>${esc(o.name)}</b><br>${esc(o.phone)}<br>${esc(o.address)}<br>(${esc(o.area)})</div><hr>
+ <div><b>${esc(o.name)}</b><br>Mobile: <b>${esc(o.phone)}</b><br>${esc(o.details)}<br>${esc(o.area)}, ${esc(o.upazila)}<br>${esc(o.district)}, ${esc(o.division)}</div><hr>
  <ul style="padding-left:16px;margin:4px 0">${o.items.split(' | ').map(i=>`<li>${esc(i)}</li>`).join('')}</ul><hr>
  <div>Subtotal: ${o.subtotal} | Delivery: ${o.delivery}</div><div class="t">Cash on Delivery: ৳${o.total}</div>${o.note?`<hr><div>Note: ${esc(o.note)}</div>`:''}`);
  w.document.close();w.focus();setTimeout(()=>w.print(),300);
@@ -279,7 +281,7 @@ document.addEventListener('input',e=>{
  if(e.target.id==='oqi'){oq=e.target.value;const p=e.target.selectionStart;draw();const i=$('#oqi');i.focus();i.setSelectionRange(p,p)}
  if(e.target.id==='pqi'){pq=e.target.value;const p=e.target.selectionStart;draw();const i=$('#pqi');i.focus();i.setSelectionRange(p,p)}
 });
-document.addEventListener('change',e=>{if(e.target.id==='pci'){pc=e.target.value;draw()}});
+document.addEventListener('change',e=>{if(e.target.id==='pci'){pc=e.target.value;draw()}if(e.target.id==='odi'){od=e.target.value;draw()}});
 $('#lb').onclick=login;$('#lp').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 $('#rf').onclick=()=>load();$('#lo').onclick=logout;
 $('#md').addEventListener('click',e=>{if(e.target.id==='md')closeM()});

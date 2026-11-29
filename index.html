@@ -147,8 +147,9 @@ footer a:hover{opacity:1;text-decoration:underline}
 .q{display:flex;align-items:center;gap:6px}
 .q button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
 label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
-input[type=text],input[type=tel],textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);color:var(--ink);font:inherit}
-input:focus,textarea:focus{border-color:var(--red);outline:none}
+input[type=text],input[type=tel],textarea,select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--red);outline:none}
+select:disabled{opacity:.55}
 .opt{display:flex;gap:8px;flex-wrap:wrap}
 .opt label{margin:0;flex:1 1 140px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center;font-weight:500;min-height:48px}
 .opt input{accent-color:var(--red)}
@@ -501,37 +502,118 @@ function toast(t){const e=$('#tt');e.textContent=t;e.classList.add('on');clearTi
 function add(id,q=1){const i=cart.find(x=>x.id===id);i?i.q+=q:cart.push({id,q});upd()}
 function open(){$('#ov').classList.add('on');$('#sh').classList.add('on');draw()}
 function close(){$('#ov').classList.remove('on');$('#sh').classList.remove('on')}
-function done(id){
- $('#sh').innerHTML=`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3>ধন্যবাদ! অর্ডার পাওয়া গেছে</h3><p>আপনার অর্ডার নম্বর: <b>${id}</b></p><p>আমাদের প্রতিনিধি শীঘ্রই কল করে অর্ডার কনফার্ম করবেন।</p><button class="btn" style="width:100%" id="ok">ঠিক আছে</button>`;
+const GEO_RAW=`ঢাকা|ঢাকা|ধামরাই,দোহার,কেরানীগঞ্জ,নবাবগঞ্জ,সাভার,আদাবর,বাড্ডা,বংশাল,বনানী,বিমানবন্দর,ভাটারা,ভাষানটেক,ক্যান্টনমেন্ট,চকবাজার,দক্ষিণখান,দারুস সালাম,ডেমরা,ধানমন্ডি,গেন্ডারিয়া,গুলশান,হাতিরঝিল,হাজারীবাগ,যাত্রাবাড়ী,কদমতলী,কলাবাগান,কামরাঙ্গীরচর,কাফরুল,খিলগাঁও,খিলক্ষেত,কোতোয়ালী,লালবাগ,মোহাম্মদপুর,মতিঝিল,মিরপুর,মুগদা,নিউমার্কেট,পল্লবী,পল্টন,রামপুরা,রমনা,রূপনগর,সবুজবাগ,শাহ আলী,শাহবাগ,শাহজাহানপুর,শেরেবাংলা নগর,শ্যামপুর,সূত্রাপুর,তেজগাঁও,তেজগাঁও শিল্পাঞ্চল,তুরাগ,উত্তরা পশ্চিম,উত্তরা পূর্ব,উত্তরখান,ওয়ারী
+ঢাকা|ফরিদপুর|ফরিদপুর সদর,আলফাডাঙ্গা,ভাঙ্গা,বোয়ালমারী,চরভদ্রাসন,মধুখালী,নগরকান্দা,সদরপুর,সালথা
+ঢাকা|গাজীপুর|গাজীপুর সদর,কালিয়াকৈর,কালীগঞ্জ,কাপাসিয়া,শ্রীপুর,টঙ্গী,বাসন,গাছা,কোনাবাড়ী,পূবাইল
+ঢাকা|গোপালগঞ্জ|গোপালগঞ্জ সদর,কাশিয়ানী,কোটালীপাড়া,মুকসুদপুর,টুঙ্গিপাড়া
+ঢাকা|কিশোরগঞ্জ|কিশোরগঞ্জ সদর,অষ্টগ্রাম,বাজিতপুর,ভৈরব,হোসেনপুর,ইটনা,করিমগঞ্জ,কটিয়াদী,কুলিয়ারচর,মিঠামইন,নিকলী,পাকুন্দিয়া,তাড়াইল
+ঢাকা|মাদারীপুর|মাদারীপুর সদর,কালকিনি,রাজৈর,শিবচর,ডাসার
+ঢাকা|মানিকগঞ্জ|মানিকগঞ্জ সদর,দৌলতপুর,ঘিওর,হরিরামপুর,সাটুরিয়া,শিবালয়,সিংগাইর
+ঢাকা|মুন্সিগঞ্জ|মুন্সিগঞ্জ সদর,গজারিয়া,লৌহজং,সিরাজদিখান,শ্রীনগর,টঙ্গীবাড়ী
+ঢাকা|নারায়ণগঞ্জ|নারায়ণগঞ্জ সদর,আড়াইহাজার,বন্দর,রূপগঞ্জ,সোনারগাঁও,ফতুল্লা,সিদ্ধিরগঞ্জ
+ঢাকা|নরসিংদী|নরসিংদী সদর,বেলাব,মনোহরদী,পলাশ,রায়পুরা,শিবপুর
+ঢাকা|রাজবাড়ী|রাজবাড়ী সদর,বালিয়াকান্দি,গোয়ালন্দ,কালুখালী,পাংশা
+ঢাকা|শরীয়তপুর|শরীয়তপুর সদর,ভেদরগঞ্জ,ডামুড্যা,গোসাইরহাট,নড়িয়া,জাজিরা
+ঢাকা|টাঙ্গাইল|টাঙ্গাইল সদর,বাসাইল,ভূঞাপুর,দেলদুয়ার,ধনবাড়ী,ঘাটাইল,গোপালপুর,কালিহাতী,মধুপুর,মির্জাপুর,নাগরপুর,সখিপুর
+চট্টগ্রাম|বান্দরবান|বান্দরবান সদর,আলীকদম,লামা,নাইক্ষ্যংছড়ি,রোয়াংছড়ি,রুমা,থানচি
+চট্টগ্রাম|ব্রাহ্মণবাড়িয়া|ব্রাহ্মণবাড়িয়া সদর,আখাউড়া,আশুগঞ্জ,বাঞ্ছারামপুর,বিজয়নগর,কসবা,নবীনগর,নাসিরনগর,সরাইল
+চট্টগ্রাম|চাঁদপুর|চাঁদপুর সদর,ফরিদগঞ্জ,হাইমচর,হাজীগঞ্জ,কচুয়া,মতলব উত্তর,মতলব দক্ষিণ,শাহরাস্তি
+চট্টগ্রাম|চট্টগ্রাম|আনোয়ারা,বাঁশখালী,বোয়ালখালী,চন্দনাইশ,ফটিকছড়ি,হাটহাজারী,লোহাগাড়া,মীরসরাই,পটিয়া,রাঙ্গুনিয়া,রাউজান,সন্দ্বীপ,সীতাকুণ্ড,সাতকানিয়া,কোতোয়ালী,পাঁচলাইশ,খুলশী,ডবলমুরিং,বন্দর,বায়েজীদ বোস্তামী,চান্দগাঁও,পতেঙ্গা,হালিশহর,ইপিজেড,আকবর শাহ,চকবাজার,বাকলিয়া,কর্ণফুলী,সদরঘাট,পাহাড়তলী
+চট্টগ্রাম|কুমিল্লা|কুমিল্লা আদর্শ সদর,কুমিল্লা সদর দক্ষিণ,বরুড়া,ব্রাহ্মণপাড়া,বুড়িচং,চান্দিনা,চৌদ্দগ্রাম,দাউদকান্দি,দেবিদ্বার,হোমনা,লাকসাম,লালমাই,মেঘনা,মনোহরগঞ্জ,মুরাদনগর,নাঙ্গলকোট,তিতাস
+চট্টগ্রাম|কক্সবাজার|কক্সবাজার সদর,চকরিয়া,কুতুবদিয়া,মহেশখালী,পেকুয়া,রামু,টেকনাফ,উখিয়া
+চট্টগ্রাম|ফেনী|ফেনী সদর,ছাগলনাইয়া,দাগনভূঞা,ফুলগাজী,পরশুরাম,সোনাগাজী
+চট্টগ্রাম|খাগড়াছড়ি|খাগড়াছড়ি সদর,দীঘিনালা,লক্ষ্মীছড়ি,মহালছড়ি,মাটিরাঙ্গা,মানিকছড়ি,পানছড়ি,রামগড়,গুইমারা
+চট্টগ্রাম|লক্ষ্মীপুর|লক্ষ্মীপুর সদর,কমলনগর,রায়পুর,রামগঞ্জ,রামগতি
+চট্টগ্রাম|নোয়াখালী|নোয়াখালী সদর,বেগমগঞ্জ,চাটখিল,কোম্পানীগঞ্জ,হাতিয়া,কবিরহাট,সেনবাগ,সোনাইমুড়ী,সুবর্ণচর
+চট্টগ্রাম|রাঙ্গামাটি|রাঙ্গামাটি সদর,বাঘাইছড়ি,বরকল,বিলাইছড়ি,জুরাছড়ি,কাপ্তাই,কাউখালী,লংগদু,নানিয়ারচর,রাজস্থলী
+রাজশাহী|বগুড়া|বগুড়া সদর,আদমদীঘি,ধুনট,দুপচাঁচিয়া,গাবতলী,কাহালু,নন্দীগ্রাম,সারিয়াকান্দি,শাজাহানপুর,শেরপুর,শিবগঞ্জ,সোনাতলা
+রাজশাহী|জয়পুরহাট|জয়পুরহাট সদর,আক্কেলপুর,কালাই,ক্ষেতলাল,পাঁচবিবি
+রাজশাহী|নওগাঁ|নওগাঁ সদর,আত্রাই,বদলগাছী,ধামইরহাট,মান্দা,মহাদেবপুর,নিয়ামতপুর,পত্নীতলা,পোরশা,রানীনগর,সাপাহার
+রাজশাহী|নাটোর|নাটোর সদর,বড়াইগ্রাম,বাগাতিপাড়া,গুরুদাসপুর,লালপুর,সিংড়া,নলডাঙ্গা
+রাজশাহী|চাঁপাইনবাবগঞ্জ|চাঁপাইনবাবগঞ্জ সদর,ভোলাহাট,গোমস্তাপুর,নাচোল,নবাবগঞ্জ,শিবগঞ্জ
+রাজশাহী|পাবনা|পাবনা সদর,আটঘরিয়া,বেড়া,ভাঙ্গুড়া,চাটমোহর,ঈশ্বরদী,ফরিদপুর,সাঁথিয়া,সুজানগর
+রাজশাহী|রাজশাহী|বাগমারা,বাঘা,চারঘাট,দুর্গাপুর,গোদাগাড়ী,মোহনপুর,পবা,পুঠিয়া,তানোর,বোয়ালিয়া,রাজপাড়া,মতিহার,শাহ মখদুম,চন্দ্রিমা
+রাজশাহী|সিরাজগঞ্জ|সিরাজগঞ্জ সদর,বেলকুচি,চৌহালি,কামারখন্দ,কাজীপুর,রায়গঞ্জ,শাহজাদপুর,তাড়াশ,উল্লাপাড়া
+খুলনা|বাগেরহাট|বাগেরহাট সদর,চিতলমারী,ফকিরহাট,কচুয়া,মোল্লাহাট,মোংলা,মোড়েলগঞ্জ,রামপাল,শরণখোলা
+খুলনা|চুয়াডাঙ্গা|চুয়াডাঙ্গা সদর,আলমডাঙ্গা,দামুড়হুদা,জীবননগর
+খুলনা|যশোর|যশোর সদর,অভয়নগর,বাঘারপাড়া,চৌগাছা,ঝিকরগাছা,কেশবপুর,মণিরামপুর,শার্শা
+খুলনা|ঝিনাইদহ|ঝিনাইদহ সদর,হরিণাকুন্ডু,কালীগঞ্জ,কোটচাঁদপুর,মহেশপুর,শৈলকুপা
+খুলনা|খুলনা|খুলনা সদর,সোনাডাঙ্গা,দৌলতপুর,খালিশপুর,খানজাহান আলী,হরিণটানা,আড়ংঘাটা,লবণচরা,বটিয়াঘাটা,দাকোপ,দিঘলিয়া,ডুমুরিয়া,কয়রা,পাইকগাছা,ফুলতলা,রূপসা,তেরখাদা
+খুলনা|কুষ্টিয়া|কুষ্টিয়া সদর,ভেড়ামারা,দৌলতপুর,খোকসা,কুমারখালী,মিরপুর
+খুলনা|মাগুরা|মাগুরা সদর,মোহাম্মদপুর,শালিখা,শ্রীপুর
+খুলনা|মেহেরপুর|মেহেরপুর সদর,গাংনী,মুজিবনগর
+খুলনা|নড়াইল|নড়াইল সদর,কালিয়া,লোহাগড়া,নড়াগাতি
+খুলনা|সাতক্ষীরা|সাতক্ষীরা সদর,আশাশুনি,দেবহাটা,কলারোয়া,কালীগঞ্জ,শ্যামনগর,তালা
+বরিশাল|বরগুনা|বরগুনা সদর,আমতলী,বামনা,বেতাগী,পাথরঘাটা,তালতলী
+বরিশাল|বরিশাল|বরিশাল সদর,আগৈলঝাড়া,বাবুগঞ্জ,বাকেরগঞ্জ,বানারীপাড়া,গৌরনদী,হিজলা,মেহেন্দিগঞ্জ,মুলাদী,উজিরপুর,কোতোয়ালী,কাউনিয়া,বন্দর,বিমানবন্দর
+বরিশাল|ভোলা|ভোলা সদর,বোরহানউদ্দিন,চরফ্যাশন,দৌলতখান,লালমোহন,মনপুরা,তজুমদ্দিন
+বরিশাল|ঝালকাঠি|ঝালকাঠি সদর,কাঠালিয়া,নলছিটি,রাজাপুর
+বরিশাল|পটুয়াখালী|পটুয়াখালী সদর,বাউফল,দশমিনা,দুমকি,গলাচিপা,কলাপাড়া,মির্জাগঞ্জ,রাঙ্গাবালী
+বরিশাল|পিরোজপুর|পিরোজপুর সদর,ভান্ডারিয়া,কাউখালী,মঠবাড়িয়া,নাজিরপুর,নেছারাবাদ,জিয়ানগর
+সিলেট|হবিগঞ্জ|হবিগঞ্জ সদর,আজমিরীগঞ্জ,বাহুবল,বানিয়াচং,চুনারুঘাট,লাখাই,মাধবপুর,নবীগঞ্জ,শায়েস্তাগঞ্জ
+সিলেট|মৌলভীবাজার|মৌলভীবাজার সদর,বড়লেখা,জুড়ী,কমলগঞ্জ,কুলাউড়া,রাজনগর,শ্রীমঙ্গল
+সিলেট|সুনামগঞ্জ|সুনামগঞ্জ সদর,বিশ্বম্ভরপুর,ছাতক,দক্ষিণ সুনামগঞ্জ,দিরাই,ধর্মপাশা,দোয়ারাবাজার,জগন্নাথপুর,জামালগঞ্জ,শাল্লা,তাহিরপুর
+সিলেট|সিলেট|সিলেট সদর,বালাগঞ্জ,বিয়ানীবাজার,বিশ্বনাথ,কোম্পানীগঞ্জ,দক্ষিণ সুরমা,ফেঞ্চুগঞ্জ,গোলাপগঞ্জ,গোয়াইনঘাট,জৈন্তাপুর,কানাইঘাট,জকিগঞ্জ,ওসমানীনগর,কোতোয়ালী,জালালাবাদ,মোগলাবাজার,শাহপরান,এয়ারপোর্ট
+রংপুর|দিনাজপুর|দিনাজপুর সদর,বিরামপুর,বীরগঞ্জ,বিরল,বোচাগঞ্জ,চিরিরবন্দর,ফুলবাড়ী,ঘোড়াঘাট,হাকিমপুর,কাহারোল,খানসামা,নবাবগঞ্জ,পার্বতীপুর
+রংপুর|গাইবান্ধা|গাইবান্ধা সদর,ফুলছড়ি,গোবিন্দগঞ্জ,পলাশবাড়ী,সাদুল্লাপুর,সাঘাটা,সুন্দরগঞ্জ
+রংপুর|কুড়িগ্রাম|কুড়িগ্রাম সদর,ভুরুঙ্গামারী,চর রাজিবপুর,চিলমারী,ফুলবাড়ী,নাগেশ্বরী,রাজারহাট,রৌমারী,উলিপুর
+রংপুর|লালমনিরহাট|লালমনিরহাট সদর,আদিতমারী,হাতীবান্ধা,কালীগঞ্জ,পাটগ্রাম
+রংপুর|নীলফামারী|নীলফামারী সদর,ডিমলা,ডোমার,জলঢাকা,কিশোরগঞ্জ,সৈয়দপুর
+রংপুর|পঞ্চগড়|পঞ্চগড় সদর,আটোয়ারী,বোদা,দেবীগঞ্জ,তেতুলিয়া
+রংপুর|রংপুর|রংপুর সদর,বদরগঞ্জ,গঙ্গাচড়া,কাউনিয়া,মিঠাপুকুর,পীরগাছা,পীরগঞ্জ,তারাগঞ্জ,কোতোয়ালী,তাজহাট,হারাগাছ
+রংপুর|ঠাকুরগাঁও|ঠাকুরগাঁও সদর,বালিয়াডাঙ্গী,হরিপুর,পীরগঞ্জ,রাণীশংকৈল
+ময়মনসিংহ|জামালপুর|জামালপুর সদর,বকশীগঞ্জ,দেওয়ানগঞ্জ,ইসলামপুর,মাদারগঞ্জ,মেলান্দহ,সরিষাবাড়ী
+ময়মনসিংহ|ময়মনসিংহ|ময়মনসিংহ সদর,ভালুকা,ধোবাউড়া,ফুলবাড়িয়া,গফরগাঁও,গৌরীপুর,হালুয়াঘাট,ঈশ্বরগঞ্জ,মুক্তাগাছা,নান্দাইল,ফুলপুর,ত্রিশাল,তারাকান্দা
+ময়মনসিংহ|নেত্রকোণা|নেত্রকোণা সদর,আটপাড়া,বারহাট্টা,দুর্গাপুর,খালিয়াজুরী,কলমাকান্দা,কেন্দুয়া,মদন,মোহনগঞ্জ,পূর্বধলা
+ময়মনসিংহ|শেরপুর|শেরপুর সদর,ঝিনাইগাতী,নাকলা,নালিতাবাড়ী,শ্রীবরদী`;
+const GEO=(()=>{const g={};GEO_RAW.trim().split('\n').forEach(l=>{const[d,s,u]=l.split('|');(g[d]=g[d]||{})[s]=u.split(',').map(x=>x.trim()).filter(Boolean)});return g})();
+let ADR={nm:'',ph:'',dv:'',ds:'',up:'',ar:'',ad:''};
+function done(id,ph){
+ $('#sh').innerHTML=`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3>ধন্যবাদ! অর্ডার পাওয়া গেছে</h3><p>আপনার অর্ডার নম্বর: <b>${esc(id)}</b></p><p>আমাদের প্রতিনিধি শীঘ্রই <b>${esc(ph)}</b> নম্বরে কল করে অর্ডার কনফার্ম করবেন।</p><button class="btn" style="width:100%" id="ok">ঠিক আছে</button>`;
  $('#cl').onclick=$('#ok').onclick=close;
 }
 function draw(){
+ ['nm','ph','ar','ad'].forEach(k=>{const e=document.getElementById(k);if(e&&e.value!==undefined)ADR[k]=e.value});
  const sub=cart.reduce((a,b)=>a+P.find(p=>p.id===b.id).p*b.q,0);
- const area=(document.querySelector('input[name=ar]:checked')||{}).value||'80';
- const dl=cart.some(i=>P.find(p=>p.id===i.id).cb)?0:+area;
+ const combo=cart.some(i=>P.find(p=>p.id===i.id).cb),inC=ADR.ds==='চট্টগ্রাম';
+ const dl=combo?0:(ADR.ds?(inC?80:130):0);
+ const opt=(L,s,ph)=>`<option value="">${ph}</option>`+L.map(x=>`<option value="${esc(x)}"${x===s?' selected':''}>${esc(x)}</option>`).join('');
+ const dss=ADR.dv&&GEO[ADR.dv]?Object.keys(GEO[ADR.dv]):[],ups=ADR.ds&&GEO[ADR.dv]&&GEO[ADR.dv][ADR.ds]?GEO[ADR.dv][ADR.ds]:[];
  $('#sh').innerHTML=cart.length?`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3>অর্ডার কনফার্ম করুন</h3>${cart.map(i=>{const p=P.find(x=>x.id===i.id);return `<div class="li"><span>${p.n}<br><b>${tk(p.p)}</b></span><span class="q"><button data-m="${i.id}" aria-label="কমান">−</button>${bn(i.q)}<button data-p="${i.id}" aria-label="বাড়ান">+</button></span></div>`}).join('')}
 <button type="button" class="clr" data-clear><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>কার্ট খালি করুন</button>
-<form id="f" novalidate><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><label for="nm">আপনার নাম</label><input id="nm" type="text" maxlength="80" required autocomplete="name">
-<label for="ph">মোবাইল নম্বর</label><input id="ph" type="tel" placeholder="01XXXXXXXXX" inputmode="numeric" required autocomplete="tel">
-<label for="ad">পূর্ণ ঠিকানা</label><textarea id="ad" rows="2" maxlength="300" required autocomplete="street-address"></textarea>
-<label>ডেলিভারি এলাকা</label><div class="opt"><label><input type="radio" name="ar" value="80" ${area==='80'?'checked':''}>চট্টগ্রামের ভিতরে ৳৮০</label><label><input type="radio" name="ar" value="130" ${area==='130'?'checked':''}>চট্টগ্রামের বাইরে ৳১৩০</label></div>
+<form id="f" novalidate><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<label for="nm">আপনার নাম *</label><input id="nm" type="text" maxlength="80" required autocomplete="name" value="${esc(ADR.nm)}">
+<label for="ph">মোবাইল নম্বর * (১১ ডিজিট)</label><input id="ph" type="tel" placeholder="01XXXXXXXXX" inputmode="numeric" maxlength="16" required autocomplete="tel" value="${esc(ADR.ph)}">
+<label for="dv">বিভাগ *</label><select id="dv" required>${opt(Object.keys(GEO),ADR.dv,'বিভাগ বেছে নিন')}</select>
+<label for="ds">জেলা *</label><select id="ds" required${ADR.dv?'':' disabled'}>${opt(dss,ADR.ds,'জেলা বেছে নিন')}</select>
+<label for="up">উপজেলা / থানা *</label><select id="up" required${ADR.ds?'':' disabled'}>${opt(ups,ADR.up,'উপজেলা / থানা বেছে নিন')}</select>
+<label for="ar">এলাকা / ইউনিয়ন / ওয়ার্ড *</label><input id="ar" type="text" maxlength="100" placeholder="যেমন: দেওয়ানহাট, ৩ নং ওয়ার্ড" value="${esc(ADR.ar)}">
+<label for="ad">বাসা / রোড / গ্রাম (বিস্তারিত ঠিকানা) *</label><textarea id="ad" rows="2" maxlength="250" placeholder="বাসা নং, রোড নং, ল্যান্ডমার্ক…" autocomplete="street-address">${esc(ADR.ad)}</textarea>
+<div class="mu" style="font-size:13px;margin-top:6px">ডেলিভারি চার্জ: চট্টগ্রাম জেলায় ৳৮০, অন্য জেলায় ৳১৩০ · কম্বো প্যাকেজে ফ্রি</div>
 <label>পেমেন্ট</label><div class="sum" style="margin:0">ক্যাশ অন ডেলিভারি: পণ্য হাতে পেয়ে টাকা দিন</div>
-<div class="sum"><div><span>সাবটোটাল</span><span>${tk(sub)}</span></div><div><span>ডেলিভারি</span><span>${dl?tk(dl):'ফ্রি'}</span></div><div class="t"><span>সর্বমোট</span><span>${tk(sub+dl)}</span></div></div>
+<div class="sum"><div><span>সাবটোটাল</span><span>${tk(sub)}</span></div><div><span>ডেলিভারি</span><span>${combo?'ফ্রি':(ADR.ds?tk(dl):'জেলা বেছে নিন')}</span></div><div class="t"><span>সর্বমোট</span><span>${tk(sub+dl)}</span></div></div>
 <button class="btn" style="width:100%" type="submit">অর্ডার জমা দিন</button></form>`:`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3>আপনার কার্ট খালি</h3><p>পছন্দের প্রোডাক্ট যোগ করুন।</p>`;
  $('#cl').onclick=close;
  const f=$('#f');if(f){
-  f.querySelectorAll('input[name=ar]').forEach(r=>r.onchange=()=>{const s=['nm','ph','ad'].map(k=>$('#'+k).value);draw();['nm','ph','ad'].forEach((k,j)=>$('#'+k).value=s[j])});
-  f.onsubmit=async e=>{e.preventDefault();const ph=$('#ph').value.replace(/[\s-]/g,'').replace(/^\+?88/,''),b=f.querySelector('button[type=submit]');
-   if(!$('#nm').value.trim()||!$('#ad').value.trim()||!/^01[3-9]\d{8}$/.test(ph)){toast('নাম, ঠিকানা ও সঠিক মোবাইল নম্বর দিন');return}
+  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button[type=submit]');
+   ADR.nm=$('#nm').value.trim();ADR.ph=$('#ph').value;ADR.ar=$('#ar').value.trim();ADR.ad=$('#ad').value.trim();
+   let ph=ADR.ph.replace(/\D/g,'');if(ph.length===13&&ph.slice(0,2)==='88')ph=ph.slice(2);if(ph.length===10&&ph[0]==='1')ph='0'+ph;
+   if(!ADR.nm){toast('আপনার নাম দিন');return}
+   if(!/^01[3-9]\d{8}$/.test(ph)){toast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01XXXXXXXXX)');return}
+   if(!ADR.dv||!ADR.ds||!ADR.up){toast('বিভাগ, জেলা ও উপজেলা/থানা বেছে নিন');return}
+   if(!ADR.ar||!ADR.ad){toast('এলাকা ও বিস্তারিত ঠিকানা দিন');return}
    if(SCRIPT_URL.includes('PASTE')){toast('SCRIPT_URL এখনো সেট করা হয়নি');return}
    const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);return `${p.n} × ${i.q} = ${tk(p.p*i.q)}`}).join(' | ');
-   const body={name:$('#nm').value.trim(),phone:ph,address:$('#ad').value.trim(),area:area==='80'?'চট্টগ্রামের ভিতরে':'চট্টগ্রামের বাইরে',payment:'Cash on Delivery',items,subtotal:sub,delivery:dl,total:sub+dl,hp:f.hp.value};
+   const body={name:ADR.nm,phone:ph,division:ADR.dv,district:ADR.ds,upazila:ADR.up,area:ADR.ar,address:ADR.ad,zone:inC?'চট্টগ্রামের ভিতরে':'চট্টগ্রামের বাইরে',payment:'Cash on Delivery',items,subtotal:sub,delivery:dl,total:sub+dl,hp:f.hp.value};
    b.disabled=true;b.textContent='পাঠানো হচ্ছে…';
    try{const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();
-    if(!j.ok)throw new Error(j.error);cart=[];upd();done(j.orderId)}
+    if(!j.ok)throw new Error(j.error);cart=[];upd();ADR={nm:'',ph:'',dv:'',ds:'',up:'',ar:'',ad:''};done(j.orderId,ph)}
    catch(x){b.disabled=false;b.textContent='অর্ডার জমা দিন';toast('অর্ডার পাঠানো যায়নি, আবার চেষ্টা করুন বা কল করুন')}};
  }
 }
+document.addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('#f')&&['nm','ph','ar','ad'].includes(t.id))ADR[t.id]=t.value});
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#f'))return;
+ if(t.id==='dv'){ADR.dv=t.value;ADR.ds='';ADR.up='';draw()}else if(t.id==='ds'){ADR.ds=t.value;ADR.up='';draw()}else if(t.id==='up')ADR.up=t.value});
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-buy],[data-add],[data-p],[data-m],[data-c],[data-open],[data-dadd],[data-dbuy],[data-dq],[data-back],[data-clear],[data-sclear]');
  if(!t)return;const d=t.dataset;
