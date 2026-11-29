@@ -18,6 +18,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://misbaurrahman.github.io/luxuryshinekit/og-preview.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d71920">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luxury Shine">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
 <style>
 :root{--red:#d71920;--red-d:#a60f15;--red-rgb:215,25,32;--ink:#16181d;--bg:#f6f6f8;--card:#ffffff;--muted:#6b7280;--line:#e7e8ec;--gold:#f5b301;--ok:#12805c;--on-red:#ffffff;--white:#ffffff;--shadow:0 1px 3px rgba(0,0,0,.08);--lift:0 10px 24px rgba(0,0,0,.14);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -161,6 +166,9 @@ input:focus,textarea:focus{border-color:var(--red);outline:none}
 .img img,.dimg img{width:100%;height:100%;object-fit:contain}
 .ch{margin:26px 0 10px;font-size:18px;display:flex;align-items:baseline;gap:8px}.ch small{color:var(--muted);font-weight:500;font-size:13px}
 .mu{color:var(--muted)}
+.inst{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:56;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:10px;font-weight:600}
+.inst[hidden]{display:none}.inst span{flex:1}.inst .btn{min-height:36px;padding:0 14px;font-size:14px}.inst .x2{background:none;border:0;color:inherit;font-size:24px;width:32px;height:32px;padding:0}
+@media (min-width:1000px){.inst{left:auto;right:20px;bottom:20px;max-width:360px}}
 .search input{padding:0 44px 0 42px;font-size:16px}
 input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
 .search .si{position:absolute;left:15px;top:22px;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
@@ -321,6 +329,7 @@ mark{background:rgba(var(--red-rgb),.2);color:inherit;border-radius:3px;padding:
 </nav>
 
 <div class="dv" id="dv" role="dialog" aria-modal="true" aria-label="প্রোডাক্টের বিস্তারিত"></div>
+<div class="inst" id="inst" hidden><span>অ্যাপের মতো ব্যবহার করুন</span><button type="button" class="btn s" id="instb">ইনস্টল</button><button type="button" class="x2" id="instx" aria-label="বন্ধ করুন">×</button></div>
 <div class="ov" id="ov"></div>
 <div class="sheet" id="sh" role="dialog" aria-modal="true" aria-label="অর্ডার"></div>
 <div class="toast" id="tt"></div>
@@ -398,14 +407,16 @@ $('#chips').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="chip${k=
   io2.observe(w);
  }
 })();
-const thumb=x=>`<img src="images/${x.id}.jpg" alt="${x.n}" loading="lazy" data-fb="${x.a}|${x.c}">`;
+const imgSrc=x=>x.img?(/^https?:\/\//.test(x.img)?x.img:'images/'+x.img):'images/'+x.id+'.jpg';
+const thumb=x=>`<img src="${esc(imgSrc(x))}" alt="${esc(x.n)}" loading="lazy" data-fb="${x.a}|${x.c}">`;
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.fb){const[a,c]=t.dataset.fb.split('|'),s=document.createElement('div');s.innerHTML=`<svg style="color:var(${c})"><use href="#${a}"/></svg>`;t.replaceWith(s.firstChild)}},true);
 const card=x=>`<article class="card" data-open="${x.id}" tabindex="0" role="button" aria-label="${x.n}"><div class="img">${thumb(x)}</div><div class="cb"><h3>${hl(x.n)}</h3>${x.k?`<small class="mu">${bn(x.k.length)}টি আইটেম · ফ্রি ডেলিভারি</small>`:''}<div class="price">${tk(x.p)}</div><div class="b"><button class="btn" data-buy="${x.id}">অর্ডার করুন</button><button class="ib" data-add="${x.id}" aria-label="কার্টে যোগ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>`;
 const nz=s=>String(s).toLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[^a-z0-9\u0980-\u09ff]+/g,'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AL0={'শ্যাম্পু':['shampoo'],'ব্রাশ':['brush'],'তোয়ালে':['towel'],'টাওয়েল':['towel'],'হর্ন':['horn'],'লাইট':['light'],'ফগ':['fog'],'বাতি':['light'],'অয়েল':['oil'],'তেল':['oil'],'অকটেন':['octane'],'চেইন':['chain'],'গ্লাস':['glass'],'টায়ার':['tyre','tire'],'ড্যাশবোর্ড':['dashboard'],'পলিশ':['polish'],'ক্লিনার':['cleaner'],'স্প্রে':['spray'],'কম্বো':['combo'],'বাইক':['bike'],'কার':['car'],'সিএনজি':['cng'],'ওয়্যার':['wire'],'তার':['wire'],'ওয়াশ':['wash'],'পেইন্ট':['paint'],'লুব':['lube'],'লেদার':['leather'],'কিট':['kit'],'ইঞ্জিন':['engine'],'ওয়াটারলেস':['waterless'],'স্পঞ্জ':['sponge'],'ডাস্টার':['duster'],'ওয়ারেন্টি':['fog','light']};
 const AL={};Object.keys(AL0).forEach(k=>AL[nz(k)]=AL0[k]);
-P.forEach(x=>{x.ix=[x.n,x.id,CATS[x.cat],x.cb?'combo package':'',...(x.k||[])].map(nz).join('|');x.nn=nz(x.n)});
+const idx=()=>P.forEach(x=>{x.ix=[x.n,x.id,CATS[x.cat],x.cb?'combo package':'',...(x.k||[])].map(nz).join('|');x.nn=nz(x.n)});
+idx();
 const toks=q=>String(q).trim().split(/\s+/).map(t=>{const n=nz(t);return n?[n,...(AL[n]||[])]:null}).filter(Boolean);
 function find(q){
  const T=toks(q),z=nz(q);if(!T.length)return[];
@@ -478,7 +489,7 @@ function show(x){
 <div class="da"><button class="btn" data-dbuy>এখনই অর্ডার করুন</button><button class="btn g" data-dadd>কার্টে যোগ করুন</button><a class="btn g" href="tel:+8801806743758">কল করে অর্ডার করুন</a></div></div></div>
 <dl class="spec">${row('প্রোডাক্ট কোড',x.id.toUpperCase())}${row('ক্যাটাগরি',CATS[x.cat])}${row('ব্র্যান্ড',br)}${row('সাইজ / পরিমাণ',size)}${row('ওয়ারেন্টি',x.w?'১ বছর':'')}${row('পেমেন্ট','শুধু ক্যাশ অন ডেলিভারি')}${row('প্যাকেজের আইটেম',x.k?bn(x.k.length)+'টি':'')}${row('ডেলিভারি চার্জ',x.cb?'ফ্রি':'চট্টগ্রামের ভিতরে ৳৮০ · বাইরে ৳১৩০')}</dl>
 ${x.k?`<h2>এই প্যাকেজে যা যা থাকছে</h2><ul class="its">${x.k.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}
-<h2>প্রোডাক্ট সম্পর্কে</h2><p>${DESC[x.cat]}</p>
+<h2>প্রোডাক্ট সম্পর্কে</h2><p>${x.d?esc(x.d):DESC[x.cat]}</p>
 <h2>একই ক্যাটাগরির আরও প্রোডাক্ট</h2><div class="grid">${rel.map(card).join('')}</div></div>`;
  $('#dv').classList.add('on');$('#dv').scrollTop=0;document.body.style.overflow='hidden';document.title=x.n+' | Luxury Shine Kit';
 }
@@ -576,6 +587,28 @@ document.querySelectorAll('.r').forEach(e=>io.observe(e));
 })();
 addEventListener('hashchange',route);
 render();upd();route();
+/* ---- catalog from Google Sheet (falls back to the built-in list) ---- */
+const CMB=['bk','cr','cn','ls'],DI={chem:'bottle',oil:'bottle',tool:'brush',light:'light',horn:'horn',cng:'wire'},ICN=['can','bottle','jug','brush','towel','light','horn','wire','box'];
+function fromSheet(list){
+ const np=(Array.isArray(list)?list:[]).filter(p=>p&&p.id&&CATS[p.cat]&&p.cat!=='all'&&p.name&&+p.price>0).map(p=>{const cb=CMB.includes(p.cat);
+  return{id:String(p.id),cat:p.cat,n:String(p.name),p:+p.price,a:ICN.includes(p.icon)?p.icon:(cb?'box':DI[p.cat]||'bottle'),c:COL[p.cat],w:p.warranty?1:0,k:p.items&&p.items.length?p.items:undefined,cb:cb?1:0,img:p.img||'',d:p.desc||''}});
+ if(!np.length)return false;
+ P.length=0;np.forEach(x=>P.push(x));idx();
+ cart=cart.filter(i=>P.find(p=>p.id===i.id)&&i.q>0);upd();render();route();return true;
+}
+(async()=>{
+ if(SCRIPT_URL.includes('PASTE'))return;
+ try{const c=JSON.parse(localStorage.getItem('lsk_prod')||'null');if(c&&c.l)fromSheet(c.l)}catch(e){}
+ try{const r=await fetch(SCRIPT_URL+'?action=products',{cache:'no-store'}),j=await r.json();
+  if(j.ok&&fromSheet(j.products))try{localStorage.setItem('lsk_prod',JSON.stringify({t:Date.now(),l:j.products}))}catch(e){}}catch(e){}
+})();
+/* ---- installable app (PWA) ---- */
+if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let dip=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;let off=false;try{off=localStorage.getItem('lskinst')==='1'}catch(x){}if(!off)setTimeout(()=>{$('#inst').hidden=false},6000)});
+$('#instb').onclick=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;$('#inst').hidden=true};
+$('#instx').onclick=()=>{$('#inst').hidden=true;try{localStorage.setItem('lskinst','1')}catch(e){}};
+addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 </script>
 </body>
 </html>

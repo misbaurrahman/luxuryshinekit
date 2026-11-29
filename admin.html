@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Luxury Shine Kit</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--red:#d71920;--red-d:#a60f15;--ink:#16181d;--bg:#f4f5f8;--card:#ffffff;--muted:#6b7280;--line:#e5e7ec;--ok:#12805c;--blue:#2563eb;--amber:#d97706;--white:#ffffff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--red:#ef3a41;--ink:#f3f4f6;--bg:#0f1013;--card:#181a1f;--muted:#9aa0ab;--line:#2a2d35;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Hind Siliguri',system-ui,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--red);background:var(--red);color:var(--white);font-weight:700}
+.btn.g{background:transparent;color:var(--red)}.btn.s{min-height:34px;padding:0 12px;font-size:13px}.btn:disabled{opacity:.5}
+.lg{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lc{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.lc img{width:84px;height:84px;border-radius:14px;display:block;margin:0 auto 8px}
+.lc h1{font-size:20px;text-align:center;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+input[type=text],input[type=password],input[type=number],input[type=url],select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+.err{color:var(--red);font-size:13px;min-height:20px;margin-top:6px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;display:flex;align-items:center;gap:10px}
+.bar img{width:36px;height:36px;border-radius:8px}.bar b{flex:1;font-size:16px}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}
+main{max-width:980px;margin:0 auto;padding:14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+.tabs button{border:0;background:none;min-height:52px;font-weight:600;font-size:13px;color:var(--muted);position:relative}
+.tabs button.on{color:var(--red)}
+.tabs .dotn{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--red);color:var(--white);font-size:11px;display:grid;place-items:center;padding:0 5px}
+.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.k small{color:var(--muted)}.k b{display:block;font-size:24px;line-height:1.2}.k.r b{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.card h2{font-size:16px;margin:0 0 10px}
+.ch{display:flex;align-items:flex-end;gap:8px;height:130px}
+.ch div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--muted)}
+.ch i{display:block;width:100%;max-width:34px;background:var(--red);border-radius:6px 6px 0 0;min-height:2px}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tb input,.tb select{flex:1;min-width:140px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chip.on{background:var(--red);border-color:var(--red);color:var(--white)}
+.od{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.od summary{list-style:none;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;cursor:pointer}
+.od summary::-webkit-details-marker{display:none}
+.od .t{font-weight:700}.od .m{color:var(--muted);font-size:13px}.od .a{font-weight:700;text-align:right}
+.bd{display:inline-block;border-radius:999px;padding:0 10px;font-size:12px;font-weight:700;color:var(--white);background:var(--muted)}
+.bd.New{background:var(--red)}.bd.Confirmed{background:var(--blue)}.bd.Shipped{background:var(--amber)}.bd.Delivered{background:var(--ok)}
+.ob{padding:0 14px 14px;border-top:1px dashed var(--line)}
+.ob p{margin:8px 0}.ob ul{margin:6px 0;padding-left:18px}
+.st{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.st button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:600}
+.st button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ac{display:flex;gap:8px;flex-wrap:wrap}
+.pr{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:8px}
+.pr .th{width:52px;height:52px;border-radius:10px;background:var(--bg);display:grid;place-items:center;overflow:hidden;font-size:11px;color:var(--muted)}
+.pr .th img{width:100%;height:100%;object-fit:contain}
+.pr b{display:block;line-height:1.35}.pr small{color:var(--muted)}
+.pr.off{opacity:.55}
+.sw{position:relative;width:44px;height:26px;border-radius:13px;background:var(--line);border:0;padding:0;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--white);transition:transform .2s}
+.sw.on{background:var(--ok)}.sw.on::after{transform:translateX(18px)}
+.md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.md.on{display:flex}
+.mb{background:var(--card);width:100%;max-width:560px;max-height:94vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.mb h3{margin:0 0 6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-weight:500}.chk input{width:20px;height:20px;accent-color:var(--red)}
+.pv{width:84px;height:84px;border-radius:12px;background:var(--bg);display:grid;place-items:center;overflow:hidden;margin-top:6px}
+.pv img{width:100%;height:100%;object-fit:contain}
+.ft{display:flex;gap:8px;margin-top:16px}.ft .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:999px;opacity:0;transition:.3s;z-index:90;font-weight:600;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.em{text-align:center;color:var(--muted);padding:30px 10px}
+@media (min-width:720px){.kp{grid-template-columns:repeat(4,1fr)}.md{align-items:center}.mb{border-radius:20px}}
+</style>
+</head>
+<body>
+<section class="lg" id="login">
+ <div class="lc">
+  <img src="logo.png" alt="Luxury Shine Kit">
+  <h1>অ্যাডমিন লগইন</h1>
+  <div id="urlrow" hidden><label for="lu">Apps Script Web App URL</label><input id="lu" type="url" placeholder="https://script.google.com/macros/s/.../exec"></div>
+  <label for="lp">পাসওয়ার্ড (ADMIN_KEY)</label>
+  <input id="lp" type="password" autocomplete="current-password">
+  <label class="chk"><input id="lr" type="checkbox" checked>এই ডিভাইসে মনে রাখুন</label>
+  <div class="err" id="le" role="alert"></div>
+  <button class="btn" id="lb" style="width:100%">লগইন</button>
+ </div>
+</section>
+
+<div id="app" hidden>
+ <header class="bar"><img src="logo.png" alt=""><b id="ttl">ড্যাশবোর্ড</b>
+  <button class="ib" id="rf" aria-label="রিফ্রেশ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg></button>
+  <button class="ib" id="lo" aria-label="লগআউট"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+ </header>
+ <main id="view"></main>
+ <nav class="tabs"><button data-t="dash" class="on">ড্যাশবোর্ড</button><button data-t="orders">অর্ডার<span class="dotn" id="nb" hidden></span></button><button data-t="prods">প্রোডাক্ট</button></nav>
+</div>
+
+<div class="md" id="md"><div class="mb" id="mb" role="dialog" aria-modal="true"></div></div>
+<div id="toast"></div>
+
+<script>
+const SCRIPT_URL='PASTE_YOUR_WEB_APP_URL_HERE';
+const CATS={bk:'বাইক কম্বো',cr:'কার কম্বো',cn:'সিএনজি কম্বো',ls:'LS স্পেশাল কিট',chem:'স্প্রে, শ্যাম্পু ও কেমিক্যাল',oil:'ইঞ্জিন অয়েল ও ফুয়েল',tool:'ব্রাশ ও ক্লিনিং টুলস',light:'ফগ লাইট',horn:'হর্ন',cng:'সিএনজি পার্টস'};
+const ICONS={can:'ক্যান স্প্রে',bottle:'বোতল',jug:'জগ / গ্যালন',brush:'ব্রাশ',towel:'তোয়ালে',light:'লাইট',horn:'হর্ন',wire:'ওয়্যার',box:'বক্স (কম্বো)'};
+const ST={New:'নতুন',Confirmed:'কনফার্মড',Shipped:'শিপড',Delivered:'ডেলিভারড',Cancelled:'বাতিল'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>Number(n).toLocaleString('bn-BD'),tk=n=>'৳'+bn(n);
+let URL_=localStorage.getItem('lsk_admin_url')||SCRIPT_URL,KEY=sessionStorage.getItem('lsk_admin_key')||localStorage.getItem('lsk_admin_key')||'';
+let orders=[],prods=[],tab='dash',of='all',oq='',pc='all',pq='',lastNew=-1,busy=false;
+
+async function api(action,data){
+ const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,key:KEY},data||{}))});
+ const j=await r.json();if(!j.ok)throw new Error(j.error||'Error');return j;
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+const isUrlSet=()=>!String(URL_).includes('PASTE');
+
+/* ---------- login ---------- */
+function showLogin(msg){$('#app').hidden=true;$('#login').hidden=false;$('#urlrow').hidden=isUrlSet();$('#le').textContent=msg||''}
+async function login(){
+ const u=$('#urlrow').hidden?URL_:$('#lu').value.trim(),k=$('#lp').value;
+ if(!u||u.includes('PASTE')){$('#le').textContent='Web App URL দিন';return}
+ if(!k){$('#le').textContent='পাসওয়ার্ড দিন';return}
+ URL_=u;KEY=k;$('#lb').disabled=true;$('#le').textContent='';
+ try{await api('login');
+  localStorage.setItem('lsk_admin_url',URL_);
+  (($('#lr').checked?localStorage:sessionStorage)).setItem('lsk_admin_key',KEY);
+  $('#lp').value='';enter();
+ }catch(e){KEY='';$('#le').textContent=e.message==='Failed to fetch'?'সার্ভারে সংযোগ হয়নি। URL ও ইন্টারনেট চেক করুন।':e.message}
+ $('#lb').disabled=false;
+}
+function logout(){KEY='';localStorage.removeItem('lsk_admin_key');sessionStorage.removeItem('lsk_admin_key');showLogin()}
+async function enter(){$('#login').hidden=true;$('#app').hidden=false;await load(true)}
+
+/* ---------- data ---------- */
+async function load(first){
+ if(busy)return;busy=true;
+ try{
+  const [o,p]=await Promise.all([api('orders'),api('allProducts')]);
+  const prevNew=orders.filter(x=>x.status==='New').length;
+  orders=o.orders;prods=p.products;
+  const nn=orders.filter(x=>x.status==='New').length;
+  if(!first&&lastNew>=0&&nn>lastNew){toast('নতুন অর্ডার এসেছে');beep()}
+  lastNew=nn;
+  const b=$('#nb');b.hidden=!nn;b.textContent=bn(nn);
+  draw();
+ }catch(e){
+  if(/password|ADMIN_KEY|attempts/i.test(e.message))showLogin(e.message);else toast(e.message==='Failed to fetch'?'সংযোগ সমস্যা':e.message);
+ }
+ busy=false;
+}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(a.currentTime+.18)}catch(e){}}
+
+/* ---------- views ---------- */
+function draw(){
+ const opened=[...document.querySelectorAll('details.od[open] [data-id]')].map(x=>x.dataset.id);
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ $('#ttl').textContent={dash:'ড্যাশবোর্ড',orders:'অর্ডার',prods:'প্রোডাক্ট'}[tab];
+ $('#view').innerHTML=tab==='dash'?dash():tab==='orders'?ordersView():prodsView();
+ if(opened.length)document.querySelectorAll('details.od').forEach(d=>{const b=d.querySelector('[data-id]');if(b&&opened.includes(b.dataset.id))d.open=true});
+}
+const dhaka=d=>new Date((d||Date.now())+6*36e5).toISOString().slice(0,10);
+function dash(){
+ const today=dhaka(),ok=o=>o.status!=='Cancelled';
+ const sum=a=>a.filter(ok).reduce((s,o)=>s+o.total,0);
+ const t=orders.filter(o=>o.time.slice(0,10)===today),m=orders.filter(o=>o.time.slice(0,7)===today.slice(0,7));
+ const nw=orders.filter(o=>o.status==='New').length;
+ const days=[...Array(7)].map((_,i)=>{const d=dhaka(Date.now()-(6-i)*864e5);return{d,v:sum(orders.filter(o=>o.time.slice(0,10)===d))}});
+ const mx=Math.max(1,...days.map(x=>x.v));
+ const by=s=>orders.filter(o=>o.status===s).length;
+ return `<div class="kp"><div class="k r"><small>আজকের অর্ডার</small><b>${bn(t.length)}</b></div><div class="k"><small>আজকের বিক্রি</small><b>${tk(sum(t))}</b></div><div class="k"><small>এই মাসের বিক্রি</small><b>${tk(sum(m))}</b></div><div class="k r"><small>নতুন (পেন্ডিং)</small><b>${bn(nw)}</b></div></div>
+ <div class="card"><h2>গত ৭ দিনের বিক্রি</h2><div class="ch">${days.map(x=>`<div><i style="height:${Math.round(x.v/mx*100)}%" title="${tk(x.v)}"></i>${bn(+x.d.slice(8))}</div>`).join('')}</div></div>
+ <div class="card"><h2>স্ট্যাটাস অনুযায়ী</h2>${Object.keys(ST).map(s=>`<span class="bd ${s}" style="margin:0 6px 6px 0">${ST[s]}: ${bn(by(s))}</span>`).join('')}
+ <p style="margin:8px 0 0"><button class="btn s" data-go="orders" data-f="New">নতুন অর্ডার দেখুন</button></p></div>
+ <div class="card"><h2>দ্রুত তথ্য</h2><p style="margin:0">মোট অর্ডার: <b>${bn(orders.length)}</b> · প্রোডাক্ট: <b>${bn(prods.length)}</b> (চালু: ${bn(prods.filter(p=>p.active).length)})</p></div>`;
+}
+function ordersView(){
+ const q=oq.toLowerCase();
+ const L=orders.filter(o=>(of==='all'||o.status===of)&&(!q||(o.id+' '+o.name+' '+o.phone).toLowerCase().includes(q)));
+ const chips=['all',...Object.keys(ST)].map(s=>`<button class="chip${of===s?' on':''}" data-f="${s}">${s==='all'?'সব':ST[s]} ${bn(s==='all'?orders.length:orders.filter(o=>o.status===s).length)}</button>`).join('');
+ return `<div class="tb"><input type="text" id="oqi" placeholder="নাম, মোবাইল বা অর্ডার নম্বর…" value="${esc(oq)}"></div><div class="chips">${chips}</div>`+
+ (L.length?L.map(o=>`<details class="od"><summary><span class="t">${esc(o.name)} <span class="m">· ${esc(o.id)}</span></span><span class="a">${tk(o.total)}</span><span class="m">${esc(o.time.slice(5,16))} · ${esc(o.area)}</span><span style="text-align:right"><span class="bd ${esc(o.status)}">${ST[o.status]||esc(o.status)}</span></span></summary>
+ <div class="ob"><p>📞 <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a><br>${esc(o.address)}</p>
+ <ul>${o.items.split(' | ').map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+ <p class="m">সাবটোটাল ${tk(o.subtotal)} · ডেলিভারি ${o.delivery?tk(o.delivery):'ফ্রি'} · <b>COD ${tk(o.total)}</b></p>
+ ${o.note?`<p class="m">নোট: ${esc(o.note)}</p>`:''}
+ <div class="st">${Object.keys(ST).map(s=>`<button class="${o.status===s?'on':''}" data-st="${s}" data-id="${esc(o.id)}">${ST[s]}</button>`).join('')}</div>
+ <div class="ac"><a class="btn s g" href="tel:${esc(o.phone)}">কল</a><a class="btn s g" target="_blank" rel="noopener" href="https://wa.me/88${esc(o.phone)}">WhatsApp</a><button class="btn s g" data-print="${esc(o.id)}">স্লিপ প্রিন্ট</button><button class="btn s g" data-note="${esc(o.id)}">নোট</button></div></div></details>`).join(''):'<div class="em">কোনো অর্ডার নেই</div>');
+}
+function prodsView(){
+ const q=pq.toLowerCase();
+ const L=prods.filter(p=>(pc==='all'||p.cat===pc)&&(!q||(p.id+' '+p.name).toLowerCase().includes(q)));
+ return `<div class="tb"><input type="text" id="pqi" placeholder="প্রোডাক্ট বা কোড খুঁজুন…" value="${esc(pq)}"><select id="pci"><option value="all">সব ক্যাটাগরি</option>${Object.keys(CATS).map(k=>`<option value="${k}"${pc===k?' selected':''}>${CATS[k]}</option>`).join('')}</select><button class="btn" data-new>+ নতুন প্রোডাক্ট</button></div>`+
+ (L.length?L.map(p=>`<div class="pr${p.active?'':' off'}"><div class="th">${thumb(p)}</div><div><b>${esc(p.name)}</b><small>${esc(p.id)} · ${CATS[p.cat]||esc(p.cat)} · <b style="display:inline;color:var(--red)">${tk(p.price)}</b></small></div><div style="display:grid;gap:6px;justify-items:end"><button class="sw${p.active?' on':''}" data-tg="${esc(p.id)}" aria-label="চালু/বন্ধ"></button><button class="btn s g" data-ed="${esc(p.id)}">এডিট</button></div></div>`).join(''):'<div class="em">কোনো প্রোডাক্ট নেই</div>');
+}
+const imgSrc=p=>p.img?(/^https?:/.test(p.img)?p.img:'images/'+p.img):'images/'+p.id+'.jpg';
+const thumb=p=>`<img src="${esc(imgSrc(p))}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('No img'))">`;
+
+/* ---------- order actions ---------- */
+async function setSt(id,s){
+ try{await api('status',{id,status:s});const o=orders.find(x=>x.id===id);if(o)o.status=s;toast('স্ট্যাটাস আপডেট হয়েছে');
+  const nn=orders.filter(x=>x.status==='New').length;lastNew=nn;const b=$('#nb');b.hidden=!nn;b.textContent=bn(nn);draw()}
+ catch(e){toast(e.message)}
+}
+async function setNote(id){
+ const o=orders.find(x=>x.id===id),n=prompt('এই অর্ডারের নোট:',o.note||'');if(n===null)return;
+ try{await api('status',{id,status:o.status,note:n});o.note=n;draw();toast('নোট সেভ হয়েছে')}catch(e){toast(e.message)}
+}
+function printSlip(id){
+ const o=orders.find(x=>x.id===id);if(!o)return;
+ const w=open('','_blank','width=420,height=680');if(!w){toast('পপ-আপ অনুমতি দিন');return}
+ w.document.write(`<!DOCTYPE html><meta charset="utf-8"><title>${esc(o.id)}</title><style>body{font:14px/1.5 sans-serif;margin:12px;width:76mm}h2{margin:0 0 4px}hr{border:0;border-top:1px dashed #000}.t{font-size:18px;font-weight:700}li{margin:2px 0}</style>
+ <h2>Luxury Shine Kit</h2><div>Hotline: 01806-743758</div><hr><div><b>${esc(o.id)}</b> · ${esc(o.time)}</div><hr>
+ <div><b>${esc(o.name)}</b><br>${esc(o.phone)}<br>${esc(o.address)}<br>(${esc(o.area)})</div><hr>
+ <ul style="padding-left:16px;margin:4px 0">${o.items.split(' | ').map(i=>`<li>${esc(i)}</li>`).join('')}</ul><hr>
+ <div>Subtotal: ${o.subtotal} | Delivery: ${o.delivery}</div><div class="t">Cash on Delivery: ৳${o.total}</div>${o.note?`<hr><div>Note: ${esc(o.note)}</div>`:''}`);
+ w.document.close();w.focus();setTimeout(()=>w.print(),300);
+}
+
+/* ---------- product editor ---------- */
+function editor(p){
+ const n=!p;p=p||{id:'',active:true,cat:'chem',name:'',price:'',icon:'',img:'',warranty:false,items:[],desc:'',sort:(Math.max(0,...prods.map(x=>x.sort))+10)};
+ $('#mb').innerHTML=`<h3>${n?'নতুন প্রোডাক্ট':'প্রোডাক্ট এডিট'}</h3>
+ <div class="row2"><div><label for="f_id">কোড (ID)</label><input id="f_id" type="text" value="${esc(p.id)}" ${n?'':'disabled'} maxlength="20"></div><div><label for="f_pr">দাম (৳)</label><input id="f_pr" type="number" min="0" inputmode="numeric" value="${esc(p.price)}"></div></div>
+ <label for="f_nm">নাম</label><input id="f_nm" type="text" maxlength="120" value="${esc(p.name)}">
+ <div class="row2"><div><label for="f_ct">ক্যাটাগরি</label><select id="f_ct">${Object.keys(CATS).map(k=>`<option value="${k}"${p.cat===k?' selected':''}>${CATS[k]}</option>`).join('')}</select></div><div><label for="f_ic">আইকন (ছবি না থাকলে)</label><select id="f_ic"><option value="">অটো</option>${Object.keys(ICONS).map(k=>`<option value="${k}"${p.icon===k?' selected':''}>${ICONS[k]}</option>`).join('')}</select></div></div>
+ <label for="f_im">ছবি (URL বা ফাইলের নাম)</label><input id="f_im" type="text" value="${esc(p.img)}" placeholder="খালি রাখলে images/${esc(p.id||'ID')}.jpg">
+ <div style="display:flex;gap:10px;align-items:center"><div class="pv" id="pv">${p.id||p.img?thumb(p):''}</div><div><input id="f_up" type="file" accept="image/*" hidden><button class="btn s g" id="upb" type="button">ছবি আপলোড</button><div class="m" id="ups" style="font-size:12px;color:var(--muted)"></div></div></div>
+ <label for="f_it">প্যাকেজের আইটেম (কম্বো হলে, প্রতি লাইনে একটি)</label><textarea id="f_it" rows="4">${esc(p.items.join('\n'))}</textarea>
+ <label for="f_ds">বিবরণ (ঐচ্ছিক)</label><textarea id="f_ds" rows="2" maxlength="500">${esc(p.desc)}</textarea>
+ <div class="row2"><div><label for="f_so">ক্রম (Sort)</label><input id="f_so" type="number" value="${esc(p.sort)}"></div><div><label class="chk"><input id="f_w" type="checkbox"${p.warranty?' checked':''}>১ বছর ওয়ারেন্টি</label><label class="chk"><input id="f_ac" type="checkbox"${p.active?' checked':''}>ওয়েবসাইটে চালু</label></div></div>
+ <div class="err" id="fe"></div>
+ <div class="ft">${n?'':'<button class="btn g" id="fd" type="button">মুছুন</button>'}<button class="btn g" id="fc" type="button">বাতিল</button><button class="btn" id="fs" type="button">সেভ</button></div>`;
+ $('#md').classList.add('on');
+ $('#fc').onclick=closeM;
+ $('#upb').onclick=()=>$('#f_up').click();
+ $('#f_up').onchange=async e=>{const f=e.target.files[0];if(!f)return;const id=$('#f_id').value.trim()||'img';$('#ups').textContent='আপলোড হচ্ছে…';
+  try{const b=await toJpeg(f,900);const r=await api('upload',{name:id,data:b});$('#f_im').value=r.url;$('#pv').innerHTML=`<img src="${esc(r.url)}" alt="">`;$('#ups').textContent='আপলোড হয়েছে'}catch(x){$('#ups').textContent=x.message}};
+ $('#fs').onclick=async()=>{
+  const pr={id:$('#f_id').value.trim(),cat:$('#f_ct').value,name:$('#f_nm').value.trim(),price:$('#f_pr').value,icon:$('#f_ic').value,img:$('#f_im').value.trim(),warranty:$('#f_w').checked,active:$('#f_ac').checked,items:$('#f_it').value.split('\n').map(s=>s.trim()).filter(Boolean),desc:$('#f_ds').value.trim(),sort:$('#f_so').value};
+  if(!pr.id||!pr.name||pr.price===''){$('#fe').textContent='কোড, নাম ও দাম দিন';return}
+  $('#fs').disabled=true;
+  try{await api('saveProduct',{product:pr,isNew:n});toast('সেভ হয়েছে');closeM();const r=await api('allProducts');prods=r.products;draw()}
+  catch(x){$('#fe').textContent=x.message;$('#fs').disabled=false}
+ };
+ if(!n)$('#fd').onclick=async()=>{if(!confirm('এই প্রোডাক্ট মুছে ফেলবেন?'))return;try{await api('deleteProduct',{id:p.id});toast('মুছে ফেলা হয়েছে');closeM();const r=await api('allProducts');prods=r.products;draw()}catch(x){$('#fe').textContent=x.message}};
+}
+function closeM(){$('#md').classList.remove('on')}
+function toJpeg(file,max){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82).split(',')[1])};im.onerror=()=>rej(new Error('ছবি পড়া যায়নি'));im.src=URL.createObjectURL(file)})}
+async function toggle(id){
+ const p=prods.find(x=>x.id===id);if(!p)return;
+ try{await api('saveProduct',{product:Object.assign({},p,{active:!p.active}),isNew:false});p.active=!p.active;draw();toast(p.active?'চালু করা হয়েছে':'বন্ধ করা হয়েছে')}catch(e){toast(e.message)}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-t],[data-f],[data-st],[data-print],[data-note],[data-new],[data-ed],[data-tg],[data-go]');if(!t)return;const d=t.dataset;
+ if(d.go){tab=d.go;of=d.f||'all';draw();return}
+ if(d.t){tab=d.t;draw();scrollTo(0,0);return}
+ if(d.st){setSt(d.id,d.st);return}
+ if(d.f&&t.classList.contains('chip')){of=d.f;draw();return}
+ if(d.print){printSlip(d.print);return}
+ if(d.note){setNote(d.note);return}
+ if(d.new!==undefined){editor();return}
+ if(d.ed){editor(prods.find(p=>p.id===d.ed));return}
+ if(d.tg){toggle(d.tg)}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='oqi'){oq=e.target.value;const p=e.target.selectionStart;draw();const i=$('#oqi');i.focus();i.setSelectionRange(p,p)}
+ if(e.target.id==='pqi'){pq=e.target.value;const p=e.target.selectionStart;draw();const i=$('#pqi');i.focus();i.setSelectionRange(p,p)}
+});
+document.addEventListener('change',e=>{if(e.target.id==='pci'){pc=e.target.value;draw()}});
+$('#lb').onclick=login;$('#lp').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+$('#rf').onclick=()=>load();$('#lo').onclick=logout;
+$('#md').addEventListener('click',e=>{if(e.target.id==='md')closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+setInterval(()=>{if(KEY&&!document.hidden&&!$('#app').hidden&&!$('#md').classList.contains('on')&&document.activeElement.tagName!=='INPUT')load()},60000);
+if(KEY&&isUrlSet())enter();else showLogin();
+</script>
+</body>
+</html>
