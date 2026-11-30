@@ -167,6 +167,10 @@ select:disabled{opacity:.55}
 .img img,.dimg img{width:100%;height:100%;object-fit:contain}
 .ch{margin:26px 0 10px;font-size:18px;display:flex;align-items:baseline;gap:8px}.ch small{color:var(--muted);font-weight:500;font-size:13px}
 .mu{color:var(--muted)}
+.invb{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;border-radius:999px;background:var(--red);border:1px solid var(--red);color:var(--on-red);font-weight:700;font-size:14px;white-space:nowrap;transition:background .2s,transform .12s}
+.invb:hover{background:var(--red-d);border-color:var(--red-d)}.invb:active{transform:scale(.97)}
+.invb .idot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--card)}
+@media (max-width:339px){.invb{width:44px;padding:0;justify-content:center}.invb span{display:none}}
 [hidden]{display:none!important}
 .subc{padding:0 0 12px}
 .sbd{position:absolute;top:8px;right:8px;border-radius:8px;font-size:12px;font-weight:700;padding:0 8px;line-height:22px;color:var(--white);background:var(--muted)}
@@ -261,6 +265,7 @@ mark{background:rgba(var(--red-rgb),.2);color:inherit;border-radius:3px;padding:
 <a class="logo" href="#top" aria-label="Luxury Shine Kit"><img src="logo.png" alt="Luxury Shine Kit" width="48" height="48"></a>
 <div class="search"><input id="q" type="search" placeholder="প্রোডাক্ট বা কোড খুঁজুন…" aria-label="প্রোডাক্ট খুঁজুন"></div>
 <span class="sp"></span>
+<a class="invb" id="invb" href="invoice.html" aria-label="আপনার অর্ডারের ইনভয়েস দেখুন" title="অর্ডার ইনভয়েস"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>ইনভয়েস</span><i class="idot" id="invdot" hidden></i></a>
 <a class="ib" href="tel:+8801806743758" aria-label="কল করুন"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
 <button class="ib" id="cartb" aria-label="কার্ট"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cnt" id="cc">০</span></button>
 </div>
@@ -582,9 +587,10 @@ const GEO_RAW=`ঢাকা|ঢাকা|ধামরাই,দোহার,ক�
 ময়মনসিংহ|শেরপুর|শেরপুর সদর,ঝিনাইগাতী,নাকলা,নালিতাবাড়ী,শ্রীবরদী`;
 const GEO=(()=>{const g={};GEO_RAW.trim().split('\n').forEach(l=>{const[d,s,u]=l.split('|');(g[d]=g[d]||{})[s]=u.split(',').map(x=>x.trim()).filter(Boolean)});return g})();
 let ADR={nm:'',ph:'',dv:'',ds:'',up:'',ar:'',ad:''};
+function markInv(){try{const e=document.getElementById('invdot');if(e)e.hidden=!JSON.parse(localStorage.getItem('lsk_inv')||'[]').length}catch(x){}}
 function done(id,ph,inv){
  const u=inv&&inv.invoiceNo?'invoice.html?no='+encodeURIComponent(inv.invoiceNo)+'&t='+encodeURIComponent(inv.token):'';
- try{if(u){const L=JSON.parse(localStorage.getItem('lsk_inv')||'[]');L.unshift({no:inv.invoiceNo,t:inv.token,time:Date.now()});localStorage.setItem('lsk_inv',JSON.stringify(L.slice(0,10)))}}catch(e){}
+ try{if(u){const L=JSON.parse(localStorage.getItem('lsk_inv')||'[]');L.unshift({no:inv.invoiceNo,t:inv.token,time:Date.now()});localStorage.setItem('lsk_inv',JSON.stringify(L.slice(0,10)));markInv()}}catch(e){}
  $('#sh').innerHTML=`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3>ধন্যবাদ! অর্ডার পাওয়া গেছে</h3><p>আপনার অর্ডার নম্বর: <b>${esc(id)}</b></p>${inv&&inv.invoiceNo?`<p>ইনভয়েস নম্বর: <b>${esc(inv.invoiceNo)}</b> · মোট ${tk(inv.total)}</p>`:''}<p>আমাদের প্রতিনিধি শীঘ্রই <b>${esc(ph)}</b> নম্বরে কল করে অর্ডার কনফার্ম করবেন।</p>${u?`<a class="btn g" style="width:100%;margin-bottom:8px" target="_blank" rel="noopener" href="${u}">ইনভয়েস দেখুন / ডাউনলোড</a>`:''}<button class="btn" style="width:100%" id="ok">ঠিক আছে</button>`;
  $('#cl').onclick=$('#ok').onclick=close;
 }
@@ -752,6 +758,7 @@ async function loadSite(){
   if(j.ok&&applySite(j))try{localStorage.setItem('lsk_site',JSON.stringify({t:Date.now(),s:j}))}catch(e){}}catch(e){}
 }
 try{const c=JSON.parse(localStorage.getItem('lsk_site')||'null');if(c&&c.s)applySite(c.s)}catch(e){}
+markInv();
 loadSite();
 setInterval(()=>{if(!document.hidden)loadSite()},60000);
 /* ---- installable app (PWA) ---- */
