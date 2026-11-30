@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ইনভয়েস | Invoice</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--font:'Inter','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;--brand:#d71920;--ink:#14171f;--ink-2:#4b5262;--muted:#8a91a1;--line:#e4e7ee;--bg:#f2f3f7;--card:#ffffff;--white:#ffffff;--ok:#12805c;--amber:#d97706}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:var(--white);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(.92)}.btn:active{transform:scale(.98)}
+.btn.g{background:var(--card);color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:3px solid rgba(215,25,32,.35);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.lk{max-width:440px;margin:40px auto}.lk h1{font-size:21px;margin:0 0 4px}.lk p{margin:0 0 14px;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:12px 0 6px}
+input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card);font-size:16px}
+input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(215,25,32,.2)}
+.err{color:var(--brand);font-size:13px;min-height:22px;margin-top:8px}
+.rec{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.rec a{display:block;padding:8px 0;color:var(--brand);font-weight:600}
+.inv{padding:28px}
+.hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;border-bottom:2px solid var(--brand);padding-bottom:16px}
+.shop{display:flex;gap:12px;align-items:center}.shop img{width:64px;height:64px;border-radius:14px;border:1px solid var(--line);background:var(--white)}
+.shop b{font-size:18px;display:block;line-height:1.3}.shop small{color:var(--ink-2);display:block;line-height:1.5}
+.ti{text-align:right}.ti h1{margin:0;font-size:26px;letter-spacing:.12em;color:var(--brand)}
+.st{display:inline-block;margin-top:6px;border-radius:999px;padding:0 12px;font-size:12px;font-weight:700;line-height:24px;background:rgba(217,119,6,.14);color:var(--amber)}
+.st.paid{background:rgba(18,128,92,.14);color:var(--ok)}.st.cancelled{background:var(--line);color:var(--muted)}
+.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:18px 0}
+.mt h4{margin:0 0 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.mt p{margin:0;line-height:1.6}.mt .ph{font-size:17px;font-weight:700;letter-spacing:.02em}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th{background:#f6f7fa;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);text-align:left;padding:10px 12px}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tt{margin:16px 0 0 auto;width:min(340px,100%)}
+.tt div{display:flex;justify-content:space-between;padding:6px 0;color:var(--ink-2)}
+.tt .g{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font-size:19px;font-weight:700;color:var(--ink)}.tt .g b{color:var(--brand)}
+.pay{margin-top:20px;border:1px dashed var(--line);border-radius:12px;padding:12px 16px;color:var(--ink-2);font-size:14px}
+.ft{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+@media (max-width:560px){.ti{text-align:left}.inv{padding:18px}th:nth-child(3),td:nth-child(3){display:none}}
+@media print{body{background:var(--white)}.bar,.lk{display:none!important}.wrap{padding:0;max-width:none}.card{border:0;border-radius:0;padding:0}@page{size:A4;margin:14mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar" id="bar" hidden>
+  <button class="btn" onclick="window.print()">প্রিন্ট করুন</button>
+  <button class="btn g" onclick="window.print()" title="প্রিন্ট ডায়ালগে ‘Save as PDF’ বেছে নিন">PDF ডাউনলোড</button>
+  <a class="btn g" href="index.html">দোকানে ফিরে যান</a>
+ </div>
+ <div class="card lk" id="lk" hidden>
+  <h1>আপনার ইনভয়েস দেখুন</h1><p>ইনভয়েস নম্বর ও অর্ডারের সময় দেওয়া মোবাইল নম্বর লিখুন।</p>
+  <label for="no">ইনভয়েস নম্বর</label><input id="no" placeholder="INV-2026-0001" autocomplete="off">
+  <label for="ph">মোবাইল নম্বর (১১ ডিজিট)</label><input id="ph" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX">
+  <div class="err" id="le" role="alert"></div>
+  <button class="btn" id="go" style="width:100%">ইনভয়েস দেখুন</button>
+  <div class="rec" id="rec" hidden></div>
+ </div>
+ <div class="card inv" id="inv" hidden></div>
+</div>
+<script>
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxD0Rb2Lo0QeimGVUl4TonWBGnOvVWQPXCbGCzY84-bESVEsXjx_X-v4GERYjRdDHQP/exec';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>Number(n||0).toLocaleString('en-IN'),tk=n=>'৳'+N(n);
+const imgU=u=>/^https?:\/\//.test(u)||String(u).includes('/')?u:'images/'+u;
+const q=new URLSearchParams(location.search);
+async function fetchInv(no,phone,t){
+ const u=SCRIPT_URL+'?action=invoice&no='+encodeURIComponent(no)+(t?'&t='+encodeURIComponent(t):'&phone='+encodeURIComponent(phone||''));
+ const r=await fetch(u,{cache:'no-store'});return r.json();
+}
+function render(d){
+ const v=d.invoice,s=d.shop,st=v.status==='Paid'?['paid','পরিশোধিত (Paid)']:v.status==='Cancelled'?['cancelled','বাতিল (Cancelled)']:['','ক্যাশ অন ডেলিভারি (Due)'];
+ if(/^#[0-9a-f]{6}$/i.test(s.color||''))document.documentElement.style.setProperty('--brand',s.color);
+ document.title='Invoice '+v.no;
+ $('#inv').innerHTML=`<div class="hd"><div class="shop"><img src="${esc(imgU(s.logo||'logo.png'))}" alt=""><div><b>${esc(s.name)}</b><small>${esc(s.address)}</small><small>${esc(s.phone)}${s.email?' · '+esc(s.email):''}</small></div></div>
+ <div class="ti"><h1>INVOICE</h1><div><b>${esc(v.no)}</b></div><div style="color:var(--ink-2);font-size:13px">${esc(v.date)}</div><span class="st ${st[0]}">${st[1]}</span></div></div>
+ <div class="mt"><div><h4>গ্রাহক / Bill to</h4><p><b>${esc(v.customer)}</b></p><p class="ph">${esc(v.phone)}</p></div><div><h4>ডেলিভারি ঠিকানা</h4><p>${esc(v.address)}</p></div><div><h4>অর্ডার</h4><p>${esc(v.order)}</p></div></div>
+ <table><thead><tr><th>#</th><th>প্রোডাক্ট</th><th class="r">একক দাম</th><th class="r">পরিমাণ</th><th class="r">মোট</th></tr></thead><tbody>${v.items.map((i,k)=>`<tr><td>${k+1}</td><td>${esc(i.n)}</td><td class="r">${tk(i.p)}</td><td class="r">${N(i.q)}</td><td class="r">${tk(i.p*i.q)}</td></tr>`).join('')}</tbody></table>
+ <div class="tt"><div><span>সাবটোটাল</span><span>${tk(v.subtotal)}</span></div><div><span>ডেলিভারি চার্জ</span><span>${v.delivery?tk(v.delivery):'ফ্রি'}</span></div>${v.discount?`<div><span>ডিসকাউন্ট</span><span>− ${tk(v.discount)}</span></div>`:''}<div class="g"><span>মোট প্রদেয়</span><b>${tk(v.total)}</b></div></div>
+ <div class="pay">পেমেন্ট পদ্ধতি: <b>ক্যাশ অন ডেলিভারি</b> — পণ্য হাতে পেয়ে ডেলিভারি ম্যানকে টাকা পরিশোধ করুন।</div>
+ <div class="ft">${esc(s.footer||'')}</div>`;
+ $('#lk').hidden=true;$('#inv').hidden=false;$('#bar').hidden=false;
+}
+async function open(no,phone,t){
+ $('#le').textContent='';$('#go').disabled=true;
+ try{const d=await fetchInv(no,phone,t);if(!d.ok)throw new Error(d.error||'পাওয়া যায়নি');render(d)}
+ catch(e){$('#lk').hidden=false;$('#le').textContent=e.message==='Failed to fetch'?'সংযোগ হয়নি, আবার চেষ্টা করুন।':e.message}
+ $('#go').disabled=false;
+}
+$('#go').onclick=()=>{const no=$('#no').value.trim(),ph=$('#ph').value.replace(/\D/g,'');if(!no||ph.length<10){$('#le').textContent='ইনভয়েস নম্বর ও মোবাইল নম্বর দিন';return}open(no,ph)};
+if(q.get('no')&&q.get('t'))open(q.get('no'),'',q.get('t'));
+else{
+ $('#lk').hidden=false;if(q.get('no'))$('#no').value=q.get('no');
+ try{const L=JSON.parse(localStorage.getItem('lsk_inv')||'[]');if(L.length){const r=$('#rec');r.hidden=false;r.innerHTML='<b style="font-size:13px;color:var(--muted)">সাম্প্রতিক ইনভয়েস (এই ডিভাইসে)</b>'+L.map(x=>`<a href="invoice.html?no=${encodeURIComponent(x.no)}&t=${encodeURIComponent(x.t)}">${esc(x.no)}</a>`).join('')}}catch(e){}
+}
+</script>
+</body>
+</html>
