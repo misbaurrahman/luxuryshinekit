@@ -23,14 +23,23 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Luxury Shine">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://db.onlinewebfonts.com" crossorigin>
+<link rel="dns-prefetch" href="https://script.googleusercontent.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF%E0%A7%B3&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap"></noscript>
 <style>
+@font-face{font-family:'LSK Digits';font-style:normal;font-weight:100 500;font-display:swap;src:url('https://db.onlinewebfonts.com/t/3565357604fee3776c402d09091028bb.woff2') format('woff2'),url('https://db.onlinewebfonts.com/t/3565357604fee3776c402d09091028bb.woff') format('woff'),url('https://db.onlinewebfonts.com/t/3565357604fee3776c402d09091028bb.ttf') format('truetype');unicode-range:U+09E6-09EF,U+09F3}
+@font-face{font-family:'LSK Digits';font-style:normal;font-weight:600 900;font-display:swap;src:url('https://db.onlinewebfonts.com/t/88b697da0ff9ad9755215ec90f53d173.woff2') format('woff2'),url('https://db.onlinewebfonts.com/t/88b697da0ff9ad9755215ec90f53d173.woff') format('woff'),url('https://db.onlinewebfonts.com/t/88b697da0ff9ad9755215ec90f53d173.ttf') format('truetype');unicode-range:U+09E6-09EF,U+09F3}
 :root{--red:#d71920;--red-d:#a60f15;--red-rgb:215,25,32;--ink:#16181d;--bg:#f6f6f8;--card:#ffffff;--muted:#6b7280;--line:#e7e8ec;--gold:#f5b301;--ok:#12805c;--on-red:#ffffff;--white:#ffffff;--shadow:0 1px 3px rgba(0,0,0,.08);--lift:0 10px 24px rgba(0,0,0,.14);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ef3a41;--ink:#f3f4f6;--bg:#0f1013;--card:#181a1f;--muted:#9aa0ab;--line:#2a2d35;--shadow:0 1px 3px rgba(0,0,0,.5);color-scheme:dark}}
 :root[data-theme="dark"]{--red:#ef3a41;--ink:#f3f4f6;--bg:#0f1013;--card:#181a1f;--muted:#9aa0ab;--line:#2a2d35;color-scheme:dark}
 html{scroll-behavior:smooth;scroll-padding-top:calc(120px + env(safe-area-inset-top,0px))}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;font-size:15px;line-height:1.7;-webkit-tap-highlight-color:transparent;padding-bottom:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'LSK Digits','Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;font-synthesis:none;font-size:15px;line-height:1.7;-webkit-tap-highlight-color:transparent;padding-bottom:70px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:60}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
@@ -140,7 +149,7 @@ footer a:hover{opacity:1;text-decoration:underline}
 .bar .cnt{top:0;right:22%}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
 .ov.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--card);border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -12px 32px rgba(0,0,0,.25)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--card);border-radius:22px 22px 0 0;max-height:92vh;max-height:92dvh;overflow-y:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -12px 32px rgba(0,0,0,.25)}
 .sheet.on{transform:none}
 .sheet h3{margin:0 0 10px;font-size:20px}
 .li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
@@ -167,6 +176,24 @@ select:disabled{opacity:.55}
 .img img,.dimg img{width:100%;height:100%;object-fit:contain}
 .ch{margin:26px 0 10px;font-size:18px;display:flex;align-items:baseline;gap:8px}.ch small{color:var(--muted);font-weight:500;font-size:13px}
 .mu{color:var(--muted)}
+.ldg{display:grid;justify-items:center;text-align:center;padding:30px 10px 22px;min-height:300px;align-content:center}
+.ldr{position:relative;width:96px;height:96px;margin:0 auto 20px;display:grid;place-items:center}
+.ldr::before{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid var(--line)}
+.ldr::after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid transparent;border-top-color:var(--red);border-right-color:var(--red);animation:rot 1s linear infinite}
+.ldr svg{width:38px;height:38px;color:var(--red);animation:pls 1.4s ease-in-out infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes pls{50%{transform:scale(.82);opacity:.7}}
+.ldg h3{margin:0 0 6px;font-size:20px}
+.ldg p{margin:0;color:var(--ink);min-height:26px;font-weight:600}
+.ldb{width:min(260px,72%);height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:16px auto 14px;position:relative}
+.ldb::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;border-radius:3px;background:linear-gradient(90deg,transparent,var(--red),transparent);animation:ind 1.3s ease-in-out infinite}
+@keyframes ind{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
+.okc{width:76px;height:76px;margin:6px auto 10px}
+.okc svg{width:100%;height:100%;fill:none;stroke:var(--ok);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.okc circle{stroke-dasharray:152;stroke-dashoffset:152;animation:dr2 .6s ease-out forwards}
+.okc path{stroke-dasharray:44;stroke-dashoffset:44;animation:dr2 .4s .45s ease-out forwards}
+@keyframes dr2{to{stroke-dashoffset:0}}
+footer{content-visibility:auto;contain-intrinsic-size:auto 320px}
 .invb{position:relative;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 15px 0 12px;border-radius:999px;color:var(--red);font-weight:600;font-size:13.5px;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(135deg,rgba(var(--red-rgb),.14),rgba(var(--red-rgb),.05));border:1px solid rgba(var(--red-rgb),.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);transition:background .2s,border-color .2s,transform .12s}
 .invb svg{width:18px;height:18px;stroke-width:1.8}
 .invb:hover{background:linear-gradient(135deg,rgba(var(--red-rgb),.22),rgba(var(--red-rgb),.1));border-color:rgba(var(--red-rgb),.5)}
@@ -333,6 +360,7 @@ mark{background:rgba(var(--red-rgb),.2);color:inherit;border-radius:3px;padding:
 <div><b>যোগাযোগ</b><a id="fph" href="tel:+8801806743758">হটলাইন: 01806-743758</a><a href="https://wa.me/8801806743758">হোয়াটসঅ্যাপ সাপোর্ট</a><a href="https://maps.google.com/?q=Mamun+Mansion+Dewanhat+Chattogram" id="fad" target="_blank" rel="noopener">অফিস: মামুন মেনশন (৩য় তলা), দেওয়ানহাট, চট্টগ্রাম</a></div>
 </div>
 <div class="wrap" id="cpy" style="margin-top:16px;opacity:.7">© 2026 Luxury Shine Kit. All rights reserved.</div>
+<div class="wrap" style="margin-top:4px;opacity:.5;font-size:12px">Bangla numerals font: Li Ador Noirrit © Lipighor Font Foundry</div>
 </footer>
 
 <nav class="bar" aria-label="দ্রুত নেভিগেশন">
@@ -422,9 +450,10 @@ $('#chips').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="chip${k=
  }
 })();
 const imgUrl=u=>/^https?:\/\//.test(u)||String(u).includes('/')?u:'images/'+u;
-const imgTag=(x,u)=>`<img src="${esc(imgUrl(u))}" alt="${esc(x.n)}" loading="lazy" data-fb="${x.a}|${x.c}">`;
+const MISS=new Set();try{JSON.parse(sessionStorage.getItem('lskmiss')||'[]').forEach(u=>MISS.add(u))}catch(e){}
+const imgTag=(x,u)=>{const src=imgUrl(u);if(MISS.has(src))return `<svg style="color:var(${x.c})"><use href="#${x.a}"/></svg>`;return `<img src="${esc(src)}" alt="${esc(x.n)}" loading="lazy" decoding="async" data-fb="${x.a}|${x.c}">`};
 const thumb=x=>imgTag(x,(x.imgs&&x.imgs[0])||x.img||x.id+'.jpg');
-document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.fb){const[a,c]=t.dataset.fb.split('|'),s=document.createElement('div');s.innerHTML=`<svg style="color:var(${c})"><use href="#${a}"/></svg>`;t.replaceWith(s.firstChild)}},true);
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.fb){const sv=t.getAttribute('src');if(sv&&!/^https?:/.test(sv)){MISS.add(sv);try{sessionStorage.setItem('lskmiss',JSON.stringify([...MISS].slice(-300)))}catch(e){}}const[a,c]=t.dataset.fb.split('|'),s=document.createElement('div');s.innerHTML=`<svg style="color:var(${c})"><use href="#${a}"/></svg>`;t.replaceWith(s.firstChild)}},true);
 const card=x=>{const s=sst(x),out=s.k==='out';return `<article class="card${out?' oos':''}" data-open="${x.id}" tabindex="0" role="button" aria-label="${x.n}"><div class="img">${thumb(x)}${s.k!=='in'?`<span class="sbd ${s.k}">${s.t}</span>`:''}</div><div class="cb"><h3>${hl(x.n)}</h3>${x.k?`<small class="mu">${bn(x.k.length)}টি আইটেম${isFree(x)?' · ফ্রি ডেলিভারি':''}</small>`:''}<div class="price">${tk(x.p)}</div><div class="b">${out?'<button class="btn" disabled>স্টক শেষ</button>':`<button class="btn" data-buy="${x.id}">অর্ডার করুন</button><button class="ib" data-add="${x.id}" aria-label="কার্টে যোগ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>`}</div></div></article>`};
 const nz=s=>String(s).toLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[^a-z0-9\u0980-\u09ff]+/g,'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -467,7 +496,7 @@ document.querySelectorAll('.search').forEach((box,n)=>{
  box.insertAdjacentHTML('afterbegin','<svg class="i si" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>');
  box.append(x,sg);
  ['autocomplete:off','enterkeyhint:search','role:combobox','aria-autocomplete:list','aria-expanded:false','aria-controls:'+sg.id].forEach(a=>{const[k,v]=a.split(':');inp.setAttribute(k,v)});
- let act=-1;
+ let act=-1,st=0;
  const open=v=>{sg.classList.toggle('on',v);inp.setAttribute('aria-expanded',v)};
  const opts=()=>[...sg.querySelectorAll('[role=option]')];
  const mark=()=>opts().forEach((o,k)=>{o.classList.toggle('act',k===act);if(k===act)inp.setAttribute('aria-activedescendant',o.id)});
@@ -478,12 +507,12 @@ document.querySelectorAll('.search').forEach((box,n)=>{
   HL=[];open(true);
  }
  function pick(o){if(o.dataset.all!==undefined){showAll();return}fromList=1;open(false);inp.blur();location.hash='p-'+o.dataset.id}
- inp.addEventListener('input',()=>{setTerm(inp.value);build()});
+ inp.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>{setTerm(inp.value);build()},120)});
  inp.addEventListener('focus',()=>{if(inp.value)build()});
  inp.addEventListener('keydown',e=>{
   const o=opts();
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!sg.classList.contains('on')){build();return}if(!o.length)return;e.preventDefault();act=e.key==='ArrowDown'?(act+1)%o.length:(act<=0?o.length-1:act-1);mark()}
-  else if(e.key==='Enter'){e.preventDefault();if(act>=0&&o[act])pick(o[act]);else if(searching())showAll()}
+  else if(e.key==='Enter'){e.preventDefault();clearTimeout(st);setTerm(inp.value);if(act>=0&&o[act])pick(o[act]);else if(searching())showAll()}
   else if(e.key==='Escape'&&sg.classList.contains('on')){e.stopPropagation();open(false)}
  });
  sg.addEventListener('mousedown',e=>e.preventDefault());
@@ -502,7 +531,7 @@ function show(x){
  $('#dv').innerHTML=`<div class="dw"><div class="dtop"><button class="ib" data-back aria-label="পিছনে যান"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span>প্রোডাক্টের বিস্তারিত</span></div>
 <div class="dg"><div><div class="dimg" id="dm">${thumb(x)}</div>${gal}</div><div><small class="mu">${CATS[x.cat]}</small><h2 class="dn">${x.n}</h2><div class="price" style="font-size:30px">${tk(x.p)}</div><div style="margin:8px 0"><span class="bdg">ক্যাশ অন ডেলিভারি</span>${isFree(x)?'<span class="bdg">ফ্রি ডেলিভারি</span>':''}<span class="bdg stk ${s.k}">${x.stock!=null&&s.k!=='out'?'স্টক: '+bn(x.stock)+'টি':s.t}</span>${x.w?'<span class="bdg">১ বছরের ওয়ারেন্টি</span>':''}</div>
 <div class="li" style="border:0"><span>পরিমাণ</span><span class="q"><button data-dq="-1" aria-label="কমান">−</button><b id="dqn">১</b><button data-dq="1" aria-label="বাড়ান">+</button></span></div>
-<div class="da">${out?'<button class="btn" disabled>স্টক শেষ</button>':'<button class="btn" data-dbuy>এখনই অর্ডার করুন</button><button class="btn g" data-dadd>কার্টে যোগ করুন</button>'}<a class="btn g" href="tel:+8801806743758">কল করে অর্ডার করুন</a></div></div></div>
+<div class="da">${out?'<button class="btn" disabled>স্টক শেষ</button>':'<button class="btn" data-dbuy>এখনই অর্ডার করুন</button><button class="btn g" data-dadd>কার্টে যোগ করুন</button>'}</div></div></div>
 <dl class="spec">${row('প্রোডাক্ট কোড',x.id.toUpperCase())}${row('ক্যাটাগরি',CATS[x.cat])}${row('ব্র্যান্ড',br)}${row('সাইজ / পরিমাণ',size)}${row('ওয়ারেন্টি',x.w?'১ বছর':'')}${row('পেমেন্ট','শুধু ক্যাশ অন ডেলিভারি')}${row('প্যাকেজের আইটেম',x.k?bn(x.k.length)+'টি':'')}${row('স্টক',x.stock==null?'স্টকে আছে':s.k==='out'?'স্টক শেষ':bn(x.stock)+'টি')}${row('ডেলিভারি চার্জ',isFree(x)?'ফ্রি':(x.dc>0?'৳'+bn(x.dc):'এলাকা অনুযায়ী (অর্ডারের সময় দেখা যাবে)'))}</dl>
 ${x.k?`<h2>এই প্যাকেজে যা যা থাকছে</h2><ul class="its">${x.k.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}
 <h2>প্রোডাক্ট সম্পর্কে</h2><p>${x.d?esc(x.d):(DESC[x.cat]||'')}</p>
@@ -516,7 +545,7 @@ function upd(){const n=cart.reduce((a,b)=>a+b.q,0);$('#cc').textContent=bn(n);do
 function toast(t){const e=$('#tt');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 function add(id,q=1){const p=P.find(x=>x.id===id);if(!p)return false;const m=p.stock==null?99:p.stock,i=cart.find(x=>x.id===id),cur=i?i.q:0;if(m<=0){toast('স্টক শেষ');return false}const n=Math.min(m,cur+q);if(n<cur+q)toast('মাত্র '+bn(m)+'টি স্টকে আছে');i?i.q=n:cart.push({id,q:n});upd();return true}
 function open(){$('#ov').classList.add('on');$('#sh').classList.add('on');draw()}
-function close(){$('#ov').classList.remove('on');$('#sh').classList.remove('on')}
+function close(){if(ORDERING)return;$('#ov').classList.remove('on');$('#sh').classList.remove('on')}
 let SET={delivery_default:'130',low_stock:'5'},ZONES=[{scope:'district',name:'চট্টগ্রাম',charge:80}],subf='',SUBC={},SIG={};
 const chg=(k,v)=>{const s=JSON.stringify(v);if(SIG[k]===s)return false;SIG[k]=s;return true};
 const isFree=x=>x.dt?x.dt==='free':!!x.cb;
@@ -591,10 +620,28 @@ const GEO_RAW=`ঢাকা|ঢাকা|ধামরাই,দোহার,ক�
 const GEO=(()=>{const g={};GEO_RAW.trim().split('\n').forEach(l=>{const[d,s,u]=l.split('|');(g[d]=g[d]||{})[s]=u.split(',').map(x=>x.trim()).filter(Boolean)});return g})();
 let ADR={nm:'',ph:'',dv:'',ds:'',up:'',ar:'',ad:''};
 function markInv(){try{const e=document.getElementById('invdot');if(e)e.hidden=!JSON.parse(localStorage.getItem('lsk_inv')||'[]').length}catch(x){}}
+let ORDERING=false,LDT=null;
+const rid_=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const LDM=['আপনার তথ্য যাচাই করা হচ্ছে…','অর্ডার সংরক্ষণ করা হচ্ছে…','ইনভয়েস তৈরি হচ্ছে…','প্রায় শেষ — আর একটু অপেক্ষা করুন…'];
+const ldHTML=()=>`<div class="ldg" role="status" aria-live="polite"><div class="ldr"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></div><h3>আপনার অর্ডার পাঠানো হচ্ছে</h3><p id="ldm">${LDM[0]}</p><div class="ldb"></div><small class="mu">অনুগ্রহ করে পেজ বন্ধ করবেন না</small></div>`;
+function ldStart(){let i=0;const t0=Date.now();clearInterval(LDT);LDT=setInterval(()=>{const e=document.getElementById('ldm');if(!e)return;i=Math.min(i+1,LDM.length-1);e.textContent=Date.now()-t0>14000?'নেটওয়ার্ক একটু ধীর — তবুও আপনার অর্ডার প্রসেস হচ্ছে…':LDM[i]},2200)}
+function ldStop(){clearInterval(LDT);LDT=null}
+async function postOrder(body){
+ for(let a=0;a<2;a++){
+  const ac=typeof AbortController!=='undefined'?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),45000):0;
+  try{
+   const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ac?ac.signal:undefined});
+   const j=await r.json();clearTimeout(tm);
+   if(!j.ok){const er=new Error(j.error||'');er.code=j.code;er.srv=true;throw er}
+   return j;
+  }catch(x){clearTimeout(tm);if(x.srv||a===1){if(!x.srv)x.net=true;throw x}await new Promise(r=>setTimeout(r,1500))}
+ }
+}
+function showDone(id,ph,inv){done(id,ph,inv);$('#ov').classList.add('on');$('#sh').classList.add('on')}
 function done(id,ph,inv){
  const u=inv&&inv.invoiceNo?'invoice.html?no='+encodeURIComponent(inv.invoiceNo)+'&t='+encodeURIComponent(inv.token):'';
  try{if(u){const L=JSON.parse(localStorage.getItem('lsk_inv')||'[]');L.unshift({no:inv.invoiceNo,t:inv.token,time:Date.now()});localStorage.setItem('lsk_inv',JSON.stringify(L.slice(0,10)));markInv()}}catch(e){}
- $('#sh').innerHTML=`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3>ধন্যবাদ! অর্ডার পাওয়া গেছে</h3><p>আপনার অর্ডার নম্বর: <b>${esc(id)}</b></p>${inv&&inv.invoiceNo?`<p>ইনভয়েস নম্বর: <b>${esc(inv.invoiceNo)}</b> · মোট ${tk(inv.total)}</p>`:''}<p>আমাদের প্রতিনিধি শীঘ্রই <b>${esc(ph)}</b> নম্বরে কল করে অর্ডার কনফার্ম করবেন।</p>${u?`<a class="btn g" style="width:100%;margin-bottom:8px" target="_blank" rel="noopener" href="${u}">ইনভয়েস দেখুন / ডাউনলোড</a>`:''}<button class="btn" style="width:100%" id="ok">ঠিক আছে</button>`;
+ $('#sh').innerHTML=`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div class="okc"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div><h3>ধন্যবাদ! অর্ডার পাওয়া গেছে</h3><p>আপনার অর্ডার নম্বর: <b>${esc(id)}</b></p>${inv&&inv.invoiceNo?`<p>ইনভয়েস নম্বর: <b>${esc(inv.invoiceNo)}</b> · মোট ${tk(inv.total)}</p>`:''}<p>আমাদের প্রতিনিধি শীঘ্রই <b>${esc(ph)}</b> নম্বরে কল করে অর্ডার কনফার্ম করবেন।</p>${u?`<a class="btn g" style="width:100%;margin-bottom:8px" target="_blank" rel="noopener" href="${u}">ইনভয়েস দেখুন / ডাউনলোড</a>`:''}<button class="btn" style="width:100%" id="ok">ঠিক আছে</button>`;
  $('#cl').onclick=$('#ok').onclick=close;
 }
 function draw(){
@@ -628,10 +675,10 @@ function draw(){
    if(!ADR.ar||!ADR.ad){toast('এলাকা ও বিস্তারিত ঠিকানা দিন');return}
    if(SCRIPT_URL.includes('PASTE')){toast('SCRIPT_URL এখনো সেট করা হয়নি');return}
    const body={name:ADR.nm,phone:ph,division:ADR.dv,district:ADR.ds,upazila:ADR.up,area:ADR.ar,address:ADR.ad,items:cart.map(i=>({id:i.id,q:i.q})),hp:f.hp.value};
-   b.disabled=true;b.textContent='পাঠানো হচ্ছে…';
-   try{const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();
-    if(!j.ok){const er=new Error(j.error||'');er.code=j.code;throw er}cart=[];upd();ADR={nm:'',ph:'',dv:'',ds:'',up:'',ar:'',ad:''};done(j.orderId,ph,j)}
-   catch(x){b.disabled=false;b.textContent='অর্ডার জমা দিন';if(x.code==='STOCK'||x.code==='UNAVAILABLE'){toast(x.message);loadSite().then(()=>draw())}else toast('অর্ডার পাঠানো যায়নি, আবার চেষ্টা করুন বা কল করুন')}};
+   body.rid=rid_();
+   ORDERING=true;$('#sh').innerHTML=ldHTML();ldStart();
+   try{const j=await postOrder(body);ldStop();ORDERING=false;cart=[];upd();ADR={nm:'',ph:'',dv:'',ds:'',up:'',ar:'',ad:''};showDone(j.orderId,ph,j)}
+   catch(x){ldStop();ORDERING=false;draw();if(x.code==='STOCK'||x.code==='UNAVAILABLE'){toast(x.message);loadSite().then(()=>draw())}else if(x.net)toast('সংযোগ সমস্যা — আপনার অর্ডার হয়ে থাকতে পারে। নিশ্চিত হতে '+(SET.phone||'')+' নম্বরে কল করুন বা আবার চেষ্টা করুন।');else toast('অর্ডার পাঠানো যায়নি, আবার চেষ্টা করুন বা কল করুন')}};
  }
 }
 document.addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('#f')&&['nm','ph','ar','ad'].includes(t.id))ADR[t.id]=t.value});
@@ -672,7 +719,7 @@ function heroInit(list,cfg){
  const old=$('#hs');if(!old||!list.length)return;if(HERO)HERO.stop();
  const hs=old.cloneNode(false);old.replaceWith(hs);hs.hidden=false;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,N=list.length;
- const slides=list.map((b,k)=>{const u=imgUrl(b.img),m=/^(banners\/b\d)-1600\.jpg$/.exec(b.img);return `<div class="hs-slide" role="group" aria-roledescription="slide" aria-label="${k+1} / ${N}"${b.link?` data-link="${esc(b.link)}" style="cursor:pointer"`:''}><img src="${esc(u)}"${m?` srcset="${m[1]}-800.jpg 800w, ${esc(u)} 1600w" sizes="(min-width:1000px) 640px, (min-width:720px) 58vw, 100vw"`:''} width="1600" height="687" alt="${esc(b.alt||'')}" draggable="false"${k?'':' fetchpriority="high"'}></div>`}).join('');
+ const slides=list.map((b,k)=>{const u=imgUrl(b.img),m=/^(banners\/b\d)-1600\.jpg$/.exec(b.img);return `<div class="hs-slide" role="group" aria-roledescription="slide" aria-label="${k+1} / ${N}"${b.link?` data-link="${esc(b.link)}" style="cursor:pointer"`:''}><img src="${esc(u)}"${m?` srcset="${m[1]}-800.jpg 800w, ${esc(u)} 1600w" sizes="(min-width:1000px) 640px, (min-width:720px) 58vw, 100vw"`:''} width="1600" height="687" alt="${esc(b.alt||'')}" decoding="async" draggable="false"${k?' fetchpriority="low"':' fetchpriority="high"'}></div>`}).join('');
  hs.setAttribute('role','region');hs.setAttribute('aria-roledescription','carousel');hs.setAttribute('aria-label','অফার ব্যানার');
  hs.innerHTML=`<div class="hs-view"><div class="hs-track" id="hst">${slides}</div></div>`+(N>1?`<button type="button" class="hs-arrow l" data-hs="prev" aria-label="আগের ব্যানার"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="hs-arrow r" data-hs="next" aria-label="পরের ব্যানার"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button><div class="hs-dots"></div>`:'');
  const tr=hs.querySelector('.hs-track'),view=hs.querySelector('.hs-view'),dots=hs.querySelector('.hs-dots');
