@@ -233,6 +233,16 @@ textarea#nt{min-height:76px;resize:vertical}
 @media (min-width:900px){.stk{bottom:16px}}
 .dsc{display:flex;gap:8px;margin-top:10px}.dsc input{flex:1}
 .sh1{font-size:13px;color:var(--muted);margin:0 0 10px}
+.mb.wide{max-width:880px}
+.irh,.ir{display:grid;grid-template-columns:1fr 78px 104px 104px 44px;gap:8px;align-items:center}
+.irh{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:0 0 6px}
+.ir{padding:10px 0;border-top:1px solid var(--line-2)}
+.ir input{min-height:42px;padding:6px 10px;font-size:15px}
+.ir .in_t{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:640px){.irh{display:none}.ir{grid-template-columns:78px 1fr auto 44px}.ir .n{grid-column:1/-1}}
+.sx{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.sx div{display:flex;justify-content:space-between}.sx .g{font-size:18px;font-weight:700;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.sx .g b{color:var(--red)}
+.okx{width:64px;height:64px;border-radius:50%;background:rgba(var(--c-done-rgb),.14);color:rgb(var(--c-done-rgb));display:grid;place-items:center;margin:0 auto 10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .ln{stroke-dashoffset:0}}
 </style>
 </head>
@@ -418,7 +428,7 @@ function dash(){
 /* ---------- helpers for forms / uploads ---------- */
 const imgU=u=>/^https?:\/\//.test(u)||String(u).includes('/')?u:'images/'+u;
 const rid=p=>p+Date.now().toString(36).slice(-5).toUpperCase();
-async function geo(){if(GEO)return GEO;GEO={};try{const t=await (await fetch('geo.txt')).text();t.trim().split('\n').forEach(l=>{const[d,s]=l.split('|');if(d&&s){(GEO[d]=GEO[d]||[]).push(s)}})}catch(e){}return GEO}
+async function geo(){if(GEO)return GEO;GEO={};try{const t=await (await fetch('geo.txt')).text();t.trim().split('\n').forEach(l=>{const[d,s,u]=l.split('|');if(d&&s){(GEO[d]=GEO[d]||{})[s]=(u||'').split(',').map(x=>x.trim()).filter(Boolean)}})}catch(e){}return GEO}
 async function uploadFile(file,name,w){const b=await toJpeg(file,w||900);const r=await api('upload',{name:name||'img',data:b});return r.url}
 function fm(title,F,v,save,del){
  $('#mb').innerHTML=`<h3>${esc(title)}</h3><div class="fg">`+F.map(f=>{const id='m_'+f.k,val=v[f.k]==null?'':v[f.k];
@@ -443,7 +453,67 @@ function ilist(){
  const q=iq.trim().toLowerCase(),L=invoices.filter(i=>!q||[i.no,i.order,i.customer,i.phone].join(' ').toLowerCase().includes(q));
  return L.length?`<div class="iv h"><span>ইনভয়েস</span><span>গ্রাহক</span><span>তারিখ</span><span>মোট</span><span></span></div>`+L.map(i=>`<div class="iv"><div><b>${esc(i.no)}</b><br><small>${esc(i.order)}</small></div><div><b>${esc(i.customer)}</b><br><small>${esc(i.phone)}</small></div><div><small>${esc(i.date.slice(0,16))}</small><br><span class="pill" style="--c:var(${ISC[i.status]||'--c-can-rgb'})">${ISL[i.status]||esc(i.status)}</span></div><div style="font-weight:700">${tk(i.total)}</div><div class="act"><a class="btn soft sm" target="_blank" rel="noopener" href="${esc(invUrl(i))}">${ic('print',16)}দেখুন / প্রিন্ট</a><button class="btn soft sm" data-copy="${esc(invUrl(i))}">${ic('copy',16)}লিংক</button></div></div>`).join(''):'<div class="em">'+ic('inbox',34)+'কোনো ইনভয়েস নেই</div>';
 }
-function invView(){return `<div class="tb"><div class="in">${ic('search')}<input type="text" id="iqi" placeholder="ইনভয়েস, অর্ডার, নাম বা মোবাইল…" value="${esc(iq)}"></div></div><div class="card ol" id="ilist">${ilist()}</div>`}
+function invView(){return `<div class="tb"><div class="in">${ic('search')}<input type="text" id="iqi" placeholder="ইনভয়েস, অর্ডার, নাম বা মোবাইল…" value="${esc(iq)}"></div><button class="btn" data-invnew>${ic('plus',18)}নতুন ইনভয়েস</button></div><div class="card ol" id="ilist">${ilist()}</div>`}
+
+/* ---------- create invoice (admin) ---------- */
+let IT=[];
+const zoneFeeA=(dv,ds)=>{const z=zones.filter(x=>x.active),d=z.find(x=>x.scope==='district'&&x.name===ds);if(d)return +d.charge;const v=z.find(x=>x.scope==='division'&&x.name===dv);if(v)return +v.charge;return +SETV.delivery_default||0};
+function autoDel(){
+ const dv=($('#i_dv')||{}).value||'',ds=($('#i_ds')||{}).value||'';let f=0;
+ IT.forEach(l=>{const p=l.id&&prods.find(x=>x.id===l.id);if(!p||p.dt==='free')return;const v=p.dc>0?p.dc:zoneFeeA(dv,ds);if(v>f)f=v});
+ return f;
+}
+const irows=()=>IT.length?`<div class="irh"><span>আইটেম</span><span>পরিমাণ</span><span>একক দাম</span><span style="text-align:right">মোট</span><span></span></div>`+IT.map((l,k)=>`<div class="ir"><div class="n"><input class="in_n" data-k="${k}" value="${esc(l.n)}" placeholder="আইটেমের নাম" aria-label="আইটেমের নাম"><small class="sh1" style="margin:2px 0 0">${l.id?esc(l.id)+(l.stock!=null?' · স্টক: '+N(l.stock):' · স্টক সীমাহীন'):'কাস্টম আইটেম (স্টক কাটবে না)'}</small></div><input class="in_q" type="number" min="1" data-k="${k}" value="${l.q}" aria-label="পরিমাণ"><input class="in_p" type="number" min="0" data-k="${k}" value="${l.p}" aria-label="একক দাম"><b class="in_t">${tk(l.q*l.p)}</b><button class="ib" type="button" data-ix="${k}" aria-label="সরান">${ic('trash',16)}</button></div>`).join(''):'<div class="sh1" style="padding:6px 0">এখনো কোনো আইটেম যোগ করা হয়নি।</div>';
+function isum(){
+ const sub=IT.reduce((s,l)=>s+(+l.q||0)*(+l.p||0),0),del=Math.max(0,+(($('#i_del')||{}).value)||0),dis=Math.max(0,+(($('#i_dis')||{}).value)||0),tot=sub+del-dis;
+ const e=$('#i_sum');if(e)e.innerHTML=`<div><span>সাবটোটাল</span><span>${tk(sub)}</span></div><div><span>ডেলিভারি</span><span>${del?tk(del):'ফ্রি'}</span></div>${dis?`<div><span>ডিসকাউন্ট</span><span>− ${tk(dis)}</span></div>`:''}<div class="g"><span>মোট প্রদেয়</span><b>${tk(tot)}</b></div>`;
+ return{sub,del,dis,tot};
+}
+function rerows(){const e=$('#i_rows');if(e)e.innerHTML=irows();const d=$('#i_del');if(d&&!d.dataset.t)d.value=autoDel()||'';isum()}
+async function invEd(){
+ await geo();IT=[];
+ const dvs=Object.keys(GEO||{}),opt=(L,ph)=>`<option value="">${ph}</option>`+L.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+ $('#mb').classList.add('wide');
+ $('#mb').innerHTML=`<h3>নতুন ইনভয়েস তৈরি করুন</h3><p class="sh1">ফোন বা সরাসরি বিক্রির জন্য। এটি অর্ডার তালিকা, স্টক ও বিক্রির হিসাবেও যোগ হবে।</p>
+ <div class="card sec"><h3>গ্রাহক</h3><div class="fg"><div><label for="i_nm">নাম *</label><input id="i_nm" type="text" maxlength="80"></div><div><label for="i_ph">মোবাইল নম্বর * (১১ ডিজিট)</label><input id="i_ph" type="text" inputmode="numeric" maxlength="16" placeholder="01XXXXXXXXX"></div>
+ <div><label for="i_dv">বিভাগ</label><select id="i_dv">${opt(dvs,'বিভাগ বেছে নিন')}</select></div><div><label for="i_ds">জেলা</label><select id="i_ds" disabled>${opt([],'জেলা বেছে নিন')}</select></div>
+ <div><label for="i_up">উপজেলা / থানা</label><select id="i_up" disabled>${opt([],'উপজেলা / থানা')}</select></div><div><label for="i_ar">এলাকা / ইউনিয়ন / ওয়ার্ড</label><input id="i_ar" type="text" maxlength="100"></div>
+ <div class="full"><label for="i_ad">বাসা / রোড / গ্রাম (ঠিকানা)</label><textarea id="i_ad" rows="2" maxlength="250"></textarea></div></div></div>
+ <div class="card sec"><h3>আইটেম</h3><div class="mrow" style="margin:0 0 10px"><input id="i_pick" list="i_dl" type="text" placeholder="প্রোডাক্ট খুঁজুন (নাম বা কোড)…" style="flex:1;min-width:180px" autocomplete="off"><datalist id="i_dl">${prods.filter(p=>p.active).map(p=>`<option value="${esc(p.name)} · ${esc(p.id)}">`).join('')}</datalist><button class="btn soft sm" type="button" data-iadd>${ic('plus',16)}যোগ করুন</button><button class="btn soft sm" type="button" data-icust>কাস্টম আইটেম</button></div><div id="i_rows">${irows()}</div></div>
+ <div class="card sec"><h3>চার্জ, ছাড় ও পেমেন্ট</h3><div class="fg"><div><label for="i_del">ডেলিভারি চার্জ (৳)</label><div class="mrow" style="margin:0"><input id="i_del" type="number" min="0" style="flex:1" placeholder="0"><button class="btn soft sm" type="button" data-iauto>অটো হিসাব</button></div></div><div><label for="i_dis">ডিসকাউন্ট (৳)</label><input id="i_dis" type="number" min="0" placeholder="0"></div>
+ <div><label for="i_pay">পেমেন্ট</label><select id="i_pay"><option value="due">ক্যাশ অন ডেলিভারি (বাকি)</option><option value="paid">পরিশোধিত (Paid)</option></select></div><div><label for="i_st">অর্ডার স্ট্যাটাস</label><select id="i_st"><option value="New">নতুন</option><option value="Confirmed">কনফার্মড</option><option value="Shipped">শিপড</option><option value="Delivered">ডেলিভারড</option></select></div></div><div class="sx" id="i_sum"></div></div>
+ <div class="err" id="fe"></div><div class="ft"><button class="btn soft" id="fc" type="button">বাতিল</button><button class="btn" id="fs" type="button">${ic('check',18)}ইনভয়েস তৈরি করুন</button></div>`;
+ $('#md').classList.add('on');$('#fc').onclick=closeM;$('#fs').onclick=invSave;isum();
+}
+function addPick(){
+ const inp=$('#i_pick'),v=(inp.value||'').trim().toLowerCase();if(!v)return;
+ const L=prods.filter(p=>p.active),p=L.find(x=>(x.name+' · '+x.id).toLowerCase()===v)||L.find(x=>x.id.toLowerCase()===v)||(L.filter(x=>x.name.toLowerCase().includes(v)).length===1?L.find(x=>x.name.toLowerCase().includes(v)):null);
+ if(!p){toast('প্রোডাক্ট পাওয়া যায়নি — তালিকা থেকে বেছে নিন বা “কাস্টম আইটেম” চাপুন');return}
+ const ex=IT.find(l=>l.id===p.id&&+l.p===+p.price);
+ if(ex)ex.q+=1;else IT.push({id:p.id,n:p.name,q:1,p:p.price,stock:p.stock});
+ inp.value='';rerows();
+}
+function invFe(m){const e=$('#fe');if(e)e.textContent=m}
+async function invSave(){
+ const g=id=>(($('#'+id)||{}).value)||'',s=isum();
+ if(!g('i_nm').trim()||g('i_ph').replace(/\D/g,'').length<10){invFe('গ্রাহকের নাম ও মোবাইল নম্বর দিন');return}
+ if(!IT.length){invFe('কমপক্ষে একটি আইটেম যোগ করুন');return}
+ if(IT.some(l=>!String(l.n).trim())){invFe('সব আইটেমের নাম দিন');return}
+ if(s.tot<0){invFe('ছাড় মোট টাকার বেশি হতে পারে না');return}
+ $('#fs').disabled=true;invFe('');
+ try{
+  const r=await api('createOrder',{order:{name:g('i_nm'),phone:g('i_ph'),division:g('i_dv'),district:g('i_ds'),upazila:g('i_up'),area:g('i_ar'),details:g('i_ad'),lines:IT.map(l=>({id:l.id,n:l.n,q:l.q,p:l.p})),delivery:s.del,discount:s.dis,paid:g('i_pay')==='paid',status:g('i_st')}});
+  invDone(r);load(false,true);
+ }catch(e){invFe(e.message);$('#fs').disabled=false}
+}
+function invDone(r){
+ const u=invUrl({no:r.invoiceNo,token:r.token});
+ $('#mb').classList.remove('wide');
+ $('#mb').innerHTML=`<div style="text-align:center"><div class="okx">${ic('check',32)}</div><h3>ইনভয়েস তৈরি হয়েছে</h3><p style="margin:4px 0 0"><b>${esc(r.invoiceNo)}</b> · অর্ডার ${esc(r.orderId)}</p><p class="sh1" style="margin:4px 0 14px">মোট প্রদেয়: <b>${tk(r.total)}</b></p>
+ <div class="mrow" style="justify-content:center"><a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${ic('print',18)}দেখুন / প্রিন্ট</a><button class="btn soft" type="button" data-copy="${esc(u)}">${ic('copy',18)}লিংক কপি</button></div>
+ <div class="mrow" style="justify-content:center;margin-top:10px"><button class="btn soft sm" type="button" data-newinv>আরেকটি ইনভয়েস</button><button class="btn soft sm" id="fc" type="button">বন্ধ করুন</button></div></div>`;
+ $('#fc').onclick=closeM;
+}
 
 /* ---------- stock alert (dashboard) ---------- */
 function stockAlert(){
@@ -521,7 +591,7 @@ function zonesCard(){
 }
 async function zoneEd(id){
  const g=await geo(),z=id?zones.find(x=>x.id===id):{id:rid('Z'),scope:'district',name:'',charge:'',active:true};
- const all=[...new Set(Object.values(g).flat())].sort(),dv=Object.keys(g);
+ const all=[...new Set(Object.values(g).flatMap(o=>Object.keys(o)))].sort(),dv=Object.keys(g);
  fm(id?'জোন এডিট':'নতুন ডেলিভারি জোন',[{k:'scope',l:'ধরন',t:'sel',o:[['district','জেলা'],['division','বিভাগ']]},{k:'name',l:'জেলা/বিভাগের নাম (বাংলায়)',t:'t',dl:'zdl',hint:'ওয়েবসাইটের ঠিকানা বাছাইয়ের নামের সাথে হুবহু মিলতে হবে — তালিকা থেকে বেছে নিন।'},{k:'charge',l:'ডেলিভারি চার্জ (৳)',t:'n'},{k:'active',l:'চালু',t:'chk'}],z,
   async o=>{await api('saveZone',{item:Object.assign({},z,o,{id:z.id}),isNew:!id});await reload()},id?async()=>{await api('deleteZone',{id});await reload()}:null);
  $('#mb').insertAdjacentHTML('beforeend',`<datalist id="zdl">${[...dv,...all].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`);
@@ -537,7 +607,7 @@ async function saveSlider(){
 /* ---------- orders ---------- */
 const itemsOf=o=>String(o.items||'').split(' | ').filter(Boolean);
 const row=o=>`<div class="or" role="button" tabindex="0" data-open="${esc(o.id)}">
- <div class="c1"><b>${esc(o.id)}</b><small>${esc(String(o.time).slice(5,16))}</small></div>
+ <div class="c1"><b>${esc(o.id)}</b><small>${esc(String(o.time).slice(5,16))}${o.source==='Admin'?' · অ্যাডমিন':''}</small></div>
  <div class="c2"><b>${esc(o.name)}</b><div class="ph">${esc(o.phone)}</div></div>
  <div class="c3"><span>${esc(o.district)}</span><small>${esc(o.upazila)}</small></div>
  <div class="c4">${N(itemsOf(o).length)} আইটেম</div><div class="c5">${tk(o.total)}</div><div class="c6">${pill(o.status)}</div><div class="c7">${ic('chev',16)}</div></div>`;
@@ -559,7 +629,7 @@ function drawer(){
  const o=orders.find(x=>x.id===openId);if(!o){closeDr();return}
  const idx=FLOW.indexOf(o.status),inv=invoices.find(i=>i.order===o.id);
  const rows=(o.lines&&o.lines.length)?o.lines.map(l=>`<li><span>${esc(l.n)} <small style="color:var(--muted)">× ${N(l.q)} · ${tk(l.p)}</small></span><b>${tk(l.p*l.q)}</b></li>`).join(''):itemsOf(o).map(i=>{const k=i.lastIndexOf(' = ');return `<li><span>${esc(k>0?i.slice(0,k):i)}</span><b>${esc(k>0?i.slice(k+3):'')}</b></li>`}).join('');
- $('#dr').innerHTML=`<div class="dh"><div><small>অর্ডার</small><h3>${esc(o.id)}</h3><span class="m">${esc(o.time)}</span></div>${pill(o.status)}<button class="ib" data-x aria-label="বন্ধ করুন">${ic('close')}</button></div>
+ $('#dr').innerHTML=`<div class="dh"><div><small>অর্ডার${o.source==='Admin'?' · অ্যাডমিন ইনভয়েস':''}</small><h3>${esc(o.id)}</h3><span class="m">${esc(o.time)}</span></div>${pill(o.status)}<button class="ib" data-x aria-label="বন্ধ করুন">${ic('close')}</button></div>
  <div class="db">
  <section class="bx"><h4>গ্রাহক</h4><div class="cu"><div class="av">${esc((o.name||'?').trim().charAt(0))}</div><div><b>${esc(o.name)}</b><div class="phn">${esc(o.phone)}</div></div></div>
  <div class="acs"><a class="btn soft sm" href="tel:${esc(o.phone)}">${ic('phone',16)}কল</a><a class="btn soft sm" target="_blank" rel="noopener" href="https://wa.me/88${esc(o.phone)}">${ic('chat',16)}WhatsApp</a><button class="btn soft sm" data-copy="${esc(o.phone)}">${ic('copy',16)}কপি</button></div></section>
@@ -659,7 +729,7 @@ async function quickStock(id){
  if(v.trim()!==''&&!(Number(v)>=0)){toast('সঠিক সংখ্যা দিন');return}
  try{await api('saveProduct',{product:asProd(p,{stock:v.trim()}),isNew:false});toast('স্টক আপডেট হয়েছে');await load(false,true)}catch(e){toast(e.message)}
 }
-function closeM(){$('#md').classList.remove('on')}
+function closeM(){$('#md').classList.remove('on');$('#mb').classList.remove('wide')}
 function toJpeg(file,max){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82).split(',')[1])};im.onerror=()=>rej(new Error('ছবি পড়া যায়নি'));im.src=URL.createObjectURL(file)})}
 async function toggle(id){
  const p=prods.find(x=>x.id===id);if(!p)return;
@@ -669,7 +739,7 @@ function go(t,f){tab=t;if(f!==undefined)of=f;closeDr();draw(true);scrollTo({top:
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-t],[data-f],[data-go],[data-open],[data-x],[data-st],[data-copy],[data-print],[data-savenote],[data-new],[data-ed],[data-tg],[data-more],[data-disc],[data-cnew],[data-ced],[data-bnew],[data-bed],[data-btg],[data-bup],[data-bdn],[data-bsave],[data-knew],[data-ked],[data-znew],[data-zed],[data-ssave],[data-up],[data-gx],[data-gm],[data-gadd],[data-qs]');if(!t)return;const d=t.dataset;
+ const t=e.target.closest('[data-t],[data-f],[data-go],[data-open],[data-x],[data-st],[data-copy],[data-print],[data-savenote],[data-new],[data-ed],[data-tg],[data-more],[data-disc],[data-cnew],[data-ced],[data-bnew],[data-bed],[data-btg],[data-bup],[data-bdn],[data-bsave],[data-knew],[data-ked],[data-znew],[data-zed],[data-ssave],[data-up],[data-gx],[data-gm],[data-gadd],[data-qs],[data-invnew],[data-newinv],[data-iadd],[data-icust],[data-ix],[data-iauto]');if(!t)return;const d=t.dataset;
  if(d.go){e.preventDefault();go(d.go,d.f||'all');return}
  if(d.t){closeM();go(d.t);return}
  if(d.more!==undefined){$('#mb').innerHTML=`<h3>আরও</h3><div class="mnu">${TABS.filter(x=>!BOT.includes(x[0])).map(([k,l,i])=>`<button data-t="${k}">${ic(i,20)}${l}</button>`).join('')}</div>`;$('#md').classList.add('on');return}
@@ -695,6 +765,11 @@ document.addEventListener('click',e=>{
  if(d.bsave!==undefined){saveSlider();return}
  if(d.knew){conEd('',d.knew);return}
  if(d.ked){conEd(d.ked);return}
+ if(d.invnew!==undefined||d.newinv!==undefined){invEd();return}
+ if(d.iadd!==undefined){addPick();return}
+ if(d.icust!==undefined){IT.push({id:'',n:'',q:1,p:0,stock:null});rerows();const ns=document.querySelectorAll('.in_n');if(ns.length)ns[ns.length-1].focus();return}
+ if(d.ix!==undefined){IT.splice(+d.ix,1);rerows();return}
+ if(d.iauto!==undefined){const x=$('#i_del');if(x){delete x.dataset.t;x.value=autoDel()||'';isum()}return}
  if(d.znew!==undefined){zoneEd();return}
  if(d.zed){zoneEd(d.zed);return}
  if(d.ssave!==undefined){saveSettings();return}
@@ -711,12 +786,23 @@ document.addEventListener('input',e=>{
  if(e.target.id==='oqi'){oq=e.target.value;$('#olist').innerHTML=olist()}
  if(e.target.id==='pqi'){pq=e.target.value;$('#plist').innerHTML=plist()}
  if(e.target.id==='iqi'){iq=e.target.value;$('#ilist').innerHTML=ilist()}
+ const t=e.target,c=t.classList;
+ if(c&&c.contains('in_n')){IT[+t.dataset.k].n=t.value}
+ else if(c&&(c.contains('in_q')||c.contains('in_p'))){const l=IT[+t.dataset.k];if(c.contains('in_q'))l.q=Math.max(1,Math.floor(+t.value)||1);else l.p=Math.max(0,+t.value||0);const r=t.closest('.ir'),tt=r&&r.querySelector('.in_t');if(tt)tt.textContent=tk(l.q*l.p);isum()}
+ else if(t.id==='i_del'){t.dataset.t='1';isum()}
+ else if(t.id==='i_dis')isum();
 });
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='i_pick'){e.preventDefault();addPick()}});
 document.addEventListener('change',async e=>{
  const t=e.target;
  if(t.id==='odi'){od=t.value;$('#olist').innerHTML=olist();return}
  if(t.id==='pci'){pc=t.value;$('#plist').innerHTML=plist();return}
  if(t.id==='psi'){ps=t.value;$('#plist').innerHTML=plist();return}
+if(t.id==='i_dv'||t.id==='i_ds'){
+  const G=GEO||{},ds=$('#i_ds'),up=$('#i_up'),opt=(L,ph)=>`<option value="">${ph}</option>`+L.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  if(t.id==='i_dv'){const L=Object.keys(G[t.value]||{});ds.innerHTML=opt(L,'জেলা বেছে নিন');ds.disabled=!L.length;up.innerHTML=opt([],'উপজেলা / থানা');up.disabled=true}
+  else{const L=((G[$('#i_dv').value]||{})[t.value])||[];up.innerHTML=opt(L,'উপজেলা / থানা');up.disabled=!L.length}
+  const d=$('#i_del');if(d&&!d.dataset.t){d.value=autoDel()||'';isum()}return}
  if(t.id==='f_ct'){$('#f_sb').dataset.v='';refreshSub();return}
  if(t.id==='f_dt'){$('#f_dcw').hidden=t.value==='free';return}
  if(t.type==='file'&&t.files&&t.files.length){

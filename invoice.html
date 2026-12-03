@@ -85,7 +85,7 @@ function render(d){
  document.title='Invoice '+v.no;
  $('#inv').innerHTML=`<div class="hd"><div class="shop"><img src="${esc(imgU(s.logo||'logo.png'))}" alt=""><div><b>${esc(s.name)}</b><small>${esc(s.address)}</small><small>${esc(s.phone)}${s.email?' · '+esc(s.email):''}</small></div></div>
  <div class="ti"><h1>INVOICE</h1><div><b>${esc(v.no)}</b></div><div style="color:var(--ink-2);font-size:13px">${esc(v.date)}</div><span class="st ${st[0]}">${st[1]}</span></div></div>
- <div class="mt"><div><h4>গ্রাহক / Bill to</h4><p><b>${esc(v.customer)}</b></p><p class="ph">${esc(v.phone)}</p></div><div><h4>ডেলিভারি ঠিকানা</h4><p>${esc(v.address)}</p></div><div><h4>অর্ডার</h4><p>${esc(v.order)}</p></div></div>
+ <div class="mt"><div><h4>গ্রাহক / Bill to</h4><p><b>${esc(v.customer)}</b></p><p class="ph">${esc(v.phone)}</p></div><div><h4>ডেলিভারি ঠিকানা</h4><p>${esc(v.address||'—')}</p></div><div><h4>অর্ডার</h4><p>${esc(v.order)}</p></div></div>
  <table><thead><tr><th>#</th><th>প্রোডাক্ট</th><th class="r">একক দাম</th><th class="r">পরিমাণ</th><th class="r">মোট</th></tr></thead><tbody>${v.items.map((i,k)=>`<tr><td>${k+1}</td><td>${esc(i.n)}</td><td class="r">${tk(i.p)}</td><td class="r">${N(i.q)}</td><td class="r">${tk(i.p*i.q)}</td></tr>`).join('')}</tbody></table>
  <div class="tt"><div><span>সাবটোটাল</span><span>${tk(v.subtotal)}</span></div><div><span>ডেলিভারি চার্জ</span><span>${v.delivery?tk(v.delivery):'ফ্রি'}</span></div>${v.discount?`<div><span>ডিসকাউন্ট</span><span>− ${tk(v.discount)}</span></div>`:''}<div class="g"><span>মোট প্রদেয়</span><b>${tk(v.total)}</b></div></div>
  <div class="pay">পেমেন্ট পদ্ধতি: <b>ক্যাশ অন ডেলিভারি</b> — পণ্য হাতে পেয়ে ডেলিভারি ম্যানকে টাকা পরিশোধ করুন।</div>
