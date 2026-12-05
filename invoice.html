@@ -4,70 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#d71920">
 <title>ইনভয়েস | Invoice</title>
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF%E0%A7%B3&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--font:'Inter','Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;--brand:#d71920;--ink:#14171f;--ink-2:#4b5262;--muted:#8a91a1;--line:#e4e7ee;--bg:#f2f3f7;--card:#ffffff;--white:#ffffff;--ok:#12805c;--amber:#d97706}
+:root{--font:'Inter','Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;
+--brand:#d71920;--brand-rgb:215,25,32;--white:#ffffff;
+--bg:#eef0f5;--paper:#ffffff;--ink:#14171f;--ink-2:#4b5262;--muted:#8a91a1;--line:#e6e8ee;--zebra:#f8f9fb;--ok:#12805c;--amber:#d97706;--ok-rgb:18,128,92;--amber-rgb:217,119,6;
+--sh:0 1px 2px rgba(16,24,40,.06),0 18px 40px -16px rgba(16,24,40,.22);--ring:0 0 0 3px rgba(var(--brand-rgb),.3)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0e13}}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--font);-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
-.wrap{max-width:820px;margin:0 auto;padding:16px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:var(--white);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;transition:filter .15s,transform .1s}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+:focus-visible{outline:none;box-shadow:var(--ring)}
+svg{flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:var(--white);font-weight:600;font-size:14px;cursor:pointer;transition:filter .15s,transform .1s,background .15s}
 .btn:hover{filter:brightness(.92)}.btn:active{transform:scale(.98)}
-.btn.g{background:var(--card);color:var(--ink);border-color:var(--line)}
-:focus-visible{outline:3px solid rgba(215,25,32,.35);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.lk{max-width:440px;margin:40px auto}.lk h1{font-size:21px;margin:0 0 4px}.lk p{margin:0 0 14px;color:var(--muted)}
-label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:12px 0 6px}
-input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card);font-size:16px}
-input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(215,25,32,.2)}
-.err{color:var(--brand);font-size:13px;min-height:22px;margin-top:8px}
-.rec{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.rec a{display:block;padding:8px 0;color:var(--brand);font-weight:600}
-.inv{padding:28px}
-.hd{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;border-bottom:2px solid var(--brand);padding-bottom:16px}
-.shop{display:flex;gap:12px;align-items:center}.shop img{width:64px;height:64px;border-radius:14px;border:1px solid var(--line);background:var(--white)}
-.shop b{font-size:18px;display:block;line-height:1.3}.shop small{color:var(--ink-2);display:block;line-height:1.5}
-.ti{text-align:right}.ti h1{margin:0;font-size:26px;letter-spacing:.12em;color:var(--brand)}
-.st{display:inline-block;margin-top:6px;border-radius:999px;padding:0 12px;font-size:12px;font-weight:700;line-height:24px;background:rgba(217,119,6,.14);color:var(--amber)}
-.st.paid{background:rgba(18,128,92,.14);color:var(--ok)}.st.cancelled{background:var(--line);color:var(--muted)}
-.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:18px 0}
-.mt h4{margin:0 0 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.mt p{margin:0;line-height:1.6}.mt .ph{font-size:17px;font-weight:700;letter-spacing:.02em}
-table{width:100%;border-collapse:collapse;margin-top:6px}
-th{background:#f6f7fa;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);text-align:left;padding:10px 12px}
-td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
-.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tt{margin:16px 0 0 auto;width:min(340px,100%)}
-.tt div{display:flex;justify-content:space-between;padding:6px 0;color:var(--ink-2)}
-.tt .g{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font-size:19px;font-weight:700;color:var(--ink)}.tt .g b{color:var(--brand)}
-.pay{margin-top:20px;border:1px dashed var(--line);border-radius:12px;padding:12px 16px;color:var(--ink-2);font-size:14px}
-.ft{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
-@media (max-width:560px){.ti{text-align:left}.inv{padding:18px}th:nth-child(3),td:nth-child(3){display:none}}
-@media print{body{background:var(--white)}.bar,.lk{display:none!important}.wrap{padding:0;max-width:none}.card{border:0;border-radius:0;padding:0}@page{size:A4;margin:14mm}}
+.btn.soft{background:var(--paper);color:var(--ink);border-color:var(--line)}.btn.soft:hover{filter:none;background:var(--zebra)}
+.btn.ico{width:44px;padding:0}
+/* top action bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .in{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px}
+.bar .back{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-weight:600;font-size:14px;min-height:44px;padding-right:6px;margin-right:auto}
+.bar .back:hover{color:var(--brand)}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 48px}
+/* paper */
+.paper{background:var(--paper);border-radius:22px;box-shadow:var(--sh);overflow:hidden;color:var(--ink);animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.paper::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--brand),rgba(var(--brand-rgb),.55))}
+.pi{padding:30px}
+.ih{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.shop{display:flex;gap:14px;align-items:center;min-width:0}
+.shop img{width:64px;height:64px;border-radius:16px;border:1px solid var(--line);background:var(--white);object-fit:contain}
+.shop b{font-size:19px;line-height:1.3;display:block}.shop small{display:block;color:var(--ink-2);line-height:1.5;font-size:13.5px}
+.it{text-align:right}
+.it .lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--brand)}
+.it .no{display:block;font-size:24px;line-height:1.25;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.it .dt{display:block;color:var(--ink-2);font-size:13.5px}
+.st{display:inline-flex;align-items:center;gap:7px;margin-top:8px;height:28px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(var(--amber-rgb),.13);color:var(--amber)}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.paid{background:rgba(var(--ok-rgb),.13);color:var(--ok)}.st.cancelled{background:var(--line);color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.mb{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--zebra)}
+.mb h4{margin:0 0 6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.mb p{margin:0;line-height:1.6;word-break:break-word}.mb .nm{font-weight:700;font-size:16px}.mb .ph{font-size:17px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}
+thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:2px solid var(--ink)}
+tbody td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.k{color:var(--muted);width:44px}
+.sum{display:grid;grid-template-columns:1fr minmax(260px,340px);gap:22px;align-items:start;margin-top:22px}
+.pay{border:1px dashed var(--line);border-radius:14px;padding:14px 16px;color:var(--ink-2);font-size:14px;display:flex;gap:12px}
+.pay svg{color:var(--brand);margin-top:3px}
+.pay b{color:var(--ink)}
+.tt{display:grid;gap:2px}
+.tt div{display:flex;justify-content:space-between;padding:6px 2px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.due{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(var(--brand-rgb),.08);border:1px solid rgba(var(--brand-rgb),.25)}
+.due small{display:block;color:var(--ink-2);font-size:12.5px;line-height:1.4}.due b{font-size:26px;line-height:1.2;color:var(--brand);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.thx{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--ink-2);font-size:14px}
+.thx b{display:block;color:var(--ink);font-size:15px}
+/* lookup + states */
+.lk{max-width:440px;margin:36px auto;background:var(--paper);border-radius:22px;box-shadow:var(--sh);padding:28px 24px;animation:up .5s both}
+.lk img{width:68px;height:68px;border-radius:18px;display:block;margin:0 auto 12px;border:1px solid var(--line)}
+.lk h1{margin:0;font-size:21px;text-align:center;line-height:1.4}.lk p{text-align:center;color:var(--muted);margin:4px 0 6px;font-size:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:14px 0 6px}
+input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--paper);font-size:16px;transition:border-color .15s,box-shadow .15s}
+input:focus{outline:none;border-color:var(--brand);box-shadow:var(--ring)}
+.err{color:var(--brand);font-size:13px;min-height:22px;margin:8px 0 4px}
+.rec{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}.rec small{color:var(--muted);font-weight:600}
+.rec a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 4px;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line)}
+.rec a:last-child{border:0}.rec a:hover{color:var(--brand)}
+.sk .l{height:14px;border-radius:7px;margin:12px 0;background:linear-gradient(90deg,var(--line) 25%,var(--zebra) 50%,var(--line) 75%);background-size:200% 100%;animation:shm 1.4s infinite}
+@keyframes shm{to{background-position:-200% 0}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-weight:600;font-size:14px;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){
+ .pi{padding:20px 16px}.it{text-align:left}.sum{grid-template-columns:1fr}.due b{font-size:23px}
+ thead{display:none}tbody tr{display:block;padding:10px 0;background:none!important;border-bottom:1px solid var(--line)}
+ tbody td{display:flex;justify-content:space-between;gap:12px;padding:3px 2px;border:0}
+ td.k{display:none}td.p{font-weight:600;padding-bottom:4px}td[data-l]::before{content:attr(data-l);color:var(--muted);font-weight:400}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:var(--white)}.bar,.lk,.sk,#toast{display:none!important}
+ .wrap{padding:0;max-width:none}.paper{box-shadow:none;border-radius:0;animation:none}
+ @page{size:A4;margin:12mm}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
- <div class="bar" id="bar" hidden>
-  <button class="btn" onclick="window.print()">প্রিন্ট করুন</button>
-  <button class="btn g" onclick="window.print()" title="প্রিন্ট ডায়ালগে ‘Save as PDF’ বেছে নিন">PDF ডাউনলোড</button>
-  <a class="btn g" href="index.html">দোকানে ফিরে যান</a>
- </div>
- <div class="card lk" id="lk" hidden>
+<div class="bar" id="bar" hidden><div class="in">
+ <a class="back" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>দোকানে ফিরুন</a>
+ <button class="btn soft ico" id="sh" aria-label="লিংক শেয়ার করুন" title="শেয়ার"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+ <button class="btn soft ico" onclick="window.print()" aria-label="প্রিন্ট করুন" title="প্রিন্ট"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg></button>
+ <button class="btn" onclick="window.print()" title="প্রিন্ট ডায়ালগে ‘Save as PDF’ বেছে নিন"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>PDF ডাউনলোড</button>
+</div></div>
+<main class="wrap">
+ <section class="lk" id="lk" hidden>
+  <img src="logo.png" alt="">
   <h1>আপনার ইনভয়েস দেখুন</h1><p>ইনভয়েস নম্বর ও অর্ডারের সময় দেওয়া মোবাইল নম্বর লিখুন।</p>
-  <label for="no">ইনভয়েস নম্বর</label><input id="no" placeholder="INV-2026-0001" autocomplete="off">
+  <label for="no">ইনভয়েস নম্বর</label><input id="no" placeholder="INV-2026-0001" autocomplete="off" autocapitalize="characters">
   <label for="ph">মোবাইল নম্বর (১১ ডিজিট)</label><input id="ph" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX">
   <div class="err" id="le" role="alert"></div>
   <button class="btn" id="go" style="width:100%">ইনভয়েস দেখুন</button>
   <div class="rec" id="rec" hidden></div>
- </div>
- <div class="card inv" id="inv" hidden></div>
-</div>
+  <p style="margin-top:16px"><a href="index.html" style="color:var(--brand);font-weight:600">← দোকানে ফিরে যান</a></p>
+ </section>
+ <section class="paper sk" id="ld" hidden aria-busy="true" aria-label="ইনভয়েস লোড হচ্ছে"><div class="pi"><div class="l" style="width:40%;height:22px"></div><div class="l" style="width:60%"></div><div class="l" style="width:30%"></div><div class="l" style="height:90px;margin-top:26px"></div><div class="l"></div><div class="l"></div><div class="l" style="width:70%"></div></div></section>
+ <article class="paper" id="inv" hidden></article>
+</main>
+<div id="toast" role="status"></div>
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxD0Rb2Lo0QeimGVUl4TonWBGnOvVWQPXCbGCzY84-bESVEsXjx_X-v4GERYjRdDHQP/exec';
 const $=s=>document.querySelector(s);
@@ -75,34 +130,43 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const N=n=>Number(n||0).toLocaleString('en-IN'),tk=n=>'৳'+N(n);
 const imgU=u=>/^https?:\/\//.test(u)||String(u).includes('/')?u:'images/'+u;
 const q=new URLSearchParams(location.search);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 async function fetchInv(no,phone,t){
  const u=SCRIPT_URL+'?action=invoice&no='+encodeURIComponent(no)+(t?'&t='+encodeURIComponent(t):'&phone='+encodeURIComponent(phone||''));
  const r=await fetch(u,{cache:'no-store'});return r.json();
 }
-function render(d){
- const v=d.invoice,s=d.shop,st=v.status==='Paid'?['paid','পরিশোধিত (Paid)']:v.status==='Cancelled'?['cancelled','বাতিল (Cancelled)']:['','ক্যাশ অন ডেলিভারি (Due)'];
- if(/^#[0-9a-f]{6}$/i.test(s.color||''))document.documentElement.style.setProperty('--brand',s.color);
- document.title='Invoice '+v.no;
- $('#inv').innerHTML=`<div class="hd"><div class="shop"><img src="${esc(imgU(s.logo||'logo.png'))}" alt=""><div><b>${esc(s.name)}</b><small>${esc(s.address)}</small><small>${esc(s.phone)}${s.email?' · '+esc(s.email):''}</small></div></div>
- <div class="ti"><h1>INVOICE</h1><div><b>${esc(v.no)}</b></div><div style="color:var(--ink-2);font-size:13px">${esc(v.date)}</div><span class="st ${st[0]}">${st[1]}</span></div></div>
- <div class="mt"><div><h4>গ্রাহক / Bill to</h4><p><b>${esc(v.customer)}</b></p><p class="ph">${esc(v.phone)}</p></div><div><h4>ডেলিভারি ঠিকানা</h4><p>${esc(v.address||'—')}</p></div><div><h4>অর্ডার</h4><p>${esc(v.order)}</p></div></div>
- <table><thead><tr><th>#</th><th>প্রোডাক্ট</th><th class="r">একক দাম</th><th class="r">পরিমাণ</th><th class="r">মোট</th></tr></thead><tbody>${v.items.map((i,k)=>`<tr><td>${k+1}</td><td>${esc(i.n)}</td><td class="r">${tk(i.p)}</td><td class="r">${N(i.q)}</td><td class="r">${tk(i.p*i.q)}</td></tr>`).join('')}</tbody></table>
- <div class="tt"><div><span>সাবটোটাল</span><span>${tk(v.subtotal)}</span></div><div><span>ডেলিভারি চার্জ</span><span>${v.delivery?tk(v.delivery):'ফ্রি'}</span></div>${v.discount?`<div><span>ডিসকাউন্ট</span><span>− ${tk(v.discount)}</span></div>`:''}<div class="g"><span>মোট প্রদেয়</span><b>${tk(v.total)}</b></div></div>
- <div class="pay">পেমেন্ট পদ্ধতি: <b>ক্যাশ অন ডেলিভারি</b> — পণ্য হাতে পেয়ে ডেলিভারি ম্যানকে টাকা পরিশোধ করুন।</div>
- <div class="ft">${esc(s.footer||'')}</div>`;
- $('#lk').hidden=true;$('#inv').hidden=false;$('#bar').hidden=false;
+function setBrand(c){
+ if(!/^#[0-9a-f]{6}$/i.test(c||''))return;const n=parseInt(c.slice(1),16),R=document.documentElement.style;
+ R.setProperty('--brand',c);R.setProperty('--brand-rgb',(n>>16)+','+(n>>8&255)+','+(n&255));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c;
 }
-async function open(no,phone,t){
- $('#le').textContent='';$('#go').disabled=true;
+function render(d){
+ const v=d.invoice,s=d.shop,st=v.status==='Paid'?['paid','পরিশোধিত · Paid']:v.status==='Cancelled'?['cancelled','বাতিল · Cancelled']:['','পরিশোধ বাকি · Due'];
+ setBrand(s.color);document.title='Invoice '+v.no;
+ const rows=v.items.map((i,k)=>`<tr><td class="k">${k+1}</td><td class="p">${esc(i.n)}</td><td class="num" data-l="একক দাম">${tk(i.p)}</td><td class="num" data-l="পরিমাণ">${N(i.q)}</td><td class="num" data-l="মোট"><b>${tk(i.p*i.q)}</b></td></tr>`).join('');
+ $('#inv').innerHTML=`<div class="pi">
+ <header class="ih"><div class="shop"><img src="${esc(imgU(s.logo||'logo.png'))}" alt=""><div><b>${esc(s.name)}</b><small>${esc(s.address)}</small><small>${esc(s.phone)}${s.email?' · '+esc(s.email):''}</small></div></div>
+ <div class="it"><span class="lbl">INVOICE</span><b class="no">${esc(v.no)}</b><span class="dt">${esc(v.date)}</span><span class="st ${st[0]}">${st[1]}</span></div></header>
+ <section class="meta"><div class="mb"><h4>গ্রাহক · Bill to</h4><p class="nm">${esc(v.customer)}</p><p class="ph">${esc(v.phone)}</p></div><div class="mb"><h4>ডেলিভারি ঠিকানা</h4><p>${esc(v.address||'—')}</p></div><div class="mb"><h4>অর্ডার</h4><p class="nm">${esc(v.order)}</p><p style="color:var(--ink-2);font-size:13.5px">পেমেন্ট: ক্যাশ অন ডেলিভারি</p></div></section>
+ <table><thead><tr><th>#</th><th>প্রোডাক্ট</th><th class="num">একক দাম</th><th class="num">পরিমাণ</th><th class="num">মোট</th></tr></thead><tbody>${rows}</tbody></table>
+ <section class="sum"><div class="pay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><div><b>ক্যাশ অন ডেলিভারি</b><br>পণ্য হাতে পেয়ে ডেলিভারি ম্যানকে টাকা পরিশোধ করুন। অগ্রিম কিছু দিতে হবে না।</div></div>
+ <div><div class="tt"><div><span>সাবটোটাল</span><span>${tk(v.subtotal)}</span></div><div><span>ডেলিভারি চার্জ</span><span>${v.delivery?tk(v.delivery):'ফ্রি'}</span></div>${v.discount?`<div><span>ডিসকাউন্ট</span><span>− ${tk(v.discount)}</span></div>`:''}</div>
+ <div class="due"><div><small>মোট প্রদেয়</small><small>${v.status==='Paid'?'পরিশোধিত':'ক্যাশ অন ডেলিভারি'}</small></div><b>${tk(v.total)}</b></div></div></section>
+ <footer class="thx"><b>ধন্যবাদ!</b>${esc(s.footer||'')}</footer></div>`;
+ $('#ld').hidden=true;$('#lk').hidden=true;$('#inv').hidden=false;$('#bar').hidden=false;
+}
+async function loadInv(no,phone,t){
+ $('#le').textContent='';$('#lk').hidden=true;$('#inv').hidden=true;$('#ld').hidden=false;$('#go').disabled=true;
  try{const d=await fetchInv(no,phone,t);if(!d.ok)throw new Error(d.error||'পাওয়া যায়নি');render(d)}
- catch(e){$('#lk').hidden=false;$('#le').textContent=e.message==='Failed to fetch'?'সংযোগ হয়নি, আবার চেষ্টা করুন।':e.message}
+ catch(e){$('#ld').hidden=true;$('#lk').hidden=false;$('#le').textContent=e.message==='Failed to fetch'?'সংযোগ হয়নি, আবার চেষ্টা করুন।':e.message}
  $('#go').disabled=false;
 }
-$('#go').onclick=()=>{const no=$('#no').value.trim(),ph=$('#ph').value.replace(/\D/g,'');if(!no||ph.length<10){$('#le').textContent='ইনভয়েস নম্বর ও মোবাইল নম্বর দিন';return}open(no,ph)};
-if(q.get('no')&&q.get('t'))open(q.get('no'),'',q.get('t'));
+$('#go').onclick=()=>{const no=$('#no').value.trim().toUpperCase(),ph=$('#ph').value.replace(/\D/g,'');if(!no||ph.length<10){$('#le').textContent='ইনভয়েস নম্বর ও মোবাইল নম্বর দিন';return}loadInv(no,ph)};
+$('#ph').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+$('#sh').onclick=async()=>{const u=location.href;try{if(navigator.share){await navigator.share({title:document.title,url:u});return}await navigator.clipboard.writeText(u);toast('ইনভয়েসের লিংক কপি হয়েছে')}catch(e){}};
+if(q.get('no')&&q.get('t'))loadInv(q.get('no'),'',q.get('t'));
 else{
  $('#lk').hidden=false;if(q.get('no'))$('#no').value=q.get('no');
- try{const L=JSON.parse(localStorage.getItem('lsk_inv')||'[]');if(L.length){const r=$('#rec');r.hidden=false;r.innerHTML='<b style="font-size:13px;color:var(--muted)">সাম্প্রতিক ইনভয়েস (এই ডিভাইসে)</b>'+L.map(x=>`<a href="invoice.html?no=${encodeURIComponent(x.no)}&t=${encodeURIComponent(x.t)}">${esc(x.no)}</a>`).join('')}}catch(e){}
+ try{const L=JSON.parse(localStorage.getItem('lsk_inv')||'[]');if(L.length){const r=$('#rec');r.hidden=false;r.innerHTML='<small>সাম্প্রতিক ইনভয়েস (এই ডিভাইসে)</small>'+L.map(x=>`<a href="invoice.html?no=${encodeURIComponent(x.no)}&t=${encodeURIComponent(x.t)}"><span>${esc(x.no)}</span><span aria-hidden="true">›</span></a>`).join('')}}catch(e){}
 }
 </script>
 </body>

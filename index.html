@@ -84,7 +84,7 @@ header.s{box-shadow:var(--lift)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.o{background:transparent;color:var(--on-red);border-color:var(--on-red)}
 .btn.o:hover{background:var(--on-red);color:var(--red)}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--red-d),var(--red) 60%);color:var(--on-red);border-radius:0 0 28px 28px;padding:28px 0 36px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--red-d),var(--red) 60%);color:var(--on-red);border-radius:0;padding:28px 0 36px}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-100%);animation:sw 4.5s 1s infinite}
 @keyframes sw{to{transform:translateX(100%)}}
 .hero .wrap{position:relative;z-index:1;display:grid;gap:22px}
@@ -176,6 +176,21 @@ select:disabled{opacity:.55}
 .img img,.dimg img{width:100%;height:100%;object-fit:contain}
 .ch{margin:26px 0 10px;font-size:18px;display:flex;align-items:baseline;gap:8px}.ch small{color:var(--muted);font-weight:500;font-size:13px}
 .mu{color:var(--muted)}
+.gal{position:relative;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--card),var(--bg))}
+.gt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.gt::-webkit-scrollbar{display:none}
+.gt.dragging{scroll-behavior:auto;scroll-snap-type:none;cursor:grabbing}
+.gs{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;aspect-ratio:1;display:grid;place-items:center}
+.gs img{width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.gs svg{width:55%;height:70%}
+.gc{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);color:var(--white);border-radius:10px;padding:0 9px;font-size:12px;line-height:22px;pointer-events:none}
+.gd{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center}
+.gd button{width:24px;height:24px;border:0;background:none;padding:0;display:grid;place-items:center}
+.gd button::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--muted);opacity:.55;transition:width .25s,background .25s,opacity .25s}
+.gd button.on::before{width:22px;background:var(--red);opacity:1}
+.ga{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:var(--white);display:none;place-items:center;padding:0;opacity:0;transition:opacity .2s}
+.ga.l{left:8px}.ga.r{right:8px}.gal:hover .ga{opacity:1}
+@media (hover:hover) and (min-width:720px){.ga{display:grid}}
 .ldg{display:grid;justify-items:center;text-align:center;padding:30px 10px 22px;min-height:300px;align-content:center}
 .ldr{position:relative;width:96px;height:96px;margin:0 auto 20px;display:grid;place-items:center}
 .ldr::before{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid var(--line)}
@@ -527,9 +542,9 @@ function show(x){
  const br=((x.n.match(/\b(AR|OSCAR|Tornado|Kaier|Turbo|HITLAR)\b/i)||[])[1]||'').toUpperCase();
  const row=(a,b)=>b?`<div><dt>${a}</dt><dd>${b}</dd></div>`:'';
  const rel=P.filter(y=>y.cat===x.cat&&y.id!==x.id).slice(0,4),s=sst(x),out=s.k==='out',imgs=x.imgs||[];
- const gal=imgs.length>1?`<div class="gth">${imgs.map((u,k)=>`<button type="button" class="${k?'':'on'}" data-gi="${esc(u)}" aria-label="ছবি ${k+1}"><img src="${esc(imgUrl(u))}" alt=""></button>`).join('')}</div>`:'';
+ const multi=imgs.length>1,gal=`<div class="gal"><div class="gt" id="gt" tabindex="0" aria-label="প্রোডাক্টের ছবি${multi?' — সোয়াইপ করুন':''}">${(imgs.length?imgs:[null]).map((u,k)=>`<div class="gs" role="group" aria-label="ছবি ${k+1} / ${imgs.length||1}">${u?imgTag(x,u).replace('loading="lazy"','loading="eager"'):thumb(x)}</div>`).join('')}</div>${multi?`<span class="gc" id="gc">${bn(1)} / ${bn(imgs.length)}</span><button type="button" class="ga l" data-ga="-1" aria-label="আগের ছবি"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="ga r" data-ga="1" aria-label="পরের ছবি"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button><div class="gd">${imgs.map((u,k)=>`<button type="button" class="${k?'':'on'}" data-gd="${k}" aria-label="ছবি ${k+1}"></button>`).join('')}</div>`:''}</div>`;
  $('#dv').innerHTML=`<div class="dw"><div class="dtop"><button class="ib" data-back aria-label="পিছনে যান"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span>প্রোডাক্টের বিস্তারিত</span></div>
-<div class="dg"><div><div class="dimg" id="dm">${thumb(x)}</div>${gal}</div><div><small class="mu">${CATS[x.cat]}</small><h2 class="dn">${x.n}</h2><div class="price" style="font-size:30px">${tk(x.p)}</div><div style="margin:8px 0"><span class="bdg">ক্যাশ অন ডেলিভারি</span>${isFree(x)?'<span class="bdg">ফ্রি ডেলিভারি</span>':''}<span class="bdg stk ${s.k}">${x.stock!=null&&s.k!=='out'?'স্টক: '+bn(x.stock)+'টি':s.t}</span>${x.w?'<span class="bdg">১ বছরের ওয়ারেন্টি</span>':''}</div>
+<div class="dg"><div>${gal}</div><div><small class="mu">${CATS[x.cat]}</small><h2 class="dn">${x.n}</h2><div class="price" style="font-size:30px">${tk(x.p)}</div><div style="margin:8px 0"><span class="bdg">ক্যাশ অন ডেলিভারি</span>${isFree(x)?'<span class="bdg">ফ্রি ডেলিভারি</span>':''}<span class="bdg stk ${s.k}">${x.stock!=null&&s.k!=='out'?'স্টক: '+bn(x.stock)+'টি':s.t}</span>${x.w?'<span class="bdg">১ বছরের ওয়ারেন্টি</span>':''}</div>
 <div class="li" style="border:0"><span>পরিমাণ</span><span class="q"><button data-dq="-1" aria-label="কমান">−</button><b id="dqn">১</b><button data-dq="1" aria-label="বাড়ান">+</button></span></div>
 <div class="da">${out?'<button class="btn" disabled>স্টক শেষ</button>':'<button class="btn" data-dbuy>এখনই অর্ডার করুন</button><button class="btn g" data-dadd>কার্টে যোগ করুন</button>'}</div></div></div>
 <dl class="spec">${row('প্রোডাক্ট কোড',x.id.toUpperCase())}${row('ক্যাটাগরি',CATS[x.cat])}${row('ব্র্যান্ড',br)}${row('সাইজ / পরিমাণ',size)}${row('ওয়ারেন্টি',x.w?'১ বছর':'')}${row('পেমেন্ট','শুধু ক্যাশ অন ডেলিভারি')}${row('প্যাকেজের আইটেম',x.k?bn(x.k.length)+'টি':'')}${row('স্টক',x.stock==null?'স্টকে আছে':s.k==='out'?'স্টক শেষ':bn(x.stock)+'টি')}${row('ডেলিভারি চার্জ',isFree(x)?'ফ্রি':(x.dc>0?'৳'+bn(x.dc):'এলাকা অনুযায়ী (অর্ডারের সময় দেখা যাবে)'))}</dl>
@@ -685,11 +700,12 @@ document.addEventListener('input',e=>{const t=e.target;if(t.closest&&t.closest('
 document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#f'))return;
  if(t.id==='dv'){ADR.dv=t.value;ADR.ds='';ADR.up='';draw()}else if(t.id==='ds'){ADR.ds=t.value;ADR.up='';draw()}else if(t.id==='up')ADR.up=t.value});
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-buy],[data-add],[data-p],[data-m],[data-c],[data-open],[data-dadd],[data-dbuy],[data-dq],[data-back],[data-clear],[data-sclear],[data-gi],[data-sc]');
+ const t=e.target.closest('[data-buy],[data-add],[data-p],[data-m],[data-c],[data-open],[data-dadd],[data-dbuy],[data-dq],[data-back],[data-clear],[data-sclear],[data-ga],[data-gd],[data-sc]');
  if(!t)return;const d=t.dataset;
  if(d.c){cat=d.c;subf='';subRow();setTerm('');t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});return}
  if(d.sclear!==undefined){setTerm('');return}
- if(d.gi!==undefined){const x=P.find(p=>p.id===cur);if(x){$('#dm').innerHTML=imgTag(x,d.gi);document.querySelectorAll('.gth button').forEach(b=>b.classList.toggle('on',b===t))}return}
+ if(d.ga!==undefined){const g=$('#gt');if(g)g.scrollBy({left:+d.ga*g.clientWidth,behavior:'smooth'});return}
+ if(d.gd!==undefined){const g=$('#gt');if(g)g.scrollTo({left:+d.gd*g.clientWidth,behavior:'smooth'});return}
  if(d.sc!==undefined){subf=d.sc;document.querySelectorAll('#subc .chip').forEach(c=>c.classList.toggle('on',c===t));render();return}
  if(d.buy){if(add(d.buy))open();return}
  if(d.add){if(add(d.add))toast('কার্টে যোগ হয়েছে');return}
@@ -706,7 +722,15 @@ document.addEventListener('click',e=>{
 });
 ['#cartb','#cartb2','#openOrder'].forEach(s=>$(s).onclick=open);
 $('#ov').onclick=close;
+let GR=0;
+document.addEventListener('scroll',e=>{const g=e.target;if(!g||g.id!=='gt'||GR)return;GR=requestAnimationFrame(()=>{GR=0;const i=Math.round(g.scrollLeft/(g.clientWidth||1));document.querySelectorAll('.gd button').forEach((b,k)=>b.classList.toggle('on',k===i));const c=document.getElementById('gc');if(c)c.textContent=bn(i+1)+' / '+bn(document.querySelectorAll('.gd button').length)})},true);
+let gdrag=null;
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('#gt');if(!g||e.pointerType!=='mouse'||e.button!==0||g.scrollWidth<=g.clientWidth)return;gdrag={g,x:e.clientX,l:g.scrollLeft,m:0};g.classList.add('dragging');try{g.setPointerCapture(e.pointerId)}catch(x){}});
+document.addEventListener('pointermove',e=>{if(!gdrag)return;gdrag.m=e.clientX-gdrag.x;gdrag.g.scrollLeft=gdrag.l-gdrag.m});
+const gend=()=>{if(!gdrag)return;const{g}=gdrag;gdrag=null;g.classList.remove('dragging');const w=g.clientWidth||1;g.scrollTo({left:Math.round(g.scrollLeft/w)*w,behavior:'smooth'})};
+document.addEventListener('pointerup',gend);document.addEventListener('pointercancel',gend);
 document.addEventListener('keydown',e=>{
+ if(e.target&&e.target.id==='gt'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.target.clientWidth,behavior:'smooth'})}
  if(e.key==='Escape'){if($('#sh').classList.contains('on'))close();else if($('#dv').classList.contains('on'))vback()}
  if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.open){fromList=1;location.hash='p-'+e.target.dataset.open}
 });
@@ -719,13 +743,13 @@ function heroInit(list,cfg){
  const old=$('#hs');if(!old||!list.length)return;if(HERO)HERO.stop();
  const hs=old.cloneNode(false);old.replaceWith(hs);hs.hidden=false;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,N=list.length;
- const slides=list.map((b,k)=>{const u=imgUrl(b.img),m=/^(banners\/b\d)-1600\.jpg$/.exec(b.img);return `<div class="hs-slide" role="group" aria-roledescription="slide" aria-label="${k+1} / ${N}"${b.link?` data-link="${esc(b.link)}" style="cursor:pointer"`:''}><img src="${esc(u)}"${m?` srcset="${m[1]}-800.jpg 800w, ${esc(u)} 1600w" sizes="(min-width:1000px) 640px, (min-width:720px) 58vw, 100vw"`:''} width="1600" height="687" alt="${esc(b.alt||'')}" decoding="async" draggable="false"${k?' fetchpriority="low"':' fetchpriority="high"'}></div>`}).join('');
+ const slides=list.map((b,k)=>{const u=imgUrl(b.img),m=/^(banners\/b\d)-1600\.jpg$/.exec(b.img);return `<div class="hs-slide" role="group" aria-roledescription="slide" aria-label="${k+1} / ${N}"${b.link?` data-link="${esc(b.link)}" role="link" tabindex="0" style="cursor:pointer"`:''}><img src="${esc(u)}"${m?` srcset="${m[1]}-800.jpg 800w, ${esc(u)} 1600w" sizes="(min-width:1000px) 640px, (min-width:720px) 58vw, 100vw"`:''} width="1600" height="687" alt="${esc(b.alt||'')}" decoding="async" draggable="false"${k?' fetchpriority="low"':' fetchpriority="high"'}></div>`}).join('');
  hs.setAttribute('role','region');hs.setAttribute('aria-roledescription','carousel');hs.setAttribute('aria-label','অফার ব্যানার');
  hs.innerHTML=`<div class="hs-view"><div class="hs-track" id="hst">${slides}</div></div>`+(N>1?`<button type="button" class="hs-arrow l" data-hs="prev" aria-label="আগের ব্যানার"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="hs-arrow r" data-hs="next" aria-label="পরের ব্যানার"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button><div class="hs-dots"></div>`:'');
  const tr=hs.querySelector('.hs-track'),view=hs.querySelector('.hs-view'),dots=hs.querySelector('.hs-dots');
  let i=0,timer=null,sx=0,dx=0,drag=false,dl='';
- const go0=u=>{if(u)location.href=u};
- if(N<2){view.addEventListener('click',e=>{const s=e.target.closest('.hs-slide');if(s)go0(s.dataset.link)});HERO={stop(){},start(){}};return}
+ const go0=u=>{if(!u)return;if(/^#p-/.test(u))fromList=1;location.href=u};
+ if(N<2){view.addEventListener('keydown',e=>{if(e.key==='Enter'){const s=e.target.closest&&e.target.closest('.hs-slide[data-link]');if(s)go0(s.dataset.link)}});view.addEventListener('click',e=>{const s=e.target.closest('.hs-slide');if(s)go0(s.dataset.link)});HERO={stop(){},start(){}};return}
  const cl=tr.children[0].cloneNode(true);cl.setAttribute('aria-hidden','true');cl.removeAttribute('role');tr.appendChild(cl);
  for(let k=0;k<N;k++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','ব্যানার '+bn(k+1));b.onclick=()=>{go(k);start()};dots.appendChild(b)}
  const pos=x=>{tr.style.transform=`translateX(calc(${-i*100}% + ${x||0}px))`};
@@ -737,6 +761,7 @@ function heroInit(list,cfg){
  tr.addEventListener('transitionend',e=>{if(e.target===tr&&i>=N)jump(0)});
  const stop=()=>{clearInterval(timer);timer=null};
  const start=()=>{stop();if(!reduce&&cfg.autoplay)timer=setInterval(next,cfg.interval||4500)};
+ hs.addEventListener('keydown',e=>{if(e.key==='Enter'){const s=e.target.closest&&e.target.closest('.hs-slide[data-link]');if(s)go0(s.dataset.link)}});
  hs.addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(!b)return;b.dataset.hs==='next'?next():prev();start()});
  view.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(i<=0)jump(N);drag=true;sx=e.clientX;dx=0;const s=e.target.closest('.hs-slide');dl=s&&s.dataset.link||'';tr.classList.add('drag');stop();view.setPointerCapture(e.pointerId)});
  view.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;pos(dx)});
