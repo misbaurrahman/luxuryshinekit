@@ -1333,6 +1333,12 @@ body{
   }
 }
 
+
+.rv-av{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--surface-2);flex:none}
+.rv-av.fb{display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--red)}
+.con-row .con-main{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.con-row .con-main>div{min-width:0}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .ln{stroke-dashoffset:0}}
 </style>
 </head>
@@ -1855,6 +1861,7 @@ const EN_DICT=[
   ['প্রশ্ন','Question'],
   ['মতামত','Review'],
   ['গ্রাহকের নাম ও এলাকা','Customer Name & Area'],
+  ['গ্রাহকের ছবি (ঐচ্ছিক)','Customer Photo (Optional)'],
   ['ডুপ্লিকেট','Duplicate'],
   ['প্রিন্ট','Print'],
   ['লিংক','Link'],
@@ -2663,13 +2670,14 @@ async function moveBan(id,dir,btn){
 
 /* ---------- content (FAQ + reviews) ---------- */
 function contentView(){
-  const sec=(t,l,btn)=>{const L=content.filter(c=>c.type===t);return `<div class="card" style="padding:0;overflow:hidden"><div class="card-h" style="padding:16px 20px 12px;margin:0"><h3>${l}</h3><button class="btn soft xs" data-knew="${t}">${ic('plus',14)}${btn}</button></div>${L.length?L.map(c=>`<div class="con-row"><div><b>${esc(c.title)}${c.active?'':' <span class="tag">বন্ধ</span>'}</b><div class="sh1" style="margin:2px 0 0">${t==='review'?'★'.repeat(Math.min(5,Math.max(1,+c.extra||5)))+' · ':''}${esc(String(c.text||'').slice(0,120))}</div></div><button class="btn soft xs" data-ked="${esc(c.id)}">এডিট</button></div>`).join(''):'<div class="em" style="padding:20px">কিছু নেই</div>'}</div>`};
+  const av=c=>c.img?`<img class="rv-av" src="${esc(imgU(c.img))}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'rv-av fb',textContent:'${esc(String(c.title||'').trim().charAt(0)||'?')}'}))">`:`<div class="rv-av fb">${esc(String(c.title||'').trim().charAt(0)||'?')}</div>`;
+  const sec=(t,l,btn)=>{const L=content.filter(c=>c.type===t);return `<div class="card" style="padding:0;overflow:hidden"><div class="card-h" style="padding:16px 20px 12px;margin:0"><h3>${l}</h3><button class="btn soft xs" data-knew="${t}">${ic('plus',14)}${btn}</button></div>${L.length?L.map(c=>`<div class="con-row"><div class="con-main">${t==='review'?av(c):''}<div><b>${esc(c.title)}${c.active?'':' <span class="tag">বন্ধ</span>'}</b><div class="sh1" style="margin:2px 0 0">${t==='review'?'★'.repeat(Math.min(5,Math.max(1,+c.extra||5)))+' · ':''}${esc(String(c.text||'').slice(0,120))}</div></div></div><button class="btn soft xs" data-ked="${esc(c.id)}">এডিট</button></div>`).join(''):'<div class="em" style="padding:20px">কিছু নেই</div>'}</div>`};
   return sec('faq','সাধারণ প্রশ্ন (FAQ)','নতুন প্রশ্ন')+sec('review','কাস্টমার রিভিউ','নতুন রিভিউ')+'<p class="sh1">রিভিউ অংশটি ওয়েবসাইটে দেখাতে প্রকৃত গ্রাহকের মতামত ব্যবহার করুন। সব রিভিউ বন্ধ করলে ওয়েবসাইট থেকে ওই অংশটি সরে যায়।</p>';
 }
 function conEd(id,type){
-  const c=id?content.find(x=>x.id===id):{id:rid(type==='faq'?'F':'R'),type,title:'',text:'',extra:'5',sort:(Math.max(0,...content.map(x=>Number(x.sort)||0))+10),active:true};
+  const c=id?content.find(x=>x.id===id):{id:rid(type==='faq'?'F':'R'),type,title:'',text:'',extra:'5',img:'',sort:(Math.max(0,...content.map(x=>Number(x.sort)||0))+10),active:true};
   const rv=c.type==='review';
-  fm(id?'এডিট করুন':(rv?'নতুন রিভিউ':'নতুন প্রশ্ন'),[{k:'title',l:rv?'গ্রাহকের নাম ও এলাকা':'প্রশ্ন',t:'t',full:true},{k:'text',l:rv?'মতামত':'উত্তর',t:'ta',full:true,r:4},...(rv?[{k:'extra',l:'রেটিং (১–৫)',t:'sel',o:[5,4,3,2,1].map(n=>[String(n),'★'.repeat(n)])}]:[]),{k:'sort',l:'ক্রম (Sort)',t:'n'},{k:'active',l:'ওয়েবসাইটে চালু',t:'chk',full:true}],c,
+  fm(id?'এডিট করুন':(rv?'নতুন রিভিউ':'নতুন প্রশ্ন'),[{k:'title',l:rv?'গ্রাহকের নাম ও এলাকা':'প্রশ্ন',t:'t',full:true},...(rv?[{k:'img',l:'গ্রাহকের ছবি (ঐচ্ছিক)',t:'img',w:360,full:true}]:[]),{k:'text',l:rv?'মতামত':'উত্তর',t:'ta',full:true,r:4},...(rv?[{k:'extra',l:'রেটিং (১–৫)',t:'sel',o:[5,4,3,2,1].map(n=>[String(n),'★'.repeat(n)])}]:[]),{k:'sort',l:'ক্রম (Sort)',t:'n'},{k:'active',l:'ওয়েবসাইটে চালু',t:'chk',full:true}],c,
     async o=>{const it=Object.assign({},c,o,{id:c.id,type:c.type});await api('saveContent',{item:it,isNew:!id});const i=content.findIndex(x=>x.id===it.id);if(i>=0)content[i]=it;else content.push(it);draw(false);toast('কনটেন্ট সেভ হয়েছে');bgSync(true)},id?async()=>{await api('deleteContent',{id});content=content.filter(x=>x.id!==id);draw(false);toast('মুছে ফেলা হয়েছে');bgSync(true)}:null);
 }
 

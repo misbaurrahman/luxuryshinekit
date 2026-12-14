@@ -133,7 +133,7 @@ h2::before{content:"";width:5px;height:22px;background:var(--red);border-radius:
 .bt .big{font-size:44px;font-weight:700;line-height:1.1}
 .rv{display:grid;gap:12px}
 .rc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.rc b{display:block}.rc .st{color:var(--gold)}
+.rc-h{display:flex;align-items:center;gap:11px;margin-bottom:8px}.rc-av{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid var(--line);background:var(--bg);flex:none}.rc-av.fb{display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--red)}.rc b{display:block;line-height:1.25}.rc .st{color:var(--gold);font-size:13px;line-height:1.2;display:block}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
 summary{font-weight:600;cursor:pointer;min-height:28px}
 details p{margin:8px 0 0;color:var(--muted)}
@@ -842,7 +842,7 @@ function applySettings(){
 function applyContent(L){
  const faq=L.filter(c=>c.type==='faq'),rv=L.filter(c=>c.type==='review'),f=$('#faq'),r=$('#rvs'),fh=$('#faqh'),rh=$('#rvh');
  if(f&&fh){f.innerHTML=faq.map(c=>`<details><summary>${esc(c.title)}</summary><p>${esc(c.text)}</p></details>`).join('');f.hidden=fh.hidden=!faq.length}
- if(r&&rh){r.innerHTML=rv.map(c=>{const n=Math.max(1,Math.min(5,+c.extra||5));return `<div class="rc"><span class="st">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span><b>${esc(c.title)}</b>${esc(c.text)}</div>`}).join('');r.hidden=rh.hidden=!rv.length}
+ if(r&&rh){r.innerHTML=rv.map(c=>{const n=Math.max(1,Math.min(5,+c.extra||5)),ini=esc(String(c.title||'').trim().charAt(0)||'?'),av=c.img?`<img class="rc-av" src="${esc(imgUrl(c.img))}" alt="${esc(c.title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'rc-av fb',textContent:'${ini}'}))">`:`<div class="rc-av fb">${ini}</div>`;return `<div class="rc"><div class="rc-h">${av}<div><b>${esc(c.title)}</b><span class="st">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span></div></div><p style="margin:0">${esc(c.text)}</p></div>`}).join('');r.hidden=rh.hidden=!rv.length}
 }
 function applySite(s){
  if(!s)return false;
