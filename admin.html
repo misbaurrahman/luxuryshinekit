@@ -1060,6 +1060,135 @@ main{max-width:1220px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-
   box-shadow:none;animation:rot .65s linear infinite;
 }
 
+
+/* === High-End Alignment & Executive Polish Pass === */
+:root{
+  --shell-w:1320px;
+  --r0:10px;--r1:12px;
+}
+
+/* Unified Control Heights & Baseline Alignment in Toolbars */
+.tb{gap:8px;align-items:center}
+.tb .in input,.tb select,.tb .btn.sm,.tb .mtog{height:40px;border-radius:var(--r1)}
+.tb .mtog{padding:3px}
+.tb .mtog button{height:32px;border-radius:9px}
+.dcustom{padding:10px 14px;gap:8px 10px;align-items:center}
+.dcustom input[type=date]{height:36px;border-radius:10px}
+
+/* Crisp Hero Header Row */
+.q-hero{padding:2px 0 4px;align-items:center}
+.q-hero h1{font-size:25px;letter-spacing:-.025em}
+.q-pill-btn{height:40px;padding:0 15px}
+
+/* Desktop Shell: Mathematically Exact 0px Left/Right Alignment & True-Center Nav */
+@media (min-width:960px){
+  .top{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+    max-width:var(--shell-w);width:calc(100% - 48px);margin:14px auto 0;
+    padding:8px 14px 8px 18px;min-height:62px;
+  }
+  .top .d-brand{justify-self:start;min-width:0}
+  .top .d-brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-pills{justify-self:center}
+  .top-act{justify-self:end;display:flex;align-items:center;gap:7px}
+  .sb{
+    left:max(24px,calc(50% - 660px));top:88px;bottom:20px;
+    width:50px;gap:8px;align-items:center;
+  }
+  .sb .rail-cap{width:50px;padding:5px;gap:3px}
+  .sb .nv{width:38px;height:38px}
+  main{
+    max-width:var(--shell-w);width:calc(100% - 48px);margin:0 auto;
+    padding:22px 0 56px 68px;
+  }
+  .bulkbar{left:calc(50% + 34px)}
+}
+@media (min-width:960px) and (max-width:1179px){
+  .top{gap:8px;padding:8px 10px 8px 14px}
+  .top .d-brand b{font-size:13.5px}
+  .top-pills button{padding:0 10px;font-size:12.5px;height:34px}
+  .top-act{gap:5px}
+  .top-act .ib{width:34px;height:34px}
+  .top-act .lang-btn{height:34px;padding:0 9px;font-size:11.5px}
+}
+
+/* Bento Cards: Flush Top & Bottom Heights + Centered Card Headers */
+.bcard{padding:20px;border-radius:var(--r2)}
+.bcard-h{align-items:center;min-height:36px;margin-bottom:14px;gap:10px}
+.bcard-h>div:first-child,.bcard-ht>div{min-width:0}
+@media (min-width:1180px){
+  .bento-col{display:flex;flex-direction:column;gap:18px;height:100%}
+  .bento-col>.bcard{flex:1;justify-content:space-between}
+  .bento-top>.bcard{height:100%}
+}
+@media (min-width:1080px){
+  .bento-bot{align-items:stretch}
+  .bento-bot>.bcard{height:100%}
+  .bento-bot .soft-in{margin-top:auto}
+}
+
+/* Table & List Column Alignment (Right-Aligned Numbers, Flush Actions) */
+.ph-h,.ph-r{grid-template-columns:minmax(0,1.5fr) 108px 116px 96px;gap:10px;padding:11px 10px}
+.ph-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:0 10px 10px}
+.ph-st{display:flex;align-items:center}
+@media (min-width:960px){
+  .oh,.or{grid-template-columns:168px minmax(0,1.35fr) minmax(0,1fr) 86px 108px 124px 20px;gap:12px;padding:var(--pad-row)}
+  .oh>span:nth-child(4),.or .c4{text-align:center}
+  .oh>span:nth-child(5),.or .c5{text-align:right}
+  .oh>span:nth-child(6),.or .c6{justify-self:end;text-align:right}
+  .or .c7{display:flex;justify-content:flex-end;align-items:center}
+  .iv{grid-template-columns:156px minmax(0,1.3fr) 160px 112px auto;gap:12px;padding:var(--pad-row)}
+  .iv>span:nth-child(4),.iv>div:nth-child(4){text-align:right}
+  .iv .act{justify-self:end}
+  .cu-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 128px 112px auto;gap:12px;padding:var(--pad-row)}
+  .cu-row>span:nth-child(3),.cu-row>div:nth-child(3){text-align:right}
+  .cu-row>span:nth-child(4),.cu-row>div:nth-child(4){text-align:right}
+  .cu-row .act{justify-self:end}
+}
+.or-chk{align-items:center;gap:10px}
+.or-chk>div{min-width:0}
+
+/* Uniform Product Cards & Clean Action Footer */
+.pc{height:100%}
+.pb{display:flex;flex-direction:column;flex:1}
+.pf{margin-top:auto;align-items:center}
+
+/* Drawer & Modal Crisp Alignment */
+.dh{align-items:center;gap:12px}
+.dsc{align-items:center}
+.dsc input{height:38px}
+.dsc .btn{height:38px;flex:none}
+.irh>span:nth-child(2),.irh>span:nth-child(3),.irh>span:nth-child(4){text-align:right}
+.ir .in_t{text-align:right;font-weight:700}
+
+/* Mobile Header & Bottom Nav Pixel-Clean Alignment */
+@media (max-width:959px){
+  .top{
+    display:flex;align-items:center;gap:8px;
+    padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;
+    min-height:58px;border-bottom:1px solid var(--line);
+    background:color-mix(in srgb,var(--surface) 92%,transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  }
+  .top-t{
+    flex:1;min-width:0;display:flex;flex-direction:column;
+    align-items:flex-start;justify-content:center;gap:1px;
+  }
+  .top .sub{display:inline-flex;align-items:center;gap:5px;width:auto;max-width:100%}
+  .top-act{display:flex;align-items:center;gap:6px;flex:none}
+  .top-act .lang-btn{height:34px;padding:0 9px;font-size:11.5px;border-radius:10px}
+  .top-act .ib{width:34px;height:34px;border-radius:10px}
+  .bt{height:60px;align-items:center}
+  .bt button{height:48px;min-height:48px}
+}
+@media (max-width:640px){
+  main{padding:14px 14px calc(92px + env(safe-area-inset-bottom,0px))}
+  .q-hero h1{font-size:21px}
+  .bcard{padding:16px}
+  .ph-r{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 4px}
+  .ph-st{justify-content:flex-end}
+}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .ln{stroke-dashoffset:0}}
 </style>
 </head>
