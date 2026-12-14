@@ -1339,6 +1339,44 @@ body{
 .con-row .con-main{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
 .con-row .con-main>div{min-width:0}
 
+
+/* === Accounts & Reports Section === */
+.rpt-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (min-width:960px){.rpt-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rk{
+  background:var(--glass);backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);
+  border:1px solid var(--glass-edge);border-radius:var(--r2);padding:18px;box-shadow:var(--glass-sh);
+  display:flex;flex-direction:column;gap:4px;min-width:0;
+}
+.rk small{font-size:12px;font-weight:600;color:var(--muted)}
+.rk b{font-size:24px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
+.rk .rsub{font-size:11.5px;color:var(--muted);margin-top:2px}
+@media (max-width:640px){.rk{padding:14px}.rk b{font-size:19px}}
+
+.pl-grid{display:grid;gap:18px}
+@media (min-width:1020px){.pl-grid{grid-template-columns:1.25fr 1fr;align-items:stretch}}
+.pl-list{display:grid;gap:0}
+.pl-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.pl-row:last-child{border-bottom:0}
+.pl-row span{color:var(--ink-2)}
+.pl-row b{font-family:var(--font-num);font-weight:700;white-space:nowrap}
+.pl-row.sub{padding-left:14px;font-size:13px}
+.pl-row.tot{border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);background:var(--glass-soft);padding:13px 10px;border-radius:10px;margin:4px 0;font-weight:800}
+.pl-row.tot span{color:var(--ink);font-weight:700}
+.pl-row.tot b{font-size:16px}
+.pl-row.pos b{color:var(--ok)}
+.pl-row.neg b{color:var(--red)}
+
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.rpt-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:660px}
+.rpt-tbl th,.rpt-tbl td{padding:11px 12px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
+.rpt-tbl th:first-child,.rpt-tbl td:first-child{text-align:left;white-space:normal;min-width:140px}
+.rpt-tbl th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--glass-soft);border-bottom:1px solid var(--line)}
+.rpt-tbl tbody tr:hover{background:var(--glass-soft)}
+.rpt-tbl tfoot td{font-weight:800;background:var(--glass-soft);border-top:1.5px solid var(--line);border-bottom:0;color:var(--ink)}
+.rpt-bar{display:inline-block;width:64px;height:6px;border-radius:999px;background:var(--line-2);overflow:hidden;vertical-align:middle;margin-right:6px}
+.rpt-bar i{display:block;height:100%;background:var(--red);border-radius:999px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .ln{stroke-dashoffset:0}}
 </style>
 </head>
@@ -1496,7 +1534,8 @@ const I={
   send:'<path d="M20.5 3.5L10.5 13.5"/><path d="M20.5 3.5l-6.5 17-3.5-7-7-3.5 17-6.5z"/>',
   history:'<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M12 8v4l2.8 1.6"/>',
   arrowUR:'<path d="M7.5 16.5L16.5 7.5M9 7.5h7.5V15"/>',
-  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5S14.4 18.1 12 20.5C9.6 18.1 8.4 15.3 8.4 12S9.6 5.9 12 3.5z"/>'
+  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5S14.4 18.1 12 20.5C9.6 18.1 8.4 15.3 8.4 12S9.6 5.9 12 3.5z"/>',
+  chart:'<path d="M4 19.5h16M7 16v-5M12 16V7M17 16v-8"/>'
 };
 const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||''}</svg>`;
 const pill=s=>`<span class="pill" style="--c:var(${SC[s]||'--c-can-rgb'})">${ST[s]||esc(s)}</span>`;
@@ -1518,6 +1557,7 @@ let tab='dash',of='all',oq='',od='',orange='all',ofrom='',oto='',osrc='all',osor
 let pc='all',pq='',ps='',pa='all',psort='sort',pView=lsGet('lsk_pview','grid');
 let iq='',isf='all',irange='all',ifrom='',ito='';
 let drange='30d',dfrom='',dto='',dperf='prod';
+let rTab='summary',rrange='all',rfrom='',rto='',rYear='all',rSort='rev',rq='';
 let sTab='general',openId='',lastNew=-1,busy=false,loaded=false,GEO=null,lastSync='';
 
 let _inFlight=0;
@@ -2099,7 +2139,7 @@ function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)
 
 /* ---------- shell ---------- */
 const TABS1_B=[['dash','ড্যাশবোর্ড','Dashboard','dash'],['orders','অর্ডার','Orders','orders'],['prods','প্রোডাক্ট','Products','prods'],['invoices','ইনভয়েস','Invoices','invoice'],['customers','গ্রাহক','Customers','users']];
-const TABS2_B=[['cats','ক্যাটাগরি','Categories','grid'],['banners','ব্যানার','Banners','image'],['coupons','কুপন','Coupons','ticket'],['content','কনটেন্ট','Content','doc'],['settings','সেটিংস','Settings','cog']];
+const TABS2_B=[['reports','রিপোর্ট','Reports','chart'],['cats','ক্যাটাগরি','Categories','grid'],['banners','ব্যানার','Banners','image'],['coupons','কুপন','Coupons','ticket'],['content','কনটেন্ট','Content','doc'],['settings','সেটিংস','Settings','cog']];
 const getT1=()=>TABS1_B.map(([t,b,e,i])=>[t,L(b,e),i]);
 const getT2=()=>TABS2_B.map(([t,b,e,i])=>[t,L(b,e),i]);
 const getBNav=()=>getT1().slice(0,4);
@@ -2125,6 +2165,7 @@ function draw(anim){
     prods:['প্রোডাক্ট',N(prods.length)+'টি প্রোডাক্ট'],
     invoices:['ইনভয়েস',N(invoices.length)+'টি ইনভয়েস'],
     customers:['গ্রাহক',N(Object.keys(phoneStats()).length)+' জন গ্রাহক'],
+    reports:[L('অ্যাকাউন্টস ও রিপোর্ট','Accounts & Reports'),L('মাসিক, বার্ষিক, প্রোডাক্ট ও ক্যাটাগরি রিপোর্ট','Monthly, Yearly, Product & Category Financial Reports')],
     cats:['ক্যাটাগরি','ক্যাটাগরি ও সাব-ক্যাটাগরি'],
     banners:['ব্যানার','হিরো স্লাইডার'],
     coupons:['কুপন ও প্রোমো',N(coupons.length)+'টি কুপন'],
@@ -2134,7 +2175,7 @@ function draw(anim){
   $('#ttl').textContent=tr(T[0]);
   $('#sub').textContent=tr(T[1]);
   navs();
-  const V={dash:dashView,orders:ordersView,prods:prodsView,invoices:invView,customers:custView,cats:catsView,banners:bannersView,coupons:couponsView,content:contentView,settings:settingsView};
+  const V={dash:dashView,orders:ordersView,prods:prodsView,invoices:invView,customers:custView,reports:reportsView,cats:catsView,banners:bannersView,coupons:couponsView,content:contentView,settings:settingsView};
   $('#view').innerHTML='<div class="vw">'+V[tab]()+'</div>';
   trEl($('#view'));
   if(tab==='dash')countUp($('#view'),anim);
@@ -2388,6 +2429,7 @@ function dashView(){
     <h1>${greet()}, <span>${esc(SETV.site_name||'Luxury Shine Kit')}</span></h1>
     <div class="q-hero-act">
       <button type="button" class="q-pill-btn" data-dtog>${ic('cal',15)}<span>${esc(b.label)}</span>${ic('down',14)}</button>
+      <button type="button" class="q-pill-btn" data-go="reports">${ic('chart',15)}<span>${L('রিপোর্ট','Reports')}</span></button>
       <button type="button" class="q-pill-btn pri" data-invnew>${ic('plus',15)}<span>নতুন ইনভয়েস</span></button>
     </div>
   </div>
@@ -2516,6 +2558,262 @@ function fm(title,F,v,save,del){
   if(del)$('#fd').onclick=()=>confirmDlg('মুছে ফেলবেন?','এই আইটেম স্থায়ীভাবে মুছে ফেলা হবে।','হ্যাঁ, মুছুন',async()=>{await del();closeM()});
 }
 const reload=async()=>{await load(false,true)};
+
+
+/* ---------- public tracking link helper ---------- */
+const trackUrl=id=>{const q='track.html?q='+encodeURIComponent(id||'');try{return new URL(q,location.href).href}catch(e){return q}};
+
+/* ---------- accounts & financial reports ---------- */
+function prodLookup(){
+  const byId={},byName={};
+  prods.forEach(p=>{byId[p.id]=p;if(p.name)byName[String(p.name).trim().toLowerCase()]=p});
+  return{byId,byName};
+}
+function topCatOf(catId){
+  const c=cats.find(x=>x.id===catId);
+  if(!c)return catId||'other';
+  return c.parent||c.id;
+}
+function catNameOf(catId){
+  const c=cats.find(x=>x.id===catId);
+  if(c)return c.name;
+  return CATS[catId]||L('অন্যান্য','Uncategorized');
+}
+function orderCost(o,pm){
+  let cost=0;
+  const lines=o.lines&&o.lines.length?o.lines:itemsOf(o).map(s=>{const m=s.match(/^(.+?)\s*×\s*(\d+)/);return{id:'',n:m?m[1].trim():s.trim(),q:m?+m[2]:1,p:0}});
+  lines.forEach(l=>{
+    const p=(l.id&&pm.byId[l.id])||pm.byName[String(l.n||'').trim().toLowerCase()];
+    if(p&&+p.cost>0)cost+=(+p.cost||0)*(+l.q||1);
+  });
+  return Math.round(cost);
+}
+function calcAcc(list){
+  const pm=prodLookup();
+  let grossSub=0,delivery=0,discount=0,netRev=0,cogs=0,paidRev=0,pendingCod=0,canVal=0,validCnt=0,delCnt=0,canCnt=0;
+  list.forEach(o=>{
+    const tot=+o.total||0,sub=+o.subtotal||0,del=+o.delivery||0,dis=+o.discount||0;
+    if(o.status==='Cancelled'){canCnt++;canVal+=tot;return}
+    validCnt++;
+    grossSub+=sub;delivery+=del;discount+=dis;netRev+=tot;
+    cogs+=orderCost(o,pm);
+    if(o.status==='Delivered'){delCnt++;paidRev+=tot}else{pendingCod+=tot}
+  });
+  const profit=netRev-delivery-cogs;
+  const prodNet=Math.max(0,grossSub-discount);
+  const margin=prodNet>0?Math.round((profit/prodNet)*100):0;
+  const delRate=list.length?Math.round((delCnt/list.length)*100):0;
+  const aov=validCnt?Math.round(netRev/validCnt):0;
+  let invRetail=0,invCost=0,invUnits=0;
+  prods.forEach(p=>{if(p.stock!=null&&p.stock>0){invUnits+=p.stock;invRetail+=p.stock*(+p.price||0);invCost+=p.stock*(+p.cost||0)}});
+  return{totalCnt:list.length,validCnt,delCnt,canCnt,delRate,grossSub,delivery,discount,netRev,cogs,profit,margin,paidRev,pendingCod,canVal,aov,invRetail,invCost,invUnits};
+}
+function monthlyRows(yr){
+  const map={};
+  orders.forEach(o=>{
+    const ym=String(o.time||'').slice(0,7);if(!ym||ym.length<7)return;
+    if(yr!=='all'&&!ym.startsWith(yr))return;
+    (map[ym]=map[ym]||[]).push(o);
+  });
+  return Object.keys(map).sort().reverse().map(ym=>{
+    const a=calcAcc(map[ym]);
+    const [y,m]=ym.split('-');
+    const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]||m;
+    return Object.assign({key:ym,label:`${mn} ${y}`},a);
+  });
+}
+function yearlyRows(){
+  const map={};
+  orders.forEach(o=>{
+    const y=String(o.time||'').slice(0,4);if(!/^\d{4}$/.test(y))return;
+    (map[y]=map[y]||[]).push(o);
+  });
+  return Object.keys(map).sort().reverse().map(y=>Object.assign({key:y,label:y},calcAcc(map[y])));
+}
+function productRows(list){
+  const pm=prodLookup(),map={};
+  list.filter(okO).forEach(o=>{
+    const lines=o.lines&&o.lines.length?o.lines:itemsOf(o).map(s=>{const m=s.match(/^(.+?)\s*×\s*(\d+)/);return{id:'',n:m?m[1].trim():s.trim(),q:m?+m[2]:1,p:0}});
+    lines.forEach(l=>{
+      const p=(l.id&&pm.byId[l.id])||pm.byName[String(l.n||'').trim().toLowerCase()];
+      const key=p?p.id:('custom:'+String(l.n||'Unknown').trim().toLowerCase());
+      const q=+l.q||1,unitP=+l.p||(p?+p.price:0),unitC=p?(+p.cost||0):0;
+      const r=map[key]||(map[key]={id:p?p.id:'',name:p?p.name:(l.n||'Unknown'),cat:p?topCatOf(p.cat):'other',units:0,rev:0,cogs:0,stock:p?p.stock:null});
+      r.units+=q;r.rev+=unitP*q;r.cogs+=unitC*q;
+    });
+  });
+  const q=rq.trim().toLowerCase();
+  let rows=Object.values(map).map(r=>Object.assign(r,{profit:r.rev-r.cogs,margin:r.rev>0?Math.round((r.rev-r.cogs)/r.rev*100):0,catName:catNameOf(r.cat)}));
+  if(q)rows=rows.filter(r=>(r.name+' '+r.id+' '+r.catName).toLowerCase().includes(q));
+  if(rSort==='units')rows.sort((a,b)=>b.units-a.units||b.rev-a.rev);
+  else if(rSort==='profit')rows.sort((a,b)=>b.profit-a.profit||b.rev-a.rev);
+  else rows.sort((a,b)=>b.rev-a.rev||b.units-a.units);
+  return rows;
+}
+function categoryRows(list){
+  const pr=productRows(list),map={};
+  const totRev=pr.reduce((s,r)=>s+r.rev,0)||1;
+  pr.forEach(r=>{
+    const c=map[r.cat]||(map[r.cat]={cat:r.cat,name:r.catName,prods:new Set(),units:0,rev:0,cogs:0});
+    c.prods.add(r.id||r.name);c.units+=r.units;c.rev+=r.rev;c.cogs+=r.cogs;
+  });
+  return Object.values(map).map(c=>{
+    const profit=c.rev-c.cogs;
+    return{cat:c.cat,name:c.name,prodCnt:c.prods.size,units:c.units,rev:c.rev,cogs:c.cogs,profit,margin:c.rev>0?Math.round(profit/c.rev*100):0,share:Math.round(c.rev/totRev*100)};
+  }).sort((a,b)=>b.rev-a.rev);
+}
+function reportsView(){
+  const b=rangeBounds(rrange,rfrom,rto);
+  const filtered=orders.filter(o=>inRange(o.time,b.from,b.to));
+  const years=[...new Set(orders.map(o=>String(o.time||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
+  const rTabs=[
+    ['summary',L('মোট অ্যাকাউন্টস','Total Accounts'),'money'],
+    ['monthly',L('মাসিক','Monthly'),'cal'],
+    ['yearly',L('বার্ষিক','Yearly'),'clock'],
+    ['product',L('প্রোডাক্ট ভিত্তিক','Product-Wise'),'prods'],
+    ['category',L('ক্যাটাগরি ভিত্তিক','Category-Wise'),'grid']
+  ];
+  let body='';
+  if(rTab==='summary'){
+    const a=calcAcc(filtered);
+    body=`
+    <div class="rpt-kpis">
+      <div class="rk"><small>${L('মোট নেট বিক্রি','Net Sales Revenue')}</small><b class="num">${tk(a.netRev)}</b><div class="rsub">${N(a.validCnt)} ${L('কার্যকর অর্ডার','valid orders')} · ${L('গড়','AOV')} ${tk(a.aov)}</div></div>
+      <div class="rk"><small>${L('আনুমানিক গ্রস লাভ','Est. Gross Profit')}</small><b class="num" style="color:var(--ok)">${tk(a.profit)}</b><div class="rsub">${L('মার্জিন','Margin')} ${N(a.margin)}% · COGS ${tk(a.cogs)}</div></div>
+      <div class="rk"><small>${L('সংগৃহীত (ডেলিভারড)','Collected (Delivered)')}</small><b class="num" style="color:var(--ok)">${tk(a.paidRev)}</b><div class="rsub">${N(a.delCnt)} ${L('সফল','delivered')} (${N(a.delRate)}%)</div></div>
+      <div class="rk"><small>${L('পেন্ডিং COD বকেয়া','Pending COD Due')}</small><b class="num" style="color:var(--warn)">${tk(a.pendingCod)}</b><div class="rsub">${N(a.canCnt)} ${L('বাতিল','cancelled')} (${tk(a.canVal)})</div></div>
+    </div>
+    <div class="pl-grid">
+      <div class="bcard">
+        <div class="bcard-h"><div><h3>${L('অ্যাকাউন্টস লাভ-ক্ষতি বিবরণী (P&L)','Profit & Loss Statement (P&L)')}</h3><small>${esc(b.label)} · ${N(a.totalCnt)} ${L('মোট অর্ডার','total orders')}</small></div></div>
+        <div class="pl-list">
+          <div class="pl-row"><span>${L('প্রোডাক্ট বিক্রয় (সাবটোটাল)','Gross Product Sales (Subtotal)')}</span><b>${tk(a.grossSub)}</b></div>
+          <div class="pl-row sub"><span>(+) ${L('ডেলিভারি চার্জ','Delivery Fees Collected')}</span><b>+${tk(a.delivery)}</b></div>
+          <div class="pl-row sub neg"><span>(−) ${L('মোট ডিসকাউন্ট ও কুপন','Total Discounts & Coupons')}</span><b>−${tk(a.discount)}</b></div>
+          <div class="pl-row tot"><span>${L('নেট বিক্রয় আয়','Net Sales Revenue')}</span><b>${tk(a.netRev)}</b></div>
+          <div class="pl-row sub"><span>(−) ${L('ডেলিভারি পাস-থ্রু','Delivery Pass-Through')}</span><b>−${tk(a.delivery)}</b></div>
+          <div class="pl-row sub neg"><span>(−) ${L('প্রোডাক্ট ক্রয়মূল্য (COGS)','Cost of Goods Sold (COGS)')}</span><b>−${tk(a.cogs)}</b></div>
+          <div class="pl-row tot ${a.profit>=0?'pos':'neg'}"><span>${L('আনুমানিক গ্রস লাভ','Estimated Gross Profit')} (${N(a.margin)}%)</span><b>${tk(a.profit)}</b></div>
+          <div class="pl-row" style="opacity:.78"><span>${L('বাতিল অর্ডার মূল্য (মেমো)','Cancelled Orders Value (Memo)')}</span><b>${tk(a.canVal)} (${N(a.canCnt)})</b></div>
+        </div>
+      </div>
+      <div class="bcard">
+        <div class="bcard-h"><div><h3>${L('ক্যাশ ফ্লো ও ইনভেন্টরি সম্পদ','Cash Flow & Inventory Assets')}</h3><small>${L('বর্তমান স্টক ও বকেয়া হিসাব','Current Receivables & Stock Valuation')}</small></div></div>
+        <div class="pl-list">
+          <div class="pl-row pos"><span>${L('ডেলিভারড / পরিশোধিত আয়','Delivered / Collected Revenue')}</span><b>${tk(a.paidRev)}</b></div>
+          <div class="pl-row"><span>${L('পেন্ডিং COD (রাস্তায় / প্রসেসিং)','Pending COD (In-Progress)')}</span><b style="color:var(--warn)">${tk(a.pendingCod)}</b></div>
+          <div class="pl-row tot"><span>${L('মোট স্টক বিক্রয়মূল্য','Inventory Retail Value')}</span><b>${tk(a.invRetail)}</b></div>
+          <div class="pl-row sub"><span>${L('মোট স্টক ক্রয়মূল্য','Inventory Cost Value')}</span><b>${tk(a.invCost)}</b></div>
+          <div class="pl-row sub pos"><span>${L('স্টকে সম্ভাব্য লাভ','Unrealized Stock Profit')}</span><b>${tk(Math.max(0,a.invRetail-a.invCost))}</b></div>
+          <div class="pl-row"><span>${L('মোট ট্র্যাকড স্টক ইউনিট','Total Tracked Stock Units')}</span><b>${N(a.invUnits)} ${L('পিস','units')}</b></div>
+        </div>
+      </div>
+    </div>`;
+  }else if(rTab==='monthly'){
+    const rows=monthlyRows(rYear);
+    const sum=rows.reduce((s,r)=>({cnt:s.cnt+r.totalCnt,val:s.val+r.validCnt,can:s.can+r.canCnt,sub:s.sub+r.grossSub,del:s.del+r.delivery,dis:s.dis+r.discount,rev:s.rev+r.netRev,cogs:s.cogs+r.cogs,prof:s.prof+r.profit}),{cnt:0,val:0,can:0,sub:0,del:0,dis:0,rev:0,cogs:0,prof:0});
+    const mPct=(sum.sub-sum.dis)>0?Math.round(sum.prof/(sum.sub-sum.dis)*100):0;
+    body=`<div class="bcard" style="padding:16px">
+      <div class="bcard-h"><div><h3>${L('মাসিক অ্যাকাউন্টস রিপোর্ট','Monthly Accounts Report')}</h3><small>${N(rows.length)} ${L('মাসের হিসাব','months')}</small></div>
+      <select id="ryi" style="width:auto;min-width:120px;height:36px" aria-label="${L('বছর','Year')}"><option value="all">${L('সব বছর','All Years')}</option>${years.map(y=>`<option value="${y}"${rYear===y?' selected':''}>${y}</option>`).join('')}</select></div>
+      ${rows.length?`<div class="tbl-wrap"><table class="rpt-tbl"><thead><tr><th>${L('মাস','Month')}</th><th>${L('অর্ডার','Orders')}</th><th>${L('সাবটোটাল','Subtotal')}</th><th>${L('ডেলিভারি','Delivery')}</th><th>${L('ছাড়','Discount')}</th><th>${L('নেট বিক্রি','Net Sales')}</th><th>COGS</th><th>${L('লাভ','Profit')}</th><th>${L('মার্জিন','Margin')}</th></tr></thead><tbody>
+        ${rows.map(r=>`<tr><td><b>${esc(r.label)}</b></td><td class="num">${N(r.validCnt)} <small style="color:var(--muted)">(${N(r.canCnt)}×)</small></td><td class="num">${tk(r.grossSub)}</td><td class="num">${tk(r.delivery)}</td><td class="num">−${tk(r.discount)}</td><td class="num"><b>${tk(r.netRev)}</b></td><td class="num">${tk(r.cogs)}</td><td class="num" style="color:${r.profit>=0?'var(--ok)':'var(--red)'}"><b>${tk(r.profit)}</b></td><td class="num">${N(r.margin)}%</td></tr>`).join('')}
+      </tbody><tfoot><tr><td>${L('সর্বমোট','TOTAL')}</td><td class="num">${N(sum.val)} (${N(sum.can)}×)</td><td class="num">${tk(sum.sub)}</td><td class="num">${tk(sum.del)}</td><td class="num">−${tk(sum.dis)}</td><td class="num">${tk(sum.rev)}</td><td class="num">${tk(sum.cogs)}</td><td class="num">${tk(sum.prof)}</td><td class="num">${N(mPct)}%</td></tr></tfoot></table></div>`:`<div class="em">${L('কোনো তথ্য নেই','No data available')}</div>`}
+    </div>`;
+  }else if(rTab==='yearly'){
+    const rows=yearlyRows();
+    const sum=rows.reduce((s,r)=>({cnt:s.cnt+r.totalCnt,val:s.val+r.validCnt,delCnt:s.delCnt+r.delCnt,sub:s.sub+r.grossSub,del:s.del+r.delivery,dis:s.dis+r.discount,rev:s.rev+r.netRev,cogs:s.cogs+r.cogs,prof:s.prof+r.profit}),{cnt:0,val:0,delCnt:0,sub:0,del:0,dis:0,rev:0,cogs:0,prof:0});
+    const mPct=(sum.sub-sum.dis)>0?Math.round(sum.prof/(sum.sub-sum.dis)*100):0;
+    const dRate=sum.cnt?Math.round(sum.delCnt/sum.cnt*100):0;
+    body=`<div class="bcard" style="padding:16px">
+      <div class="bcard-h"><div><h3>${L('বার্ষিক অ্যাকাউন্টস রিপোর্ট','Yearly Accounts Report')}</h3><small>${N(rows.length)} ${L('বছরের সারসংক্ষেপ','years summary')}</small></div></div>
+      ${rows.length?`<div class="tbl-wrap"><table class="rpt-tbl"><thead><tr><th>${L('বছর','Year')}</th><th>${L('মোট অর্ডার','Orders')}</th><th>${L('ডেলিভারি রেট','Deliv. Rate')}</th><th>${L('ডেলিভারি ফি','Delivery')}</th><th>${L('ছাড়','Discount')}</th><th>${L('নেট বিক্রি','Net Sales')}</th><th>COGS</th><th>${L('লাভ','Profit')}</th><th>${L('মার্জিন','Margin')}</th></tr></thead><tbody>
+        ${rows.map(r=>`<tr><td><b>${esc(r.label)}</b></td><td class="num">${N(r.validCnt)} / ${N(r.totalCnt)}</td><td class="num">${N(r.delRate)}%</td><td class="num">${tk(r.delivery)}</td><td class="num">−${tk(r.discount)}</td><td class="num"><b>${tk(r.netRev)}</b></td><td class="num">${tk(r.cogs)}</td><td class="num" style="color:${r.profit>=0?'var(--ok)':'var(--red)'}"><b>${tk(r.profit)}</b></td><td class="num">${N(r.margin)}%</td></tr>`).join('')}
+      </tbody><tfoot><tr><td>${L('সর্বমোট','GRAND TOTAL')}</td><td class="num">${N(sum.val)} / ${N(sum.cnt)}</td><td class="num">${N(dRate)}%</td><td class="num">${tk(sum.del)}</td><td class="num">−${tk(sum.dis)}</td><td class="num">${tk(sum.rev)}</td><td class="num">${tk(sum.cogs)}</td><td class="num">${tk(sum.prof)}</td><td class="num">${N(mPct)}%</td></tr></tfoot></table></div>`:`<div class="em">${L('কোনো তথ্য নেই','No data available')}</div>`}
+    </div>`;
+  }else if(rTab==='product'){
+    const rows=productRows(filtered);
+    const sum=rows.reduce((s,r)=>({u:s.u+r.units,rev:s.rev+r.rev,cogs:s.cogs+r.cogs,prof:s.prof+r.profit}),{u:0,rev:0,cogs:0,prof:0});
+    const mPct=sum.rev>0?Math.round(sum.prof/sum.rev*100):0;
+    body=`<div class="bcard" style="padding:16px">
+      <div class="bcard-h"><div><h3>${L('প্রোডাক্ট ভিত্তিক রিপোর্ট','Product-Wise Report')}</h3><small>${esc(b.label)} · ${N(rows.length)} ${L('টি প্রোডাক্ট','products')}</small></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <div class="in" style="min-width:170px">${ic('search',15)}<input type="text" id="rqi" style="height:36px" placeholder="${L('প্রোডাক্ট খুঁজুন…','Search product…')}" value="${esc(rq)}"></div>
+        <select id="rsorti" style="width:auto;height:36px"><option value="rev"${rSort==='rev'?' selected':''}>${L('সর্বোচ্চ বিক্রি','Highest Revenue')}</option><option value="units"${rSort==='units'?' selected':''}>${L('বেশি পরিমাণ','Most Units')}</option><option value="profit"${rSort==='profit'?' selected':''}>${L('সর্বোচ্চ লাভ','Highest Profit')}</option></select>
+      </div></div>
+      ${rows.length?`<div class="tbl-wrap"><table class="rpt-tbl"><thead><tr><th>${L('প্রোডাক্ট','Product')}</th><th>${L('বিক্রীত','Units')}</th><th>${L('মোট বিক্রি','Revenue')}</th><th>COGS</th><th>${L('আনুমানিক লাভ','Est. Profit')}</th><th>${L('মার্জিন','Margin')}</th><th>${L('স্টক','Stock')}</th></tr></thead><tbody>
+        ${rows.map(r=>`<tr><td data-raw><b>${esc(r.name)}</b><div style="font-size:11.5px;color:var(--muted)">${esc(r.catName)}${r.id?' · '+esc(r.id):''}</div></td><td class="num"><b>${N(r.units)}</b></td><td class="num"><b>${tk(r.rev)}</b></td><td class="num">${tk(r.cogs)}</td><td class="num" style="color:${r.profit>=0?'var(--ok)':'var(--red)'}"><b>${tk(r.profit)}</b></td><td class="num">${N(r.margin)}%</td><td class="num">${r.stock==null?'∞':N(r.stock)}</td></tr>`).join('')}
+      </tbody><tfoot><tr><td>${L('সর্বমোট','TOTAL')}</td><td class="num">${N(sum.u)}</td><td class="num">${tk(sum.rev)}</td><td class="num">${tk(sum.cogs)}</td><td class="num">${tk(sum.prof)}</td><td class="num">${N(mPct)}%</td><td>—</td></tr></tfoot></table></div>`:`<div class="em">${L('এই সময়ে কোনো প্রোডাক্ট বিক্রি হয়নি','No product sales in this period')}</div>`}
+    </div>`;
+  }else{
+    const rows=categoryRows(filtered);
+    const sum=rows.reduce((s,r)=>({u:s.u+r.units,rev:s.rev+r.rev,cogs:s.cogs+r.cogs,prof:s.prof+r.profit}),{u:0,rev:0,cogs:0,prof:0});
+    const mPct=sum.rev>0?Math.round(sum.prof/sum.rev*100):0;
+    body=`<div class="bcard" style="padding:16px">
+      <div class="bcard-h"><div><h3>${L('ক্যাটাগরি ভিত্তিক রিপোর্ট','Category-Wise Report')}</h3><small>${esc(b.label)} · ${N(rows.length)} ${L('টি ক্যাটাগরি','categories')}</small></div></div>
+      ${rows.length?`<div class="tbl-wrap"><table class="rpt-tbl"><thead><tr><th>${L('ক্যাটাগরি','Category')}</th><th>${L('প্রোডাক্ট','Products')}</th><th>${L('বিক্রীত','Units')}</th><th>${L('শেয়ার','Share')}</th><th>${L('মোট বিক্রি','Revenue')}</th><th>COGS</th><th>${L('লাভ','Profit')}</th><th>${L('মার্জিন','Margin')}</th></tr></thead><tbody>
+        ${rows.map(r=>`<tr><td data-raw><b>${esc(r.name)}</b></td><td class="num">${N(r.prodCnt)}</td><td class="num"><b>${N(r.units)}</b></td><td class="num"><span class="rpt-bar"><i style="width:${r.share}%"></i></span>${N(r.share)}%</td><td class="num"><b>${tk(r.rev)}</b></td><td class="num">${tk(r.cogs)}</td><td class="num" style="color:${r.profit>=0?'var(--ok)':'var(--red)'}"><b>${tk(r.profit)}</b></td><td class="num">${N(r.margin)}%</td></tr>`).join('')}
+      </tbody><tfoot><tr><td>${L('সর্বমোট','TOTAL')}</td><td>—</td><td class="num">${N(sum.u)}</td><td class="num">100%</td><td class="num">${tk(sum.rev)}</td><td class="num">${tk(sum.cogs)}</td><td class="num">${tk(sum.prof)}</td><td class="num">${N(mPct)}%</td></tr></tfoot></table></div>`:`<div class="em">${L('এই সময়ে কোনো ক্যাটাগরি বিক্রি হয়নি','No category sales in this period')}</div>`}
+    </div>`;
+  }
+  const showDate=rTab==='summary'||rTab==='product'||rTab==='category';
+  return `
+  <div class="stabs">${rTabs.map(([k,l,i])=>`<button type="button" class="stab${rTab===k?' on':''}" data-rtab="${k}">${ic(i,14)}<span>${l}</span></button>`).join('')}</div>
+  <div class="tb">
+    ${showDate?`<select id="rri" aria-label="${L('সময়কাল','Date Range')}">${dateSelectOpts(rrange)}</select>`:''}
+    <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn soft sm" data-rprint>${ic('print',15)}<span>${L('প্রিন্ট রিপোর্ট','Print Statement')}</span></button>
+      <button type="button" class="btn sm" data-rcsv>${ic('download',15)}<span>${L('CSV এক্সপোর্ট','Export CSV')}</span></button>
+    </div>
+  </div>
+  ${showDate&&rrange==='custom'?customDateBar('r',rfrom,rto):''}
+  ${body}`;
+}
+function exportReportCSV(){
+  const b=rangeBounds(rrange,rfrom,rto),filtered=orders.filter(o=>inRange(o.time,b.from,b.to));
+  let head=[],rows=[];
+  if(rTab==='monthly'){
+    head=['Month','Valid Orders','Cancelled','Subtotal','Delivery','Discount','Net Sales','COGS','Est Profit','Margin %'];
+    rows=monthlyRows(rYear).map(r=>[r.label,r.validCnt,r.canCnt,r.grossSub,r.delivery,r.discount,r.netRev,r.cogs,r.profit,r.margin+'%']);
+  }else if(rTab==='yearly'){
+    head=['Year','Valid Orders','Total Orders','Delivery Rate %','Delivery','Discount','Net Sales','COGS','Est Profit','Margin %'];
+    rows=yearlyRows().map(r=>[r.label,r.validCnt,r.totalCnt,r.delRate+'%',r.delivery,r.discount,r.netRev,r.cogs,r.profit,r.margin+'%']);
+  }else if(rTab==='product'){
+    head=['Product','ID','Category','Units Sold','Revenue','COGS','Est Profit','Margin %','Current Stock'];
+    rows=productRows(filtered).map(r=>[r.name,r.id,r.catName,r.units,r.rev,r.cogs,r.profit,r.margin+'%',r.stock==null?'Unlimited':r.stock]);
+  }else if(rTab==='category'){
+    head=['Category','Products','Units Sold','Share %','Revenue','COGS','Est Profit','Margin %'];
+    rows=categoryRows(filtered).map(r=>[r.name,r.prodCnt,r.units,r.share+'%',r.rev,r.cogs,r.profit,r.margin+'%']);
+  }else{
+    const a=calcAcc(filtered);
+    head=['Metric','Value'];
+    rows=[['Date Range',b.label],['Total Orders',a.totalCnt],['Valid Orders',a.validCnt],['Delivered Orders',a.delCnt],['Cancelled Orders',a.canCnt],['Gross Subtotal',a.grossSub],['Delivery Fees',a.delivery],['Discounts',a.discount],['Net Sales Revenue',a.netRev],['COGS',a.cogs],['Est Gross Profit',a.profit],['Margin %',a.margin+'%'],['Collected (Delivered)',a.paidRev],['Pending COD',a.pendingCod],['Inventory Retail Value',a.invRetail],['Inventory Cost Value',a.invCost]];
+  }
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv='\uFEFF'+[head,...rows].map(r=>r.map(q).join(',')).join('\r\n');
+  const bl=new Blob([csv],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(bl),a=document.createElement('a');
+  a.href=u;a.download=`lsk-${rTab}-report-${dkey(Date.now())}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+  toast(L('রিপোর্ট CSV ডাউনলোড হয়েছে','Report CSV exported'));
+}
+function printReport(){
+  const b=rangeBounds(rrange,rfrom,rto),shop=SETV.site_name||'Luxury Shine Kit';
+  const tbl=$('#view .rpt-tbl'),pl=$('#view .pl-grid');
+  const contentHtml=tbl?tbl.outerHTML:(pl?pl.outerHTML:'');
+  if(!contentHtml){toast(L('প্রিন্ট করার মতো তথ্য নেই','Nothing to print'));return}
+  const w=open('','_blank','width=960,height=780');if(!w){toast('পপ-আপ অনুমতি দিন');return}
+  w.document.write(`<!DOCTYPE html><meta charset="utf-8"><title>${esc(shop)} - Accounts Report</title><style>
+  body{font:13.5px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;color:#111827;margin:28px;max-width:960px}
+  h1{margin:0;font-size:22px} .meta{color:#6b7280;font-size:12.5px;margin:4px 0 18px;border-bottom:2px solid #111827;padding-bottom:10px;display:flex;justify-content:space-between}
+  table{width:100%;border-collapse:collapse;font-size:12.5px} th,td{padding:8px 10px;border:1px solid #e5e7eb;text-align:right}
+  th:first-child,td:first-child{text-align:left} th{background:#f3f4f6;text-transform:uppercase;font-size:11px} tfoot td{font-weight:800;background:#f9fafb}
+  .pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px} .bcard{border:1px solid #e5e7eb;border-radius:10px;padding:16px}
+  .pl-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f3f4f6} .pl-row.tot{font-weight:800;border-top:1.5px solid #111827;border-bottom:1.5px solid #111827;margin:4px 0}
+  .rpt-bar{display:none}
+  @media print{body{margin:12px}}
+  </style><h1>${esc(shop)} — Accounts Report (${esc(rTab.toUpperCase())})</h1>
+  <div class="meta"><span>Period: ${esc(b.label)}</span><span>Generated: ${esc(nowStamp())}</span></div>${contentHtml}`);
+  w.document.close();w.focus();setTimeout(()=>w.print(),300);
+}
 
 /* ---------- invoices ---------- */
 const ISC={'COD Due':'--c-ship-rgb',Paid:'--c-done-rgb',Cancelled:'--c-can-rgb'},ISL={'COD Due':'ক্যাশ অন ডেলিভারি',Paid:'পরিশোধিত',Cancelled:'বাতিল'};
@@ -2919,7 +3217,7 @@ function drawer(){
       <div class="tl">${(o.history&&o.history.length?o.history:[{t:o.time,m:(o.source==='Admin'?'অ্যাডমিন ইনভয়েস তৈরি':'ওয়েবসাইট অর্ডার তৈরি')}]).slice().reverse().map(h=>`<div class="tl-i"><b>${esc(h.m)}</b><small class="num">${esc(h.t)}</small></div>`).join('')}</div>
     </section>
   </div>
-  <div class="df">${inv?`<a class="btn soft" target="_blank" rel="noopener" href="${esc(invUrl(inv))}">${ic('invoice',15)}ইনভয়েস</a>`:''}<button class="btn" data-print>${ic('print',15)}ডেলিভারি স্লিপ</button></div>`;
+  <div class="df">${inv?`<a class="btn soft" target="_blank" rel="noopener" href="${esc(invUrl(inv))}">${ic('invoice',15)}ইনভয়েস</a>`:''}<button class="btn soft" type="button" data-copy="${esc(trackUrl(o.id))}">${ic('truck',15)}${L('ট্র্যাক লিংক','Track Link')}</button><button class="btn" data-print>${ic('print',15)}ডেলিভারি স্লিপ</button></div>`;
   trEl($('#dr'));$('#dr').classList.add('on');$('#sc').classList.add('on');syncLock();
 }
 function openDr(id){openId=id;drawer();const db=$('#dr').querySelector('.db');if(db)db.scrollTop=0}
@@ -3181,7 +3479,7 @@ document.addEventListener('click',e=>{
   const bg=e.target.closest('.barchart .bar-g');
   if(bg){const was=bg.classList.contains('active');document.querySelectorAll('.barchart .bar-g.active').forEach(x=>x.classList.remove('active'));if(!was)bg.classList.add('active');return}
   if(e.target.classList&&e.target.classList.contains('ochk'))return;
-  const t=e.target.closest('[data-langtog],[data-lang],[data-t],[data-f],[data-go],[data-open],[data-x],[data-st],[data-copy],[data-print],[data-savenote],[data-new],[data-ed],[data-dup],[data-tg],[data-more],[data-disc],[data-cnew],[data-ced],[data-bnew],[data-bed],[data-btg],[data-bup],[data-bdn],[data-bsave],[data-knew],[data-ked],[data-znew],[data-zed],[data-ssave],[data-up],[data-gx],[data-gm],[data-gadd],[data-qs],[data-invnew],[data-newinv],[data-iadd],[data-icust],[data-ix],[data-iauto],[data-icp],[data-dr],[data-dtog],[data-dperf],[data-dclr],[data-pv],[data-isf],[data-stab],[data-csv],[data-tw],[data-cords],[data-cpnew],[data-cped],[data-cptg],[data-bkst],[data-bkpr],[data-bkcl],[data-sfbook],[data-mbook],[data-mbooksave]');
+  const t=e.target.closest('[data-langtog],[data-lang],[data-t],[data-f],[data-go],[data-open],[data-x],[data-st],[data-copy],[data-print],[data-savenote],[data-new],[data-ed],[data-dup],[data-tg],[data-more],[data-disc],[data-cnew],[data-ced],[data-bnew],[data-bed],[data-btg],[data-bup],[data-bdn],[data-bsave],[data-knew],[data-ked],[data-znew],[data-zed],[data-ssave],[data-up],[data-gx],[data-gm],[data-gadd],[data-qs],[data-invnew],[data-newinv],[data-iadd],[data-icust],[data-ix],[data-iauto],[data-icp],[data-dr],[data-dtog],[data-dperf],[data-dclr],[data-pv],[data-isf],[data-stab],[data-csv],[data-tw],[data-cords],[data-cpnew],[data-cped],[data-cptg],[data-bkst],[data-bkpr],[data-bkcl],[data-sfbook],[data-mbook],[data-mbooksave],[data-rtab],[data-rcsv],[data-rprint]');
   if(!t)return;const d=t.dataset;
   if(d.langtog!==undefined){setLang(LANG==='en'?'bn':'en');return}
   if(d.lang){setLang(d.lang);return}
@@ -3191,10 +3489,13 @@ document.addEventListener('click',e=>{
   if(d.dr){drange=d.dr;if(drange==='custom'&&!dfrom&&!dto){dfrom=dkey(Date.now()-6*864e5);dto=dkey(Date.now())}draw(false);return}
   if(d.dtog!==undefined){showDateBar=!showDateBar;draw(false);return}
   if(d.dperf){dperf=d.dperf;draw(false);return}
-  if(d.dclr){if(d.dclr==='d'){dfrom='';dto=''}else if(d.dclr==='o'){ofrom='';oto=''}else if(d.dclr==='i'){ifrom='';ito=''}draw(false);return}
+  if(d.dclr){if(d.dclr==='d'){dfrom='';dto=''}else if(d.dclr==='o'){ofrom='';oto=''}else if(d.dclr==='i'){ifrom='';ito=''}else if(d.dclr==='r'){rfrom='';rto=''}draw(false);return}
   if(d.pv){pView=d.pv;lsSet('lsk_pview',pView);draw(false);return}
   if(d.isf){isf=d.isf;draw(false);return}
   if(d.stab){sTab=d.stab;draw(false);return}
+  if(d.rtab){rTab=d.rtab;draw(false);return}
+  if(d.rcsv!==undefined){exportReportCSV();return}
+  if(d.rprint!==undefined){printReport();return}
   if(d.csv!==undefined){exportCSV();return}
   if(d.more!==undefined){
     const curT=lsGet('lsk_theme','auto'),curD=lsGet('lsk_density','comfortable');
@@ -3295,6 +3596,7 @@ document.addEventListener('input',e=>{
   if(t.id==='pqi'){pq=t.value;$('#plist').innerHTML=plist();trEl($('#plist'));return}
   if(t.id==='iqi'){iq=t.value;$('#ilist').innerHTML=ilist();trEl($('#ilist'));return}
   if(t.id==='cqi'){cq=t.value;$('#clist').innerHTML=clist();trEl($('#clist'));return}
+  if(t.id==='rqi'){rq=t.value;draw(false);const inp=$('#rqi');if(inp){inp.focus();inp.setSelectionRange(rq.length,rq.length)}return}
   if(t.id==='f_pr'||t.id==='f_co'){updMargin();return}
   if(t.dataset&&t.dataset.sk){
     SETD[t.dataset.sk]=t.value;
@@ -3319,6 +3621,11 @@ document.addEventListener('change',async e=>{
   if(t.id==='o_to'){oto=t.value;draw(false);return}
   if(t.id==='i_from'){ifrom=t.value;draw(false);return}
   if(t.id==='i_to'){ito=t.value;draw(false);return}
+  if(t.id==='rri'){rrange=t.value;if(rrange==='custom'&&!rfrom&&!rto){rfrom=dkey(Date.now()-29*864e5);rto=dkey(Date.now())}draw(false);return}
+  if(t.id==='r_from'){rfrom=t.value;draw(false);return}
+  if(t.id==='r_to'){rto=t.value;draw(false);return}
+  if(t.id==='ryi'){rYear=t.value;draw(false);return}
+  if(t.id==='rsorti'){rSort=t.value;draw(false);return}
   if(t.id==='osi'){osrc=t.value;$('#olist').innerHTML=olist();trEl($('#olist'));return}
   if(t.id==='osorti'){osort=t.value;$('#olist').innerHTML=olist();trEl($('#olist'));return}
   if(t.id==='pci'){pc=t.value;$('#plist').innerHTML=plist();trEl($('#plist'));return}
