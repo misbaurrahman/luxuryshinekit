@@ -344,7 +344,7 @@ mark{background:rgba(var(--red-rgb),.2);color:inherit;border-radius:3px;padding:
 <a class="logo" href="#top" aria-label="Luxury Shine Kit"><img src="logo.png" alt="Luxury Shine Kit" width="48" height="48"></a>
 <div class="search"><input id="q" type="search" placeholder="প্রোডাক্ট বা কোড খুঁজুন…" aria-label="প্রোডাক্ট খুঁজুন"></div>
 <span class="sp"></span>
-<a class="invb" id="invb" href="invoice.html" aria-label="Tracking" title="অর্ডার ট্র্যাক ও ইনভয়েস"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tracking</span></a>
+<a class="invb" id="invb" href="tracking.html" aria-label="Tracking" title="অর্ডার ট্র্যাকিং"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tracking</span></a>
 <button type="button" class="ordb" id="ordb" aria-label="Orders" title="আমার অর্ডারসমূহ"><svg class="i" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Orders</span><i class="idot" id="orddot" hidden></i></button>
 <button class="ib" id="cartb" aria-label="কার্ট"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cnt" id="cc">০</span></button>
 </div>
@@ -405,7 +405,7 @@ mark{background:rgba(var(--red-rgb),.2);color:inherit;border-radius:3px;padding:
 <footer>
 <div class="wrap">
 <div><img id="flg" src="logo.png" alt="Luxury Shine Kit" width="72" height="72" style="display:block;margin-bottom:8px;border-radius:12px;background:var(--white)"><b id="fbn" style="font-size:18px">LUXURY SHINE KIT</b><p id="fa" style="opacity:.8;margin:6px 0">গাড়ির যত্নে প্রিমিয়াম প্রোডাক্ট, সারা বাংলাদেশে হোম ডেলিভারি।</p><div class="pay"><span>ক্যাশ অন ডেলিভারি</span></div></div>
-<div><b>দ্রুত লিংক</b><a href="#shop">সব প্রোডাক্ট</a><a href="#top">অফার</a><a href="invoice.html">অর্ডার ট্র্যাক ও ইনভয়েস</a><a href="#">রিটার্ন পলিসি</a></div>
+<div><b>দ্রুত লিংক</b><a href="#shop">সব প্রোডাক্ট</a><a href="#top">অফার</a><a href="tracking.html">অর্ডার ট্র্যাকিং</a><a href="#">রিটার্ন পলিসি</a></div>
 <div><b>যোগাযোগ</b><a id="fph" href="tel:+8801806743758">হটলাইন: 01806-743758</a><a href="https://wa.me/8801806743758">হোয়াটসঅ্যাপ সাপোর্ট</a><a href="https://maps.google.com/?q=Mamun+Mansion+Dewanhat+Chattogram" id="fad" target="_blank" rel="noopener">অফিস: মামুন মেনশন (৩য় তলা), দেওয়ানহাট, চট্টগ্রাম</a></div>
 </div>
 <div class="wrap" id="cpy" style="margin-top:16px;opacity:.7">© 2026 Luxury Shine Kit. All rights reserved.</div>
@@ -689,7 +689,7 @@ async function postOrder(body){
 }
 function showDone(id,ph,inv,snap){done(id,ph,inv,snap);$('#ov').classList.add('on');$('#sh').classList.add('on')}
 function done(id,ph,inv,snap){
- const u=inv&&inv.invoiceNo?'invoice.html?no='+encodeURIComponent(inv.invoiceNo)+'&t='+encodeURIComponent(inv.token):'';
+ const u=inv&&inv.invoiceNo?'tracking.html?no='+encodeURIComponent(inv.invoiceNo)+'&t='+encodeURIComponent(inv.token):'';
  try{
   if(u){const L=JSON.parse(localStorage.getItem('lsk_inv')||'[]');L.unshift({id:id,no:inv.invoiceNo,t:inv.token,time:Date.now()});localStorage.setItem('lsk_inv',JSON.stringify(L.slice(0,15)))}
   const OL=JSON.parse(localStorage.getItem('lsk_orders')||'[]');
@@ -915,8 +915,8 @@ function ordStatusBadge(st){const s=String(st||'').trim();if(!s)return'<span cla
 function ordCardHTML(o,savedMap){
  const id=o.id||'',no=o.no||'',tok=o.t||(savedMap[id]&&savedMap[id].t)||(savedMap[no]&&savedMap[no].t)||'';
  const invNo=no||(savedMap[id]&&savedMap[id].no)||'';
- const trkHref='invoice.html?tab=track&q='+encodeURIComponent(id||o.ph||invNo);
- const invHref=invNo&&tok?('invoice.html?no='+encodeURIComponent(invNo)+'&t='+encodeURIComponent(tok)):('invoice.html?tab=invoice'+(invNo?'&no='+encodeURIComponent(invNo):''));
+ const trkHref='tracking.html?tab=track&q='+encodeURIComponent(id||o.ph||invNo);
+ const invHref=invNo&&tok?('tracking.html?no='+encodeURIComponent(invNo)+'&t='+encodeURIComponent(tok)):('tracking.html?tab=invoice'+(invNo?'&no='+encodeURIComponent(invNo):''));
  const itemsTxt=o.items||(Array.isArray(o.lines)?o.lines.map(l=>(l.name||l.id)+' × '+bn(l.qty||l.q||1)).join(', '):'');
  return`<div class="ord-card"><div class="ord-top"><span class="ord-id">${esc(id||invNo||'অর্ডার')}</span>${ordStatusBadge(o.status)}</div><div class="ord-meta">${o.time?`<span>${esc(ordFmtDate(o.time))}</span>`:''}${o.total?`<span>মোট: <b>${tk(o.total)}</b></span>`:''}${invNo&&id?`<span>ইনভয়েস: ${esc(invNo)}</span>`:''}${o.courier?`<span>কুরিয়ার: ${esc(o.courier)}</span>`:''}</div>${itemsTxt?`<div class="ord-items">${esc(itemsTxt)}</div>`:''}<div class="ord-act"><a class="btn" href="${trkHref}">ট্র্যাক করুন</a><a class="btn g" href="${invHref}">ইনভয়েস দেখুন</a></div></div>`;
 }
