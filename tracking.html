@@ -251,9 +251,24 @@ svg{display:block;flex:none}
   .res{margin:0}
   .inv-sheet{border:0;box-shadow:none;padding:0;border-radius:0}
 }
+
+/* === Design-Taste Motion & Animated Loading Skeletons === */
+:root{--m-ease:cubic-bezier(.2,.8,.2,1);--m-ease-enter:cubic-bezier(.22,1,.36,1);--m-ease-io:cubic-bezier(.65,0,.35,1)}
+#topProg{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:999;pointer-events:none;opacity:0;transition:opacity .18s var(--m-ease);overflow:hidden;background:rgba(var(--red-rgb),.12)}
+#topProg.on{opacity:1}
+#topProg::after{content:"";position:absolute;inset:0 auto 0 0;width:38%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--red),transparent);will-change:transform;animation:dtProg 1.05s var(--m-ease-io) infinite}
+@keyframes dtProg{0%{transform:translateX(-115%)}100%{transform:translateX(285%)}}
+@keyframes dtShimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.dt-sk{position:relative;overflow:hidden;background:rgba(128,128,128,.13);border-radius:10px}
+.dt-sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.32) 50%,transparent 100%);will-change:transform;animation:dtShimmer 1.35s var(--m-ease-io) infinite}
+.dt-sk-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.dt-sk-st{display:flex;flex-direction:column;align-items:center;gap:8px}
+.dt-sk-dot{width:34px;height:34px;border-radius:50%}
+.dt-sk-line{height:12px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){#topProg::after,.btn.is-loading::before,.dt-sk::after,.res{animation:none!important}}
 </style>
 </head>
-<body>
+<body><div id="topProg" aria-hidden="true"></div>
 <div class="wrap">
   <header class="hdr">
     <a class="brand" href="index.html">
@@ -499,11 +514,41 @@ function jumpToTrack(orderId){
   doTrack(orderId);
 }
 
+
+let _pgC=0;function prog(on){_pgC=Math.max(0,_pgC+(on?1:-1));const e=$('#topProg');if(e)e.classList.toggle('on',_pgC>0)}
+function trackSkelHTML(){
+  return `<article class="card" aria-busy="true" aria-label="Loading">
+    <div class="ord-top">
+      <div style="flex:1"><div class="dt-sk dt-sk-line" style="width:42%;height:18px"></div><div class="dt-sk dt-sk-line" style="width:62%;margin-top:8px"></div></div>
+      <div class="dt-sk" style="width:94px;height:28px;border-radius:999px"></div>
+    </div>
+    <div class="dt-sk-steps">${[0,1,2,3].map(()=>'<div class="dt-sk-st"><div class="dt-sk dt-sk-dot"></div><div class="dt-sk dt-sk-line" style="width:64%"></div></div>').join('')}</div>
+    <div class="grid2">
+      <div class="subcard"><div class="dt-sk dt-sk-line" style="width:45%;height:14px;margin-bottom:12px"></div><div class="dt-sk dt-sk-line" style="width:90%;margin-bottom:8px"></div><div class="dt-sk dt-sk-line" style="width:76%;margin-bottom:8px"></div><div class="dt-sk dt-sk-line" style="width:55%"></div></div>
+      <div class="subcard"><div class="dt-sk dt-sk-line" style="width:50%;height:14px;margin-bottom:12px"></div><div class="dt-sk dt-sk-line" style="width:82%;margin-bottom:8px"></div><div class="dt-sk dt-sk-line" style="width:68%"></div></div>
+    </div>
+  </article>`;
+}
+function invSkelHTML(){
+  return `<article class="inv-sheet" aria-busy="true" aria-label="Loading">
+    <div class="inv-head">
+      <div style="flex:1"><div class="dt-sk dt-sk-line" style="width:180px;height:22px"></div><div class="dt-sk dt-sk-line" style="width:130px;margin-top:8px"></div></div>
+      <div style="width:140px"><div class="dt-sk dt-sk-line" style="width:100%;height:18px"></div><div class="dt-sk dt-sk-line" style="width:75%;margin-top:8px;margin-left:auto"></div></div>
+    </div>
+    <div class="inv-bill">
+      <div><div class="dt-sk dt-sk-line" style="width:40%;margin-bottom:8px"></div><div class="dt-sk dt-sk-line" style="width:78%;height:15px;margin-bottom:6px"></div><div class="dt-sk dt-sk-line" style="width:60%"></div></div>
+      <div><div class="dt-sk dt-sk-line" style="width:48%;margin-bottom:8px"></div><div class="dt-sk dt-sk-line" style="width:70%;height:15px"></div></div>
+    </div>
+    <div style="display:grid;gap:10px;margin:18px 0">${[0,1,2].map(()=>'<div class="dt-sk dt-sk-line" style="height:34px;border-radius:8px"></div>').join('')}</div>
+    <div style="display:flex;justify-content:flex-end"><div class="dt-sk" style="width:220px;height:78px"></div></div>
+  </article>`;
+}
+
 async function doTrack(q){
   const val=String(q||'').trim();if(!val)return;
   $('#err').textContent='';
   const btn=$('#tBtn');
-  btn.disabled=true;btn.classList.add('is-loading');btn.textContent=L('খোঁজা হচ্ছে…','Searching…');
+  btn.disabled=true;btn.classList.add('is-loading');btn.textContent=L('খোঁজা হচ্ছে…','Searching…');prog(true);$('#res').innerHTML=trackSkelHTML();
   try{
     const r=await fetch(SCRIPT_URL+'?action=track&q='+encodeURIComponent(val),{cache:'no-store'});
     const j=await r.json();
@@ -512,7 +557,7 @@ async function doTrack(q){
   }catch(e){
     $('#err').textContent=L('সার্ভারে সংযোগ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।','Could not connect to server. Please try again.');
   }finally{
-    btn.disabled=false;btn.classList.remove('is-loading');btn.textContent=L('ট্র্যাক করুন','Track Order');
+    prog(false);btn.disabled=false;btn.classList.remove('is-loading');btn.textContent=L('ট্র্যাক করুন','Track Order');
   }
 }
 
@@ -521,7 +566,7 @@ async function doInvoice(no,phone,tok){
   if(!n)return;
   $('#err').textContent='';
   const btn=$('#iBtn');
-  btn.disabled=true;btn.classList.add('is-loading');btn.textContent=L('লোড হচ্ছে…','Loading…');
+  btn.disabled=true;btn.classList.add('is-loading');btn.textContent=L('লোড হচ্ছে…','Loading…');prog(true);$('#res').innerHTML=invSkelHTML();
   try{
     let url=SCRIPT_URL+'?action=invoice&no='+encodeURIComponent(n);
     if(t)url+='&t='+encodeURIComponent(t);
@@ -533,7 +578,7 @@ async function doInvoice(no,phone,tok){
   }catch(e){
     $('#err').textContent=L('সার্ভারে সংযোগ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।','Could not connect to server. Please try again.');
   }finally{
-    btn.disabled=false;btn.classList.remove('is-loading');btn.textContent=L('ইনভয়েস দেখুন','View Invoice');
+    prog(false);btn.disabled=false;btn.classList.remove('is-loading');btn.textContent=L('ইনভয়েস দেখুন','View Invoice');
   }
 }
 

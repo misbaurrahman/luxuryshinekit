@@ -318,10 +318,36 @@ mark{background:rgba(var(--red-rgb),.2);color:inherit;border-radius:3px;padding:
 .btn.g{background:transparent;color:var(--red)}.btn.g:hover{background:var(--red);color:var(--on-red)}
 @media (min-width:720px){.mq{margin-top:20px;font-size:15px}.dg{grid-template-columns:1fr 1fr;align-items:start}.da{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1;transform:none}h1{clip-path:none}html{scroll-behavior:auto}}
+
+/* === Design-Taste Motion & Animated Loading System === */
+:root{--m-ease:cubic-bezier(.2,.8,.2,1);--m-ease-enter:cubic-bezier(.22,1,.36,1);--m-ease-io:cubic-bezier(.65,0,.35,1)}
+#topProg{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:999;pointer-events:none;opacity:0;transition:opacity .18s var(--m-ease);overflow:hidden;background:rgba(var(--red-rgb),.12)}
+#topProg.on{opacity:1}
+#topProg::after{content:"";position:absolute;inset:0 auto 0 0;width:38%;border-radius:999px;background:linear-gradient(90deg,transparent,var(--red),transparent);will-change:transform;animation:dtProg 1.05s var(--m-ease-io) infinite}
+@keyframes dtProg{0%{transform:translateX(-115%)}100%{transform:translateX(285%)}}
+@keyframes dtSpin{to{transform:rotate(360deg)}}
+@keyframes dtShimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes dtEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dt-spin{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;vertical-align:-2px;margin-right:6px;flex:none;animation:dtSpin .7s linear infinite}
+.btn.is-loading{pointer-events:none;opacity:.88}
+.btn.is-loading::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;margin-right:7px;flex:none;animation:dtSpin .7s linear infinite}
+.dt-sk{position:relative;overflow:hidden;background:rgba(15,23,42,.06);border-radius:10px}
+.dt-sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.58) 50%,transparent 100%);will-change:transform;animation:dtShimmer 1.35s var(--m-ease-io) infinite}
+.dt-sk-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;animation:dtEnter .28s var(--m-ease-enter) both}
+.dt-sk-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dt-sk-l{height:12px;border-radius:6px}
+.dt-sk-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.dt-sk-btn{height:38px;border-radius:10px}
+.ldg-steps{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}
+.ldg-steps i{width:24px;height:4px;border-radius:999px;background:rgba(var(--red-rgb),.16);transition:background .25s var(--m-ease),transform .25s var(--m-ease)}
+.ldg-steps i.on{background:var(--red)}
+.ldg-steps i.cur{background:var(--red);transform:scaleX(1.18)}
+.ord-card{animation:dtEnter .28s var(--m-ease-enter) both}
+@media (prefers-reduced-motion:reduce){#topProg::after,.dt-spin,.btn.is-loading::before,.dt-sk::after,.ord-card,.dt-sk-card{animation:none!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Luxury Shine Kit", "url": "https://misbaurrahman.github.io/luxuryshinekit/", "image": "https://misbaurrahman.github.io/luxuryshinekit/og-preview.jpg", "telephone": "+8801806743758", "paymentAccepted": "Cash", "address": {"@type": "PostalAddress", "streetAddress": "Mamun Mansion, 3rd Floor, Dewanhat", "addressLocality": "Chattogram", "addressCountry": "BD"}}</script>
 </head>
-<body>
+<body><div id="topProg" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <symbol id="bottle" viewBox="0 0 60 100"><rect x="22" y="2" width="16" height="12" rx="3" fill="var(--ink)"/><rect x="25" y="14" width="10" height="8" fill="var(--muted)"/><rect x="8" y="22" width="44" height="74" rx="12" fill="currentColor"/><rect x="14" y="44" width="32" height="30" rx="6" fill="var(--card)" opacity=".92"/><path d="M18 30h6" stroke="var(--card)" stroke-width="3" stroke-linecap="round" opacity=".6"/></symbol>
@@ -673,7 +699,8 @@ function markInv(){try{const e=document.getElementById('orddot')||document.getEl
 let ORDERING=false,LDT=null;
 const rid_=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const LDM=['আপনার তথ্য যাচাই করা হচ্ছে…','অর্ডার সংরক্ষণ করা হচ্ছে…','ইনভয়েস তৈরি হচ্ছে…','প্রায় শেষ — আর একটু অপেক্ষা করুন…'];
-const ldHTML=()=>`<div class="ldg" role="status" aria-live="polite"><div class="ldr"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></div><h3>আপনার অর্ডার পাঠানো হচ্ছে</h3><p id="ldm">${LDM[0]}</p><div class="ldb"></div><small class="mu">অনুগ্রহ করে পেজ বন্ধ করবেন না</small></div>`;
+let _pgC=0;function prog(on){_pgC=Math.max(0,_pgC+(on?1:-1));const e=document.getElementById('topProg');if(e)e.classList.toggle('on',_pgC>0)}
+const ldHTML=()=>`<div class="ldg" role="status" aria-live="polite"><div class="ldr"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></div><h3>আপনার অর্ডার পাঠানো হচ্ছে</h3><p id="ldm">${LDM[0]}</p><div class="ldg-steps" id="ldst"><i class="cur"></i><i></i><i></i><i></i></div><div class="ldb"></div><small class="mu">অনুগ্রহ করে পেজ বন্ধ করবেন না</small></div>`;
 function ldStart(){let i=0;const t0=Date.now();clearInterval(LDT);LDT=setInterval(()=>{const e=document.getElementById('ldm');if(!e)return;i=Math.min(i+1,LDM.length-1);e.textContent=Date.now()-t0>14000?'নেটওয়ার্ক একটু ধীর — তবুও আপনার অর্ডার প্রসেস হচ্ছে…':LDM[i]},2200)}
 function ldStop(){clearInterval(LDT);LDT=null}
 async function postOrder(body){
@@ -737,7 +764,7 @@ function draw(){
 <label for="ad">বাসা / রোড / গ্রাম (বিস্তারিত ঠিকানা) *</label><textarea id="ad" rows="2" maxlength="250" placeholder="বাসা নং, রোড নং, ল্যান্ডমার্ক…" autocomplete="street-address">${esc(ADR.ad)}</textarea>
 <div class="mu" style="font-size:13px;margin-top:6px">${delNote()}</div>
 <label>পেমেন্ট</label><div class="sum" style="margin:0">ক্যাশ অন ডেলিভারি: পণ্য হাতে পেয়ে টাকা দিন</div>
-<div class="cp-box"><label for="cpn_i">কুপন / প্রোমো কোড (ঐচ্ছিক)</label>${CPN?`<div class="cp-ok"><span>✓ ${esc(CPN.code)} প্রয়োগ হয়েছে (− ${tk(disc)})</span><button type="button" data-cpnrm>সরান</button></div>`:`<div class="cp-row"><input id="cpn_i" type="text" maxlength="24" placeholder="যেমন: EID10" value="${esc(CPN_IN)}" autocomplete="off"><button type="button" class="btn" data-cpnapp${CPN_BUSY?' disabled':''}>${CPN_BUSY?'যাচাই…':'প্রয়োগ'}</button></div>${CPN_ERR?`<div class="cp-err">${esc(CPN_ERR)}</div>`:''}`}</div>
+<div class="cp-box"><label for="cpn_i">কুপন / প্রোমো কোড (ঐচ্ছিক)</label>${CPN?`<div class="cp-ok"><span>✓ ${esc(CPN.code)} প্রয়োগ হয়েছে (− ${tk(disc)})</span><button type="button" data-cpnrm>সরান</button></div>`:`<div class="cp-row"><input id="cpn_i" type="text" maxlength="24" placeholder="যেমন: EID10" value="${esc(CPN_IN)}" autocomplete="off"><button type="button" class="btn" data-cpnapp${CPN_BUSY?' disabled':''}>${CPN_BUSY?'<span class="dt-spin" aria-hidden="true"></span>যাচাই…':'প্রয়োগ'}</button></div>${CPN_ERR?`<div class="cp-err">${esc(CPN_ERR)}</div>`:''}`}</div>
 <div class="sum"><div><span>সাবটোটাল</span><span>${tk(sub)}</span></div><div><span>ডেলিভারি</span><span>${ADR.ds?(dl?tk(dl):'ফ্রি'):'জেলা বেছে নিন'}</span></div>${disc?`<div style="color:var(--ok);font-weight:600"><span>কুপন ছাড় (${esc(CPN.code)})</span><span>− ${tk(disc)}</span></div>`:''}<div class="t"><span>সর্বমোট</span><span>${tk(Math.max(0,sub+dl-disc))}</span></div></div>
 <button class="btn" style="width:100%" type="submit">অর্ডার জমা দিন</button></form>`:`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h3>আপনার কার্ট খালি</h3><p>পছন্দের প্রোডাক্ট যোগ করুন।</p>`;
  $('#cl').onclick=close;
@@ -893,8 +920,8 @@ function applySite(s){
 }
 async function loadSite(){
  if(SCRIPT_URL.includes('PASTE'))return;
- try{const r=await fetch(SCRIPT_URL+'?action=site',{cache:'no-store'}),j=await r.json();
-  if(j.ok&&applySite(j))try{localStorage.setItem('lsk_site',JSON.stringify({t:Date.now(),s:j}))}catch(e){}}catch(e){}
+ prog(true);try{const r=await fetch(SCRIPT_URL+'?action=site',{cache:'no-store'}),j=await r.json();
+  if(j.ok&&applySite(j))try{localStorage.setItem('lsk_site',JSON.stringify({t:Date.now(),s:j}))}catch(e){}}catch(e){}finally{prog(false)}
 }
 try{const c=JSON.parse(localStorage.getItem('lsk_site')||'null');if(c&&c.s)applySite(c.s)}catch(e){}
 markInv();
@@ -926,7 +953,7 @@ function renderOrdersSheet(){
  const defPh=ORD_Q||(saved.find(s=>s.ph)||{}).ph||'';
  let listHTML='';
  if(ORD_BUSY){
-  listHTML='<div class="ord-ld">আপনার অর্ডারগুলো খোঁজা হচ্ছে…</div>';
+  listHTML=[0,1].map((_,k)=>`<div class="dt-sk-card" style="animation-delay:${k*70}ms"><div class="dt-sk-row"><div class="dt-sk dt-sk-l" style="width:44%;height:15px"></div><div class="dt-sk dt-sk-l" style="width:72px;height:22px;border-radius:999px"></div></div><div class="dt-sk dt-sk-l" style="width:68%;margin-top:10px"></div><div class="dt-sk dt-sk-l" style="width:86%;margin-top:10px"></div><div class="dt-sk-acts"><div class="dt-sk dt-sk-btn"></div><div class="dt-sk dt-sk-btn"></div></div></div>`).join('');
  }else if(ORD_ERR){
   listHTML=`<div class="ord-empty">${esc(ORD_ERR)}</div>`;
  }else if(ORD_REMOTE!==null){
@@ -936,20 +963,20 @@ function renderOrdersSheet(){
  }else{
   listHTML='<div class="ord-empty">এই ডিভাইসে এখনো কোনো অর্ডার সেভ নেই।<br>উপরে আপনার মোবাইল নম্বর দিয়ে আগের সব অর্ডার দেখতে পারবেন।</div>';
  }
- $('#sh').innerHTML=`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div class="ord-hd"><div><h3>আমার অর্ডারসমূহ</h3><p class="ord-sub">আপনার করা অর্ডার ও লাইভ স্ট্যাটাস দেখুন</p></div></div><form class="ord-f" id="ordf"><input id="ordq" type="tel" inputmode="numeric" placeholder="মোবাইল নম্বর বা অর্ডার আইডি (01XXXXXXXXX)" value="${esc(defPh)}" aria-label="মোবাইল নম্বর"><button type="submit" class="btn" ${ORD_BUSY?'disabled':''}>খুঁজুন</button></form>${listHTML}`;
+ $('#sh').innerHTML=`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div class="ord-hd"><div><h3>আমার অর্ডারসমূহ</h3><p class="ord-sub">আপনার করা অর্ডার ও লাইভ স্ট্যাটাস দেখুন</p></div></div><form class="ord-f" id="ordf"><input id="ordq" type="tel" inputmode="numeric" placeholder="মোবাইল নম্বর বা অর্ডার আইডি (01XXXXXXXXX)" value="${esc(defPh)}" aria-label="মোবাইল নম্বর"><button type="submit" class="btn${ORD_BUSY?' is-loading':''}" ${ORD_BUSY?'disabled':''}>${ORD_BUSY?'খোঁজা হচ্ছে…':'খুঁজুন'}</button></form>${listHTML}`;
  $('#cl').onclick=close;
  $('#ordf').onsubmit=async e=>{
   e.preventDefault();
   const q=($('#ordq').value||'').trim();
   if(!q){toast('মোবাইল নম্বর বা অর্ডার আইডি দিন');return}
-  ORD_Q=q;ORD_BUSY=true;ORD_ERR='';renderOrdersSheet();
+  ORD_Q=q;ORD_BUSY=true;ORD_ERR='';prog(true);renderOrdersSheet();
   try{
    const r=await fetch(SCRIPT_URL+'?action=track&q='+encodeURIComponent(q));
    const j=await r.json();
    ORD_BUSY=false;
    if(j&&j.ok&&Array.isArray(j.orders)){ORD_REMOTE=j.orders}
    else{ORD_REMOTE=[];ORD_ERR=(j&&j.error)||'কোনো অর্ডার পাওয়া যায়নি'}
-  }catch(err){ORD_BUSY=false;ORD_ERR='সংযোগ সমস্যা — অনুগ্রহ করে আবার চেষ্টা করুন'}
+  }catch(err){ORD_BUSY=false;ORD_ERR='সংযোগ সমস্যা — অনুগ্রহ করে আবার চেষ্টা করুন'}finally{prog(false)}
   renderOrdersSheet();
  };
 }

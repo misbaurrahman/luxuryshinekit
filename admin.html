@@ -1378,6 +1378,16 @@ body{
 .rpt-bar i{display:block;height:100%;background:var(--red);border-radius:999px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .ln{stroke-dashoffset:0}}
+
+/* === Design-Taste Motion Upgrade for Admin Loading States === */
+:root{--m-ease:cubic-bezier(.2,.8,.2,1);--m-ease-enter:cubic-bezier(.22,1,.36,1);--m-ease-io:cubic-bezier(.65,0,.35,1)}
+@keyframes dtAdmShimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.sk{position:relative;overflow:hidden;border-radius:18px;background:rgba(128,128,128,.09)!important;animation:none!important}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.38) 50%,transparent 100%);will-change:transform;animation:dtAdmShimmer 1.3s var(--m-ease-io) infinite}
+.pv.is-uploading{position:relative;overflow:hidden}
+.pv.is-uploading::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pv.is-uploading::before{content:"";position:absolute;top:50%;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2.2px solid var(--red);border-right-color:transparent;z-index:2;animation:rot .65s linear infinite}
+@media (prefers-reduced-motion:reduce){#topProg::after,.sk::after,.btn.is-loading::before,.q-pill-btn.is-loading::before,.ib.is-loading::before,.pv.is-uploading::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2155,7 +2165,7 @@ function navs(){
   $('#bnav').innerHTML=bnv.map(([t,l,i])=>`<button class="${tab===t?'on':''}" data-t="${t}">${ic(i,18)}<span>${l}</span>${bg(t)}</button>`).join('')
     +`<button class="${mt.some(x=>x[0]===tab)?'on':''}" data-more>${ic('more',18)}<span>${L('আরও','More')}</span></button>`;
 }
-function skeleton(){$('#view').innerHTML='<div class="vw"><div class="gr kp"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk" style="min-height:240px"></div></div>'}
+function skeleton(){$('#view').innerHTML='<div class="vw" aria-busy="true"><div class="gr kp"><div class="sk" style="min-height:112px"></div><div class="sk" style="min-height:112px"></div><div class="sk" style="min-height:112px"></div><div class="sk" style="min-height:112px"></div></div><div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:16px"><div class="sk" style="min-height:240px"></div><div class="sk" style="min-height:240px"></div></div><div class="sk" style="min-height:180px;margin-top:16px"></div></div>'}
 const greet=()=>{const h=(new Date().getUTCHours()+6)%24;return LANG==='en'?(h<5?'Good Night':h<12?'Good Morning':h<17?'Good Afternoon':'Good Evening'):(h<5?'শুভ রাত্রি':h<12?'শুভ সকাল':h<16?'শুভ দুপুর':h<19?'শুভ বিকাল':'শুভ সন্ধ্যা')};
 function draw(anim){
   const syncTxt=lastSync?` · আপডেট ${lastSync}`:'';
@@ -3652,8 +3662,8 @@ document.addEventListener('change',async e=>{
   if(t.type==='file'&&t.files&&t.files.length){
     if(t.id==='f_up'){const id=$('#f_id').value.trim()||'img';$('#ups').textContent='আপলোড হচ্ছে…';
       try{for(const f of t.files){EI.push(await uploadFile(f,id,900));$('#gi').innerHTML=giHtml()}$('#ups').textContent='আপলোড হয়েছে'}catch(x){$('#ups').textContent=x.message}t.value='';return}
-    if(/_f$/.test(t.id)){const k=t.id.slice(0,-2),b=document.querySelector('[data-up="'+k+'"]'),s=$('#'+k+'_s');if(s)s.textContent='আপলোড হচ্ছে…';
-      try{const u=await uploadFile(t.files[0],k.replace(/^m_|^s_/,''),+(b&&b.dataset.w)||900);const inp=$('#'+k);if(inp){inp.value=u;if(inp.dataset&&inp.dataset.sk){SETD[inp.dataset.sk]=u;markSettingsDirty()}}const p=$('#'+k+'_p');if(p)p.innerHTML=`<img src="${esc(u)}" alt="">`;if(s)s.textContent='আপলোড হয়েছে'}catch(x){if(s)s.textContent=x.message}t.value=''}
+    if(/_f$/.test(t.id)){const k=t.id.slice(0,-2),b=document.querySelector('[data-up="'+k+'"]'),s=$('#'+k+'_s'),p=$('#'+k+'_p');if(s)s.textContent='আপলোড হচ্ছে…';if(b)b.classList.add('is-loading');if(p)p.classList.add('is-uploading');
+      try{const u=await uploadFile(t.files[0],k.replace(/^m_|^s_/,''),+(b&&b.dataset.w)||900);const inp=$('#'+k);if(inp){inp.value=u;if(inp.dataset&&inp.dataset.sk){SETD[inp.dataset.sk]=u;markSettingsDirty()}}if(p)p.innerHTML=`<img src="${esc(u)}" alt="">`;if(s)s.textContent='আপলোড হয়েছে'}catch(x){if(s)s.textContent=x.message}finally{if(b)b.classList.remove('is-loading');if(p)p.classList.remove('is-uploading')}t.value=''}
   }
 });
 
