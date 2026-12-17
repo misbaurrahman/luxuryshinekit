@@ -2561,7 +2561,7 @@ const reload=async()=>{await load(false,true)};
 
 
 /* ---------- public tracking link helper ---------- */
-const trackUrl=id=>{const q='track.html?q='+encodeURIComponent(id||'');try{return new URL(q,location.href).href}catch(e){return q}};
+const trackUrl=id=>{const q='invoice.html?tab=track&q='+encodeURIComponent(id||'');try{return new URL(q,location.href).href}catch(e){return q}};
 
 /* ---------- accounts & financial reports ---------- */
 function prodLookup(){
