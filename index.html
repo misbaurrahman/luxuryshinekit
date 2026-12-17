@@ -223,6 +223,33 @@ footer{content-visibility:auto;contain-intrinsic-size:auto 320px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.invb{background:rgba(var(--red-rgb),.1)}}
 .invb .idot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--card)}
 @media (max-width:339px){.invb{width:44px;padding:0;justify-content:center}.invb span{display:none}}
+.ordb{position:relative;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 15px 0 12px;border-radius:999px;color:var(--ink);font-weight:600;font-size:13.5px;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(135deg,rgba(15,23,42,.06),rgba(15,23,42,.02));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.65);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .12s}
+.ordb svg{width:18px;height:18px;stroke-width:1.8}
+.ordb:hover{background:linear-gradient(135deg,rgba(var(--red-rgb),.12),rgba(var(--red-rgb),.04));border-color:rgba(var(--red-rgb),.38);color:var(--red)}
+.ordb:focus-visible{outline:3px solid rgba(var(--red-rgb),.45);outline-offset:2px}
+.ordb .idot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--card)}
+@media (max-width:480px){.hr{gap:6px}.invb,.ordb{height:40px;padding:0 11px 0 9px;font-size:12.5px;gap:5px}.invb svg,.ordb svg{width:16px;height:16px}}
+@media (max-width:359px){.invb,.ordb{padding:0 9px 0 8px;font-size:12px}}
+.ord-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-right:42px;margin-bottom:12px}
+.ord-sub{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.ord-f{display:flex;gap:8px;margin-bottom:14px}
+.ord-f input{flex:1;min-height:44px;font-size:14px}
+.ord-f button{flex:none;min-height:44px;padding:0 16px;white-space:nowrap}
+.ord-sec{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin:10px 0 8px;display:flex;align-items:center;justify-content:space-between}
+.ord-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.ord-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ord-id{font-weight:700;font-size:14.5px;color:var(--ink)}
+.ord-st{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(var(--red-rgb),.1);color:var(--red)}
+.ord-st.ok{background:#e8f7ee;color:#15803d}
+.ord-st.ship{background:#eff6ff;color:#1d4ed8}
+.ord-st.warn{background:#fef3c7;color:#b45309}
+.ord-st.bad{background:#fee2e2;color:#b91c1c}
+.ord-meta{font-size:12.5px;color:var(--muted);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px 12px}
+.ord-items{font-size:13px;color:var(--ink);margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);line-height:1.45}
+.ord-act{display:flex;gap:8px;margin-top:10px}
+.ord-act a{flex:1;text-align:center;font-size:13px;min-height:38px;padding:0 10px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:600;text-decoration:none}
+.ord-empty{text-align:center;padding:24px 12px;color:var(--muted);font-size:13.5px;background:var(--bg);border:1px dashed var(--line);border-radius:14px}
+.ord-ld{text-align:center;padding:18px;color:var(--muted);font-size:13.5px}
 [hidden]{display:none!important}
 .subc{padding:0 0 12px}
 .sbd{position:absolute;top:8px;right:8px;border-radius:8px;font-size:12px;font-weight:700;padding:0 8px;line-height:22px;color:var(--white);background:var(--muted)}
@@ -317,8 +344,8 @@ mark{background:rgba(var(--red-rgb),.2);color:inherit;border-radius:3px;padding:
 <a class="logo" href="#top" aria-label="Luxury Shine Kit"><img src="logo.png" alt="Luxury Shine Kit" width="48" height="48"></a>
 <div class="search"><input id="q" type="search" placeholder="প্রোডাক্ট বা কোড খুঁজুন…" aria-label="প্রোডাক্ট খুঁজুন"></div>
 <span class="sp"></span>
-<a class="invb" id="invb" href="invoice.html" aria-label="অর্ডার ট্র্যাক ও ইনভয়েস" title="অর্ডার ট্র্যাক ও ইনভয়েস"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>ইনভয়েস</span><i class="idot" id="invdot" hidden></i></a>
-<a class="ib" href="tel:+8801806743758" aria-label="কল করুন"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+<a class="invb" id="invb" href="invoice.html" aria-label="Tracking" title="অর্ডার ট্র্যাক ও ইনভয়েস"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tracking</span></a>
+<button type="button" class="ordb" id="ordb" aria-label="Orders" title="আমার অর্ডারসমূহ"><svg class="i" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Orders</span><i class="idot" id="orddot" hidden></i></button>
 <button class="ib" id="cartb" aria-label="কার্ট"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cnt" id="cc">০</span></button>
 </div>
 <div class="msearch"><div class="search"><input id="q2" type="search" placeholder="প্রোডাক্ট বা কোড খুঁজুন…" aria-label="প্রোডাক্ট খুঁজুন"></div></div>
@@ -641,7 +668,8 @@ const GEO_RAW=`ঢাকা|ঢাকা|ধামরাই,দোহার,ক�
 ময়মনসিংহ|শেরপুর|শেরপুর সদর,ঝিনাইগাতী,নাকলা,নালিতাবাড়ী,শ্রীবরদী`;
 const GEO=(()=>{const g={};GEO_RAW.trim().split('\n').forEach(l=>{const[d,s,u]=l.split('|');(g[d]=g[d]||{})[s]=u.split(',').map(x=>x.trim()).filter(Boolean)});return g})();
 let ADR={nm:'',ph:'',dv:'',ds:'',up:'',ar:'',ad:''};
-function markInv(){try{const e=document.getElementById('invdot');if(e)e.hidden=!JSON.parse(localStorage.getItem('lsk_inv')||'[]').length}catch(x){}}
+function getSavedOrders(){let a=[],b=[];try{a=JSON.parse(localStorage.getItem('lsk_orders')||'[]')}catch(x){}try{b=JSON.parse(localStorage.getItem('lsk_inv')||'[]')}catch(x){}const m=[],seen=new Set();a.forEach(o=>{const k=o.id||o.no;if(k&&!seen.has(k)){seen.add(k);m.push(o)}});b.forEach(o=>{const k=o.no;if(k&&!seen.has(k)&&!m.some(x=>x.no===k)){seen.add(k);m.push({id:o.id||'',no:o.no,t:o.t,time:o.time})}});return m}
+function markInv(){try{const e=document.getElementById('orddot')||document.getElementById('invdot');if(e)e.hidden=!getSavedOrders().length}catch(x){}}
 let ORDERING=false,LDT=null;
 const rid_=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const LDM=['আপনার তথ্য যাচাই করা হচ্ছে…','অর্ডার সংরক্ষণ করা হচ্ছে…','ইনভয়েস তৈরি হচ্ছে…','প্রায় শেষ — আর একটু অপেক্ষা করুন…'];
@@ -659,10 +687,16 @@ async function postOrder(body){
   }catch(x){clearTimeout(tm);if(x.srv||a===1){if(!x.srv)x.net=true;throw x}await new Promise(r=>setTimeout(r,1500))}
  }
 }
-function showDone(id,ph,inv){done(id,ph,inv);$('#ov').classList.add('on');$('#sh').classList.add('on')}
-function done(id,ph,inv){
+function showDone(id,ph,inv,snap){done(id,ph,inv,snap);$('#ov').classList.add('on');$('#sh').classList.add('on')}
+function done(id,ph,inv,snap){
  const u=inv&&inv.invoiceNo?'invoice.html?no='+encodeURIComponent(inv.invoiceNo)+'&t='+encodeURIComponent(inv.token):'';
- try{if(u){const L=JSON.parse(localStorage.getItem('lsk_inv')||'[]');L.unshift({no:inv.invoiceNo,t:inv.token,time:Date.now()});localStorage.setItem('lsk_inv',JSON.stringify(L.slice(0,10)));markInv()}}catch(e){}
+ try{
+  if(u){const L=JSON.parse(localStorage.getItem('lsk_inv')||'[]');L.unshift({id:id,no:inv.invoiceNo,t:inv.token,time:Date.now()});localStorage.setItem('lsk_inv',JSON.stringify(L.slice(0,15)))}
+  const OL=JSON.parse(localStorage.getItem('lsk_orders')||'[]');
+  OL.unshift({id:id,no:inv&&inv.invoiceNo||'',t:inv&&inv.token||'',ph:ph||'',total:inv&&inv.total||0,items:Array.isArray(snap)?snap.join(', '):(snap||''),time:Date.now()});
+  localStorage.setItem('lsk_orders',JSON.stringify(OL.slice(0,25)));
+  markInv();
+ }catch(e){}
  $('#sh').innerHTML=`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div class="okc"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div><h3>ধন্যবাদ! অর্ডার পাওয়া গেছে</h3><p>আপনার অর্ডার নম্বর: <b>${esc(id)}</b></p>${inv&&inv.invoiceNo?`<p>ইনভয়েস নম্বর: <b>${esc(inv.invoiceNo)}</b> · মোট ${tk(inv.total)}</p>`:''}<p>আমাদের প্রতিনিধি শীঘ্রই <b>${esc(ph)}</b> নম্বরে কল করে অর্ডার কনফার্ম করবেন।</p>${u?`<a class="btn g" style="width:100%;margin-bottom:8px" target="_blank" rel="noopener" href="${u}">ইনভয়েস দেখুন / ডাউনলোড</a>`:''}<button class="btn" style="width:100%" id="ok">ঠিক আছে</button>`;
  $('#cl').onclick=$('#ok').onclick=close;
 }
@@ -719,7 +753,7 @@ function draw(){
    const body={name:ADR.nm,phone:ph,division:ADR.dv,district:ADR.ds,upazila:ADR.up,area:ADR.ar,address:ADR.ad,items:cart.map(i=>({id:i.id,q:i.q})),coupon:CPN?CPN.code:'',hp:f.hp.value};
    body.rid=rid_();
    ORDERING=true;$('#sh').innerHTML=ldHTML();ldStart();
-   try{const j=await postOrder(body);ldStop();ORDERING=false;cart=[];CPN=null;CPN_IN='';CPN_ERR='';upd();ADR={nm:'',ph:'',dv:'',ds:'',up:'',ar:'',ad:''};showDone(j.orderId,ph,j)}
+   const snapItems=cart.map(i=>{const p=P.find(x=>x.id===i.id);return(p?p.n:i.id)+' × '+bn(i.q)});try{const j=await postOrder(body);ldStop();ORDERING=false;cart=[];CPN=null;CPN_IN='';CPN_ERR='';upd();ADR={nm:'',ph:'',dv:'',ds:'',up:'',ar:'',ad:''};showDone(j.orderId,ph,j,snapItems)}
    catch(x){ldStop();ORDERING=false;draw();if(x.code==='STOCK'||x.code==='UNAVAILABLE'){toast(x.message);loadSite().then(()=>draw())}else if(x.net)toast('সংযোগ সমস্যা — আপনার অর্ডার হয়ে থাকতে পারে। নিশ্চিত হতে '+(SET.phone||'')+' নম্বরে কল করুন বা আবার চেষ্টা করুন।');else toast('অর্ডার পাঠানো যায়নি, আবার চেষ্টা করুন বা কল করুন')}};
  }
 }
@@ -873,6 +907,59 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;let off=fals
 $('#instb').onclick=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;$('#inst').hidden=true};
 $('#instx').onclick=()=>{$('#inst').hidden=true;try{localStorage.setItem('lskinst','1')}catch(e){}};
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
+
+const ORD_ST_MAP={'Pending':['পেন্ডিং','warn'],'Confirmed':['কনফার্মড','ship'],'Processing':['প্রস্তুত হচ্ছে','ship'],'Packed':['প্যাকড','ship'],'Shipped':['শিপড','ship'],'In Transit':['পথে আছে','ship'],'Delivered':['ডেলিভার্ড','ok'],'Completed':['সম্পন্ন','ok'],'Cancelled':['বাতিল','bad'],'Returned':['রিটার্নড','bad']};
+let ORD_REMOTE=null,ORD_BUSY=false,ORD_ERR='',ORD_Q='';
+function ordFmtDate(t){if(!t)return'';try{const d=new Date(t);if(isNaN(d))return String(t);return d.toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'})}catch(e){return String(t)}}
+function ordStatusBadge(st){const s=String(st||'').trim();if(!s)return'<span class="ord-st">সংরক্ষিত</span>';const m=ORD_ST_MAP[s]||[s,''];return`<span class="ord-st ${m[1]}">${esc(m[0])}</span>`}
+function ordCardHTML(o,savedMap){
+ const id=o.id||'',no=o.no||'',tok=o.t||(savedMap[id]&&savedMap[id].t)||(savedMap[no]&&savedMap[no].t)||'';
+ const invNo=no||(savedMap[id]&&savedMap[id].no)||'';
+ const trkHref='invoice.html?tab=track&q='+encodeURIComponent(id||o.ph||invNo);
+ const invHref=invNo&&tok?('invoice.html?no='+encodeURIComponent(invNo)+'&t='+encodeURIComponent(tok)):('invoice.html?tab=invoice'+(invNo?'&no='+encodeURIComponent(invNo):''));
+ const itemsTxt=o.items||(Array.isArray(o.lines)?o.lines.map(l=>(l.name||l.id)+' × '+bn(l.qty||l.q||1)).join(', '):'');
+ return`<div class="ord-card"><div class="ord-top"><span class="ord-id">${esc(id||invNo||'অর্ডার')}</span>${ordStatusBadge(o.status)}</div><div class="ord-meta">${o.time?`<span>${esc(ordFmtDate(o.time))}</span>`:''}${o.total?`<span>মোট: <b>${tk(o.total)}</b></span>`:''}${invNo&&id?`<span>ইনভয়েস: ${esc(invNo)}</span>`:''}${o.courier?`<span>কুরিয়ার: ${esc(o.courier)}</span>`:''}</div>${itemsTxt?`<div class="ord-items">${esc(itemsTxt)}</div>`:''}<div class="ord-act"><a class="btn" href="${trkHref}">ট্র্যাক করুন</a><a class="btn g" href="${invHref}">ইনভয়েস দেখুন</a></div></div>`;
+}
+function renderOrdersSheet(){
+ const saved=getSavedOrders();
+ const savedMap={};saved.forEach(s=>{if(s.id)savedMap[s.id]=s;if(s.no)savedMap[s.no]=s});
+ const defPh=ORD_Q||(saved.find(s=>s.ph)||{}).ph||'';
+ let listHTML='';
+ if(ORD_BUSY){
+  listHTML='<div class="ord-ld">আপনার অর্ডারগুলো খোঁজা হচ্ছে…</div>';
+ }else if(ORD_ERR){
+  listHTML=`<div class="ord-empty">${esc(ORD_ERR)}</div>`;
+ }else if(ORD_REMOTE!==null){
+  listHTML=ORD_REMOTE.length?`<div class="ord-sec"><span>পাওয়া অর্ডার (${bn(ORD_REMOTE.length)}টি)</span></div>`+ORD_REMOTE.map(o=>ordCardHTML(o,savedMap)).join(''):'<div class="ord-empty">এই নম্বরে কোনো অর্ডার পাওয়া যায়নি।</div>';
+ }else if(saved.length){
+  listHTML=`<div class="ord-sec"><span>এই ডিভাইসের অর্ডার (${bn(saved.length)}টি)</span></div>`+saved.map(o=>ordCardHTML(o,savedMap)).join('');
+ }else{
+  listHTML='<div class="ord-empty">এই ডিভাইসে এখনো কোনো অর্ডার সেভ নেই।<br>উপরে আপনার মোবাইল নম্বর দিয়ে আগের সব অর্ডার দেখতে পারবেন।</div>';
+ }
+ $('#sh').innerHTML=`<button class="ib x" id="cl" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div class="ord-hd"><div><h3>আমার অর্ডারসমূহ</h3><p class="ord-sub">আপনার করা অর্ডার ও লাইভ স্ট্যাটাস দেখুন</p></div></div><form class="ord-f" id="ordf"><input id="ordq" type="tel" inputmode="numeric" placeholder="মোবাইল নম্বর বা অর্ডার আইডি (01XXXXXXXXX)" value="${esc(defPh)}" aria-label="মোবাইল নম্বর"><button type="submit" class="btn" ${ORD_BUSY?'disabled':''}>খুঁজুন</button></form>${listHTML}`;
+ $('#cl').onclick=close;
+ $('#ordf').onsubmit=async e=>{
+  e.preventDefault();
+  const q=($('#ordq').value||'').trim();
+  if(!q){toast('মোবাইল নম্বর বা অর্ডার আইডি দিন');return}
+  ORD_Q=q;ORD_BUSY=true;ORD_ERR='';renderOrdersSheet();
+  try{
+   const r=await fetch(SCRIPT_URL+'?action=track&q='+encodeURIComponent(q));
+   const j=await r.json();
+   ORD_BUSY=false;
+   if(j&&j.ok&&Array.isArray(j.orders)){ORD_REMOTE=j.orders}
+   else{ORD_REMOTE=[];ORD_ERR=(j&&j.error)||'কোনো অর্ডার পাওয়া যায়নি'}
+  }catch(err){ORD_BUSY=false;ORD_ERR='সংযোগ সমস্যা — অনুগ্রহ করে আবার চেষ্টা করুন'}
+  renderOrdersSheet();
+ };
+}
+function openOrders(){
+ ORD_REMOTE=null;ORD_ERR='';ORD_BUSY=false;
+ $('#ov').classList.add('on');$('#sh').classList.add('on');
+ renderOrdersSheet();
+}
+const _ordb=document.getElementById('ordb');
+if(_ordb)_ordb.onclick=openOrders;
 </script>
 </body>
 </html>
